@@ -8,6 +8,7 @@ ALLOWED_ORIGINS = "https://iadshop.github.io,http://127.0.0.1:4173,http://localh
 STOREFRONT_URL = "https://iadshop.github.io/IAD.SHOP/"
 ADMIN_EMAIL = "iad.og.2022@gmail.com"
 BUYER_EMAIL_ENABLED = "false"
+LINE_PAY_ENABLED = "false"
 BANK_NAME = "永豐銀行"
 BANK_CODE = "807"
 BANK_HOLDER = "網癮中年企業社李文傑"

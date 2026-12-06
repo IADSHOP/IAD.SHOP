@@ -3,26 +3,27 @@ const catalog = window.CATALOG;
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => `NT$${Number(n).toLocaleString('en-US')}`;
 const priceNumber = n => Number(n).toLocaleString('en-US');
-const productPrices = p => `${p.salePrice&&p.price?`<del>${priceNumber(p.price)}</del> `:''}${priceNumber(p.salePrice||p.price)}`;
+const productPrices = p => {const actual=p.salePrice||p.price;if(!actual)return "DETAILS PENDING";return `${p.salePrice&&p.price&&p.salePrice<p.price?`<del>${priceNumber(p.price)}</del> `:""}${priceNumber(actual)}${p.discountPercent?`<span class="price-discount">${p.discountPercent}% OFF</span>`:""}`;};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const choices = new Map(), photos = new Map();
 let horizontalHintUsed=false, verticalHintUsed=false;
 const count=n=>String(n).padStart(2,'0');
-let season='summer', index=0, view='home', switching=false, run=0, toastTimer, purchaseIntent=null, gateMode='pending';
+let collection='all', index=0, view='home', switching=false, run=0, toastTimer, purchaseIntent=null, gateMode='pending';
 let bag=[];try{const saved=JSON.parse(localStorage.getItem('iad-bag')||'[]');if(Array.isArray(saved))bag=saved.filter(p=>p&&typeof p.name==='string'&&Number.isFinite(Number(p.price))&&Number.isInteger(p.qty)&&p.qty>0);}catch{}
-const current=()=>catalog[season][index];
-const key=()=>season+'/'+current().id;
+bag=bag.map(item=>{const p=catalog.all.find(p=>p.id===item.id||p.legacyIds.includes(item.id));return p?{...item,id:p.id,season:'all',key:['all',p.id,item.color,item.size].join('|'),name:p.name,price:p.salePrice||p.price,image:p.coverImage}:{...item,image:null};});
+const current=()=>catalog[collection][index];
+const key=()=>collection+'/'+current().id;
 const selection=()=>{if(!choices.has(key()))choices.set(key(),{color:current().colors.length===1?current().colors[0]:'',size:current().sizes.length===1?current().sizes[0]:''});return choices.get(key());};
 const photoIndex=()=>photos.get(key())||0;
 const productImage=p=>p.cutoutImage||p.images[0];
 const galleryImages=p=>p.cutoutImage?[p.cutoutImage,...p.images.filter(src=>src!==p.cutoutImage)]:p.images;
 const displayedImage=()=>galleryImages(current())[photoIndex()];
-const route=()=>`#${season}/${encodeURIComponent(current().id)}`;
+const route=()=>`#${collection}/${encodeURIComponent(current().id)}`;
 function notify(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300);}
 function updateBag(){const n=bag.reduce((a,p)=>a+p.qty,0);document.querySelectorAll('.bag-count').forEach(e=>e.textContent=`(${n})`);try{localStorage.setItem('iad-bag',JSON.stringify(bag));}catch{}}
 
 // Both videos stay concealed until the pair is playable. Fallback remains a pair of posters.
-const videos=[...document.querySelectorAll('.season video')];
+const videos=[...document.querySelectorAll('.hero-panel video')];
 videos.forEach(v=>{v.muted=true;v.pause();});
 function waitPlayable(video){return new Promise(resolve=>{
  let timer;const finish=ok=>{clearTimeout(timer);video.removeEventListener('canplay',ready);video.removeEventListener('error',failed);resolve(ok);};
@@ -38,13 +39,13 @@ async function prepareGate(){
  if(!playable)videos.forEach(v=>v.pause());
  $('#opening').classList.toggle('poster-mode',!playable);
 
- // Reveal the gate as one composited layer, never each season separately.
+ // Reveal the gate as one composited layer, never each collection separately.
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  if(view==='home')$('#loading').hidden=true;
  $('#opening').classList.remove('gate-pending');$('#opening').removeAttribute('aria-hidden');$('#opening').inert=false;
 }
 async function showGate(){
- $('#shop').hidden=true;$('#opening').hidden=false;delete document.body.dataset.season;
+ $('#shop').hidden=true;$('#opening').hidden=false;delete document.body.dataset.collection;
  $('#loading').hidden=gateMode!=='pending';
  if(gateMode==='video'&&!await playPair()){gateMode='poster';videos.forEach(v=>v.pause());$('#opening').classList.add('poster-mode');}
 }
@@ -55,24 +56,25 @@ function renderViewer(){
    <button class="info-trigger" data-info aria-label="INFO"><span aria-hidden="true">ⓘ</span> INFO</button>
   </div>
   ${galleryImages(p).length>1?`<div class="image-hints ${verticalHintUsed?'used':''}"><button data-photo="-1" aria-label="上一張商品照片">↑</button><button data-photo="1" aria-label="下一張商品照片">↓</button></div><span class="image-index" aria-label="圖片位置" aria-live="polite">${count(photoIndex()+1)} / ${count(galleryImages(p).length)}</span>`:''}
-  <div class="product-arrows ${horizontalHintUsed?'used':''}"><button data-step="-1" aria-label="上一件商品" ${index===0?'hidden':''}>←</button><button data-step="1" aria-label="下一件商品" ${index===catalog[season].length-1?'hidden':''}>→</button></div>
-  <div class="viewer-footer"><span class="viewer-price">${productPrices(p)}</span><div class="purchase"><button data-add><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z M8 7V5a4 4 0 0 1 8 0v2"/></svg>ADD</button><button class="primary" data-buy>立即購買 <span>→</span></button></div></div>
+  <div class="product-arrows ${horizontalHintUsed?'used':''}"><button data-step="-1" aria-label="上一件商品" ${index===0?'hidden':''}>←</button><button data-step="1" aria-label="下一件商品" ${index===catalog[collection].length-1?'hidden':''}>→</button></div>
+  <div class="viewer-footer"><span class="viewer-price">${productPrices(p)}</span><div class="purchase"><button data-add ${p.purchasable?"":"disabled"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z M8 7V5a4 4 0 0 1 8 0v2"/></svg>ADD</button><button class="primary" data-buy ${p.purchasable?"":"disabled"}>立即購買 <span>→</span></button></div></div>
  </article>`;
  bindGestures($('.product-visual'));bindWheel($('.product-visual'));
  fitProductImage();
- const next=catalog[season][index+1];if(next){const preload=new Image();preload.src=productImage(next);}
+ const next=catalog[collection][index+1];if(next){const preload=new Image();preload.src=productImage(next);}
 }
 function fitProductImage(){const image=$('.product-visual img');const fit=()=>{if(!image.naturalWidth)return;const ratio=image.naturalWidth/image.naturalHeight,box=image.clientWidth/image.clientHeight;const cover=Math.abs(ratio/box-1)<.005;image.style.objectFit=cover?'cover':'contain';const visual=image.parentElement,width=cover?image.clientWidth:Math.min(image.clientWidth,image.clientHeight*ratio),height=cover?image.clientHeight:Math.min(image.clientHeight,image.clientWidth/ratio);visual.style.setProperty('--info-top',`${image.offsetTop+(image.clientHeight-height)/2+16}px`);visual.style.setProperty('--info-right',`${visual.clientWidth-image.offsetLeft-image.clientWidth+(image.clientWidth-width)/2+16}px`);};image.addEventListener('load',fit,{once:true});fit();}
-function renderGrid(){view='grid';$('#product').className='grid-host';$('#shop').setAttribute('aria-label',season.toUpperCase()+' 商品牆');$('#product').innerHTML=`<div class="season-grid">${catalog[season].map((p,i)=>`<button class="grid-item" data-jump="${i}" aria-label="查看 ${esc(p.name)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="${esc(p.name)}" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small></button>`).join('')}</div>`;}
-function render(){document.body.dataset.season=season;$('#season-name').textContent=season.toUpperCase();const title=$('#season-name');title.replaceWith(Object.assign(document.createElement(view==='grid'?'span':'button'),{id:'season-name',textContent:season.toUpperCase()}));if(view!=='grid')$('#season-name').setAttribute('data-overview','');$('[data-back]').setAttribute('aria-label','返回季節首頁');view==='grid'?renderGrid():renderViewer();updateBag();}
+function renderGrid(){view='grid';$('#product').className='grid-host';$('#shop').setAttribute('aria-label',collection.toUpperCase()+' 商品牆');$('#product').innerHTML=`<div class="collection-grid">${catalog[collection].map((p,i)=>`<button class="grid-item" data-jump="${i}" aria-label="查看 ${esc(p.name)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="${esc(p.name)}" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small>${!p.purchasable?'<span class="grid-status">DETAILS PENDING</span>':''}</button>`).join('')}</div>`;}
+function render(){document.body.dataset.collection='all';$('#collection-name').textContent='ALL';$('[data-back]').setAttribute('aria-label','返回 IAD SHOP 首頁');view==='grid'?renderGrid():renderViewer();updateBag();}
 function applyRoute(){run++;switching=false;purchaseIntent=null;if($('#modal').open)$('#modal').close();$('#toast').classList.remove('show');const parts=location.hash.slice(1).split('/');
- if(!catalog[parts[0]]?.length){view='home';showGate();return;}
- season=parts[0];let id='';try{id=decodeURIComponent(parts[1]||'');}catch{}
- index=Math.max(0,catalog[season].findIndex(p=>p.id===id));view=parts[2]==='grid'?'grid':'browse';
+ if(!['all','summer','winter'].includes(parts[0])){view='home';showGate();return;}
+ collection='all';let id='';try{id=decodeURIComponent(parts[1]||'');}catch{}
+ index=Math.max(0,catalog.all.findIndex(p=>p.id===id||p.legacyIds.includes(id)));view=parts[2]==='grid'?'grid':'browse';
+ if(parts[0]!=='all'||id!==current().id)history.replaceState({},'',location.pathname+location.search+route()+(view==='grid'?'/grid':''));
  $('#opening').hidden=true;$('#loading').hidden=true;$('#shop').hidden=false;videos.forEach(v=>v.pause());render();
 }
-function go(hash,replace=false){if($('#modal').open)$('#modal').close();history[replace?'replaceState':'pushState']({},'',location.pathname+location.search+hash);applyRoute();(view==='home'?$('.season'):$('[data-back]')).focus({preventScroll:true});}
-async function step(delta,gesture=false){if(view!=='browse'||switching||$('#modal').open)return;if(gesture)horizontalHintUsed=true;const target=index+delta;if(target<0||target>=catalog[season].length)return;switching=true;const activeRun=++run;
+function go(hash,replace=false){if($('#modal').open)$('#modal').close();history[replace?'replaceState':'pushState']({},'',location.pathname+location.search+hash);applyRoute();(view==='home'?$('[data-explore]'):$('[data-back]')).focus({preventScroll:true});}
+async function step(delta,gesture=false){if(view!=='browse'||switching||$('#modal').open)return;if(gesture)horizontalHintUsed=true;const target=index+delta;if(target<0||target>=catalog[collection].length)return;switching=true;const activeRun=++run;
  const el=$('.product-browser');if(!reduced.matches)await el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-delta*24}px) scale(.99)`}],{duration:130,fill:'forwards'}).finished.catch(()=>{});
  if(activeRun!==run)return;index=target;history.replaceState({},'',route());render();
  if(!reduced.matches)await $('.product-browser').animate([{opacity:0,transform:`translateX(${delta*24}px) scale(.99)`},{opacity:1,transform:'translateX(0)'}],{duration:230,easing:'ease-out'}).finished.catch(()=>{});if(activeRun===run)switching=false;
@@ -88,19 +90,20 @@ function bindWheel(el){let last=0,total=0,axis='',locked=false;el.addEventListen
 
 function placeModal(){const r=$('#screen').getBoundingClientRect();Object.assign($('#modal').style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});}
 function openModal(content,mode='info'){const modal=$('#modal');modal.dataset.mode=mode;$('#modal-content').innerHTML=content;placeModal();if(!modal.open)modal.showModal();$('#modal-content').scrollTop=0;}
-function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
+function optionAvailable(p,field,value,s){return p.inventory.some(v=>v.quantity>0&&v[field]===value&&(!s[field==='color'?'size':'color']||v[field==='color'?'size':'color']===s[field==='color'?'size':'color']));}
+function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,field,value,s)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
 function info(){purchaseIntent=null;const p=current();const facts=[['DESCRIPTION',p.description],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
- openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(p.name)}</h2><div class="info-price">${productPrices(p)}</div>${optionsMarkup()}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);
+ openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(p.name)}</h2><div class="info-price">${productPrices(p)}</div>${optionsMarkup()}${!p.purchasable?'<p class="stock-note">商品資料尚待確認，暫不開放購買。</p>':''}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);
 }
 function optionOverlay(intent){purchaseIntent=intent;const p=current();openModal(`<div class="info-editorial option-editorial"><h2 id="modal-title">${p.colors.length>1?'SELECT OPTION':'SELECT SIZE'}</h2><p class="option-product">${esc(p.name)} · ${money(p.salePrice||p.price)}</p>${optionsMarkup(true)}<button class="overlay-action" data-confirm>${intent==='buy'?'立即購買 →':'ADD TO BAG →'}</button><p class="selection-note" role="status"></p></div>`,'options');}
 function select(field,value){selection()[field]=value;document.querySelectorAll(`[data-${field}]`).forEach(b=>{const active=b.dataset[field]===value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);});}
-function add(intent,confirmed=false){const p=current(),s=selection();if((p.colors.length&&!s.color)||(p.sizes.length&&!s.size)){if(confirmed){$('.selection-note').textContent='請先選擇顏色與尺寸';return;}optionOverlay(intent);return;}
- const itemKey=[season,p.id,s.color,s.size].join('|');const found=bag.find(p=>p.key===itemKey);if(found)found.qty++;else bag.push({key:itemKey,id:p.id,season,name:p.name,color:s.color,size:s.size,qty:1,price:Number(p.salePrice||p.price),image:productImage(p)});updateBag();purchaseIntent=null;if($('#modal').open)$('#modal').close();if(intent==='buy')showBag();else notify('ADDED TO BAG');}
+function add(intent,confirmed=false){const p=current(),s=selection();if(!p.purchasable){notify("商品資料尚待確認，暫不開放購買");return;}if((p.colors.length&&!s.color)||(p.sizes.length&&!s.size)){if(confirmed){$('.selection-note').textContent='請先選擇顏色與尺寸';return;}optionOverlay(intent);return;}
+ const itemKey=[collection,p.id,s.color,s.size].join('|');const found=bag.find(p=>p.key===itemKey);if((found?.qty||0)+1>OrderCore.availableUnits(p,s.color,s.size)){notify("此規格庫存不足或尚待確認");return;}if(found)found.qty++;else bag.push({key:itemKey,id:p.id,season:collection,name:p.name,color:s.color,size:s.size,qty:1,price:Number(p.salePrice||p.price),image:productImage(p)});updateBag();purchaseIntent=null;if($('#modal').open)$('#modal').close();if(intent==='buy')showBag();else notify('ADDED TO BAG');}
 function showBag(){window.IADCommerce.showBag();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.hasAttribute('data-season')){season=b.dataset.season;index=0;go(route());}
+ if(b.hasAttribute('data-explore')){collection='all';index=0;go(route());}
  if(b.hasAttribute('data-back'))go('');
- if(b.hasAttribute('data-overview')&&view==='browse')go(route()+'/grid');
+ if(b.hasAttribute('data-overview'))go(route()+'/grid');
  if(b.hasAttribute('data-jump')){index=Number(b.dataset.jump);go(route(),true);}
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
  if(b.hasAttribute('data-info'))info();

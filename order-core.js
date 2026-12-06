@@ -1,6 +1,6 @@
 /* Shared validation and pricing, also copied to Apps Script Core.gs. */
 globalThis.OrderCore = (() => {
-  const paymentMethods = ['BANK_TRANSFER', 'CASH_DEPOSIT', 'CREDIT_CARD', 'LINE_PAY'];
+  const paymentMethods = ['BANK_TRANSFER', 'CASH_DEPOSIT', 'LINE_PAY'];
   const deliveryMethods = ['STORE', 'HOME'];
   function fail(code, message) { const e = new Error(message); e.code = code; throw e; }
   function text(value, label, max = 100, required = true) {
@@ -40,23 +40,29 @@ globalThis.OrderCore = (() => {
     if (!deliveryMethods.includes(method)) fail('INVALID_DELIVERY','請選擇配送方式');
     return method === 'STORE' ? (subtotal >= 599 ? 0 : 70) : (subtotal >= 1499 ? 0 : 150);
   }
+  function availableUnits(product, color, size) {
+    if (!product?.purchasable) return 0;
+    return product.inventory?.find(v => v.color === color && v.size === size)?.quantity || 0;
+  }
   function quote(rawItems, products, method) {
     if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > 50) fail('INVALID_ITEMS','購物袋需有 1–50 項商品');
     const seen = new Set();
     const items = rawItems.map(item => {
       const p = products.find(p => p.id === item.productId && p.season === item.season);
       if (!p) fail('UNKNOWN_PRODUCT','商品已不存在，請重新加入購物袋');
+      if (!p.purchasable) fail('UNAVAILABLE_PRODUCT',`${p.name} 資料尚待確認，暫不開放購買`);
       const quantity = item.quantity;
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) fail('INVALID_QUANTITY','每項商品數量需為 1–99');
       const color = typeof item.color === 'string' ? item.color : '';
       const size = typeof item.size === 'string' ? item.size : '';
       if ((p.colors.length ? !p.colors.includes(color) : color !== '') || (p.sizes.length ? !p.sizes.includes(size) : size !== '')) fail('INVALID_OPTION',`${p.name} 的顏色或尺寸無效，請重新選擇`);
+      if (quantity > availableUnits(p,color,size)) fail('OUT_OF_STOCK',`${p.name} 此規格庫存不足或尚待確認`);
       const key = JSON.stringify([p.season,p.id,color,size]);
       if (seen.has(key)) fail('DUPLICATE_ITEM','重複商品規格，請整理購物袋後重試');
       seen.add(key);
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
-      return {productId:p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      return {productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method), total = subtotal + shippingFee;
@@ -76,10 +82,10 @@ globalThis.OrderCore = (() => {
     const paidAt = text(payload.paidAt,'付款時間',40,false);
     const note = text(payload.note,'付款備註',300,false);
     if (method === 'BANK_TRANSFER' && !/^\d{5}$/.test(reference)) fail('INVALID_REFERENCE','請填匯款帳號後五碼');
-    if (method !== 'BANK_TRANSFER' && !paidAt && !note) fail('INVALID_REFERENCE','請填付款時間或付款備註');
+    if (method === 'CASH_DEPOSIT' && !reference && !note) fail('INVALID_REFERENCE','請填存款交易序號，或 ATM／分行等其他付款識別資訊');
     if (paidAt && !Number.isFinite(Date.parse(paidAt))) fail('INVALID_TIME','付款時間格式不正確');
     return {reference, paidAt, note};
   }
-  return {contact, delivery, shipping, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods};
+  return {contact, delivery, shipping, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits};
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.OrderCore;

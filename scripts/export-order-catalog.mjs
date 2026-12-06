@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 const context={window:{}};vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
-const products=Object.values(context.window.CATALOG).flat().map(p=>({id:p.id,season:p.season,name:p.name,price:Number(p.price),salePrice:Number(p.salePrice),colors:p.colors,sizes:p.sizes,images:p.images,coverImage:p.coverImage||p.images[0]}));
+const products=Object.values(context.window.CATALOG).flat().map(p=>({id:p.id,number:p.number,brand:p.brand,season:p.season,name:p.name,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,purchasable:p.purchasable,images:p.images,coverImage:p.coverImage||p.images[0]}));
 const version=crypto.createHash('sha256').update(JSON.stringify(products)).digest('hex').slice(0,20);
 fs.mkdirSync('server',{recursive:true});
 fs.writeFileSync('server/catalog.mjs','// Generated public product data; no customer records.\nexport const CATALOG_VERSION = '+JSON.stringify(version)+';\nexport const PRODUCTS = '+JSON.stringify(products,null,2)+';\n');

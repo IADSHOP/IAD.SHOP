@@ -7,7 +7,7 @@ const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SH
 const validToken=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const validId=v=>typeof v==='string'&&/^[a-zA-Z0-9-]{16,80}$/.test(v);
 export class Orders {
- constructor(ctx,env){this.ctx=ctx;this.env=env;this.sql=ctx.storage.sql;
+ constructor(ctx,env,products=PRODUCTS){this.ctx=ctx;this.env=env;this.products=products;this.sql=ctx.storage.sql;
  this.sql.exec('CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY, value INTEGER NOT NULL)');
  this.sql.exec('INSERT OR IGNORE INTO counter VALUES (1,87)');
  this.sql.exec('CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, request_id TEXT UNIQUE NOT NULL, request_hash TEXT NOT NULL, token_hash TEXT NOT NULL, data TEXT NOT NULL)');
@@ -22,11 +22,24 @@ export class Orders {
  async perform(action,p,ip='test'){
   if(action==='createOrder'){
    if(!validId(p.requestId)||!validToken(p.accessToken))fail('INVALID_REQUEST','送單識別格式錯誤');
+   // Recover a saved order even if catalog/prices changed after a lost response.
+   const prior=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];
+   if(prior){
+    const o=JSON.parse(prior.data),rawItems=o.items.map(v=>({productId:v.productId,season:v.season,color:v.color,size:v.size,quantity:v.quantity}));
+    const incoming=Array.isArray(p.items)?p.items.map(v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity})):null;
+    const canonical={items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,contact:core.contact(p.contact),delivery:core.delivery(p.delivery),paymentMethod:p.paymentMethod,buyerNote:typeof p.buyerNote==='string'?p.buyerNote.trim():''};
+    if(prior.token_hash!==await hash(p.accessToken)||JSON.stringify(rawItems)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await hash(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');
+    await this.ctx.storage.setAlarm(Date.now()+1000);return this.public(o);
+   }
    if(p.catalogVersion!==CATALOG_VERSION)fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
-   const validated=core.validateOrder(p,PRODUCTS),signature=await hash(JSON.stringify(validated)),tokenHash=await hash(p.accessToken);
+   if(p.paymentMethod==='LINE_PAY'&&this.env.LINE_PAY_ENABLED!=='true')fail('INVALID_PAYMENT','LINE Pay 收款入口尚未完成確認，請改選其他付款方式');
+   const validated=core.validateOrder(p,this.products),signature=await hash(JSON.stringify(validated)),tokenHash=await hash(p.accessToken);
    const result=this.ctx.storage.transactionSync(()=>{
     const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];
     if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash)fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
+    // Reserve the explicitly supplied stock atomically with the order. Cancelled / failed orders release it.
+    const existing=this.rows('SELECT data FROM orders').map(row=>JSON.parse(row.data)).filter(o=>o.orderStatus!=='CANCELLED'&&!['FAILED','REFUNDED'].includes(o.paymentStatus));
+    for(const item of validated.items){const product=this.products.find(p=>p.id===item.productId&&p.season===item.season);const reserved=existing.flatMap(o=>o.items).filter(v=>v.productId===item.productId&&v.season===item.season&&v.color===item.color&&v.size===item.size).reduce((n,v)=>n+v.quantity,0);if(reserved+item.quantity>core.availableUnits(product,item.color,item.size))fail('OUT_OF_STOCK',`${item.productName} 此規格已無足夠庫存，請調整購物袋`);}
     this.sql.exec('DELETE FROM rate WHERE time<?',Date.now()-3600000);
     if(this.rows('SELECT count(*) AS n FROM rate WHERE ip=?',ip)[0].n>=10)fail('RATE_LIMIT','送單過於頻繁，請稍後再試');
     this.sql.exec('INSERT INTO rate VALUES (?,?)',ip,Date.now());
@@ -46,8 +59,7 @@ export class Orders {
   if(!validId(p.reportRequestId))fail('INVALID_REQUEST','付款回報識別格式錯誤');
   const order=JSON.parse(row.data),report=core.paymentReport(p,order.paymentMethod);
   if(!report.paidAt)fail('INVALID_TIME','請填付款時間');
-  if(p.amount!==order.total)fail('INVALID_TOTAL','付款回報金額需等於訂單總額');
-  if(order.paymentMethod==='CASH_DEPOSIT'&&!report.note)fail('INVALID_REFERENCE','請填 ATM／分行與交易序號等無卡存款資訊');
+  if(!Number.isSafeInteger(p.amount)||p.amount<1||p.amount>1000000)fail('INVALID_TOTAL','請填有效的實際付款金額');
   const signature=await hash(JSON.stringify({...report,amount:p.amount,orderId:p.orderId}));
   const result=this.ctx.storage.transactionSync(()=>{
    const latest=JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',p.orderId)[0].data);
