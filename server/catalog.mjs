@@ -1,5 +1,6 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "ae2e96df81311af61fe3";
+export const CATALOG_VERSION = "ab373a21dff57f43412f";
+export const RULES = {"shipping":{"freeThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
     "id": "iad-001",

@@ -1,5 +1,9 @@
 /* Shared validation and pricing, also copied to Apps Script Core.gs. */
 globalThis.OrderCore = (() => {
+  const settings=globalThis.IAD_SHOP_SETTINGS||(typeof require==='function'?require('./shop-settings.js'):null);
+  if(!settings)throw new Error('Shop settings unavailable');
+  const statusLabels={PENDING:'待付款',PAYMENT_REPORTED:'待確認付款',PAID:'付款完成',SHIPPED:'寄送中',COMPLETED:'完成',CANCELLED:'取消'};
+  function status(order){return order.orderStatus==='CANCELLED'||['FAILED','REFUNDED'].includes(order.paymentStatus)?'CANCELLED':order.orderStatus==='COMPLETED'?'COMPLETED':order.orderStatus==='SHIPPED'?'SHIPPED':order.paymentStatus==='PAID'?'PAID':order.paymentStatus==='PAYMENT_REPORTED'?'PAYMENT_REPORTED':'PENDING';}
   const paymentMethods = ['BANK_TRANSFER', 'CASH_DEPOSIT', 'LINE_PAY'];
   const deliveryMethods = ['STORE', 'HOME'];
   function fail(code, message) { const e = new Error(message); e.code = code; throw e; }
@@ -17,8 +21,8 @@ globalThis.OrderCore = (() => {
   function contact(value = {}) {
     const name = text(value.name, '姓名');
     const mobile = phone(value.phone, '手機');
-    const email = text(value.email, 'Email', 254).toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('INVALID_EMAIL', '請填寫有效的 Email');
+    const email = text(value.email, 'Email', 254,false).toLowerCase();
+    if (email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('INVALID_EMAIL', '請填寫有效的 Email');
     if (value.website) fail('INVALID_REQUEST', '無法接受此筆訂單');
     return {name, phone:mobile, email};
   }
@@ -38,7 +42,7 @@ globalThis.OrderCore = (() => {
   function shipping(subtotal, method) {
     if (!Number.isSafeInteger(subtotal) || subtotal < 0) fail('INVALID_TOTAL','商品金額不正確');
     if (!deliveryMethods.includes(method)) fail('INVALID_DELIVERY','請選擇配送方式');
-    return method === 'STORE' ? (subtotal >= 599 ? 0 : 70) : (subtotal >= 1499 ? 0 : 150);
+    return subtotal>=settings.shipping.freeThreshold?0:settings.shipping.fees[method];
   }
   function availableUnits(product, color, size) {
     if (!product?.purchasable) return 0;
@@ -50,7 +54,7 @@ globalThis.OrderCore = (() => {
     const items = rawItems.map(item => {
       const p = products.find(p => p.id === item.productId && p.season === item.season);
       if (!p) fail('UNKNOWN_PRODUCT','商品已不存在，請重新加入購物袋');
-      if (!p.purchasable) fail('UNAVAILABLE_PRODUCT',`${p.name} 資料尚待確認，暫不開放購買`);
+      if (!p.purchasable) fail('UNAVAILABLE_PRODUCT',p.availability==='sold-out'?`${p.name} 已售完，請調整購物袋`:`${p.name} 資料尚待確認，暫不開放購買`);
       const quantity = item.quantity;
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) fail('INVALID_QUANTITY','每項商品數量需為 1–99');
       const color = typeof item.color === 'string' ? item.color : '';
@@ -83,9 +87,10 @@ globalThis.OrderCore = (() => {
     const note = text(payload.note,'付款備註',300,false);
     if (method === 'BANK_TRANSFER' && !/^\d{5}$/.test(reference)) fail('INVALID_REFERENCE','請填匯款帳號後五碼');
     if (method === 'CASH_DEPOSIT' && !reference && !note) fail('INVALID_REFERENCE','請填存款交易序號，或 ATM／分行等其他付款識別資訊');
+    if (method === 'LINE_PAY' && !reference && !note) fail('INVALID_REFERENCE','請填 LINE Pay 交易序號或可協助對帳的付款資訊');
     if (paidAt && !Number.isFinite(Date.parse(paidAt))) fail('INVALID_TIME','付款時間格式不正確');
     return {reference, paidAt, note};
   }
-  return {contact, delivery, shipping, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits};
+  return {contact, delivery, shipping, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, settings, status, statusLabels, phone};
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.OrderCore;

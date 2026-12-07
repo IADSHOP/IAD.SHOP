@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-catalog.mjs && node scripts/export-order-catalog.mjs",
-    "test": "node --test scripts/catalog.test.mjs scripts/orders.test.mjs",
+    "test": "node --test scripts/catalog.test.mjs scripts/orders.test.mjs scripts/lifecycle.test.mjs",
     "start": "node scripts/server.mjs"
   }
 }
