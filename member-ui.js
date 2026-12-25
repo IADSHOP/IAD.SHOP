@@ -24,6 +24,7 @@ window.IADMemberUI=(()=>{
   const orders=data.orders.map(o=>`<details><summary>${esc(o.orderId)} · ${esc(OrderCore.statusLabels[o.status])} · ${money(o.total)}</summary>
    <p>${esc(new Date(o.createdAt).toLocaleDateString('zh-TW'))}${o.trackingNumber?' · 物流單號 '+esc(o.trackingNumber):''}</p>
    <ul>${o.items.map(i=>`<li>${esc(i.productName)} · ${esc(i.color||'')} ${esc(i.size||'')} × ${i.quantity}</li>`).join('')}</ul>
+   <button type="button" class="text-action" data-member-order="${esc(o.orderId)}">查看訂單及付款狀態 →</button>
    ${o.canReview?`<form data-member-form="review"><input type="hidden" name="orderId" value="${esc(o.orderId)}"><label class="field"><span>星等</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} 星</option>`).join('')}</select></label><label class="field"><span>購買心得（請勿填寫個人資料）</span><textarea name="body" required minlength="3" maxlength="500" rows="3"></textarea></label><button class="overlay-action">送出評價</button></form>`:''}</details>`).join('');
   let recent=false;
   try{recent=!!JSON.parse(localStorage.getItem('iad-last-order'))?.accessToken;}catch{}
@@ -68,10 +69,18 @@ window.IADMemberUI=(()=>{
   finally{button.disabled=false;}
  });
  document.addEventListener('click',async event=>{
-  const button=event.target.closest('[data-member-logout],[data-member-recent],[data-member-restart]');
+  const button=event.target.closest('[data-member-logout],[data-member-recent],[data-member-restart],[data-member-order]');
   if(!button)return;
   button.disabled=true;
   try{
+   if(button.hasAttribute('data-member-order')){
+    const grant=await call('memberOpenOrder',{orderId:button.dataset.memberOrder});
+    if(button.isConnected){
+     shop.go(shop.basePath);
+     location.hash=new URLSearchParams({order:grant.orderId,token:grant.accessToken});
+    }
+    return;
+   }
    if(button.hasAttribute('data-member-logout'))await call('memberLogout');
    if(button.hasAttribute('data-member-recent')){
     const order=JSON.parse(localStorage.getItem('iad-last-order'));

@@ -1,6 +1,6 @@
 /* Public operating settings; edit ABOUT here. Never put credentials in this file. */
 globalThis.IAD_SHOP_SETTINGS = Object.freeze({
-  shipping: {freeThreshold:999, fees:{STORE:70, HOME:150}},
+  shipping: {freeThreshold:299, fees:{STORE:70, HOME:150}},
   paymentWindowHours:6,
   orderSchemaVersion:'checkout2-20261207',
   about: {title:'IAD SHOP', paragraphs:[], links:[

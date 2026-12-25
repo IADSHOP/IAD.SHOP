@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {buildCatalog,normalizeOptions,catalogAudit,SOURCE_FOLDER} from './build-catalog.mjs';
+import '../collection-config.js';
 const catalog=()=>JSON.parse(fs.readFileSync('catalog.js','utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,''));
 test('ALL reflects real numbered folders, source assets and incomplete data',()=>{
  const c=catalog(),dirs=fs.readdirSync(SOURCE_FOLDER).filter(f=>/^\d{3,}\s/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b));
@@ -28,4 +29,25 @@ test('new folder numbers, alternate notes, zero-based images and incomplete prod
 test('option labels retain ONE SIZE and split actual delimiters',()=>{assert.deepEqual(normalizeOptions('S / M / L'),['S','M','L']);assert.deepEqual(normalizeOptions('ONE SIZE'),['ONE SIZE']);assert.deepEqual(normalizeOptions('NONE'),[]);assert.deepEqual(normalizeOptions('黑色／白色'),['黑色','白色']);});
 test('ambiguous stock never becomes a purchasable variant',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'iad-stock-'));try{const dir=path.join(root,SOURCE_FOLDER,'001 Ambiguous');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'商品資訊.txt'),'Test\n顏色 黑色 / 白色\n尺寸 M / L\n售價$100\n庫存:\nM*2');fs.writeFileSync(path.join(dir,'01.jpg'),'fixture');const p=buildCatalog(root).all[0];assert.equal(p.purchasable,false);assert.deepEqual(p.inventory,[]);assert.ok(p.warnings.some(v=>v.includes('庫存規格待確認')));}finally{assert.ok(root.startsWith(os.tmpdir()+path.sep));fs.rmSync(root,{recursive:true});}
+});
+test('lucky bags require approval, contents, piece count and explicit variant stock before entering sale',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'iad-lucky-approval-'));
+ try{
+  const dir=path.join(root,SOURCE_FOLDER,'001 Test Lucky Bag');
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'01.jpg'),'fixture');
+  fs.writeFileSync(path.join(dir,'商品資訊.txt'),'商品名稱 測試福袋\n官網售價 599\n顏色 隨機\n尺寸 M / L\n庫存：\nM*1\nL*0');
+  const meta={kind:'lucky-bag',status:'draft',preferenceOptions:{colorTone:['深色系']}};
+  const load=()=>{
+   fs.writeFileSync(path.join(dir,'product.json'),JSON.stringify(meta));
+   return buildCatalog(root).all[0];
+  };
+  assert.equal(load().purchasable,false);
+  Object.assign(meta,{status:'approved',pieceCount:2,description:'測試內容'});
+  const approved=load();
+  assert.equal(approved.purchasable,true);
+  assert.equal(approved.pieceCount,2);
+  assert.equal(approved.stockCount,1);
+  assert.equal(IAD_COLLECTIONS.includes('year-end-sale',approved),true);
+ }finally{assert.ok(root.startsWith(os.tmpdir()+path.sep));fs.rmSync(root,{recursive:true});}
 });

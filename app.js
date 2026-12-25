@@ -9,6 +9,11 @@ const productPrices = p => {const actual=p.salePrice||p.price;if(!actual)return 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const choices = new Map(), photos = new Map();
 let photoTransition;
+const viewerTransitionTime=300;
+const wheelQuietTime=280;
+let photoSettlesAt=0;
+let wheelGesture={lastEvent:-Infinity,axis:null,distance:0,consumed:false};
+const viewerBusy=()=>switching||performance.now()<photoSettlesAt;
 const count=n=>String(n).padStart(2,'0');
 let collection='all', index=0, view='home', switching=false, run=0, toastTimer, purchaseIntent=null, gateMode='pending';
 let bag=[];try{const saved=JSON.parse(localStorage.getItem('iad-bag')||'[]');if(Array.isArray(saved))bag=saved.filter(p=>p&&typeof p.name==='string'&&Number.isFinite(Number(p.price))&&Number.isInteger(p.qty)&&p.qty>0);}catch{}
@@ -79,15 +84,7 @@ function renderViewer(){
  </article>`;
  bindGestures($('.product-visual'));
  bindWheel($('.product-visual'));
- const slider=$('.photo-slider');
- slider?.addEventListener('input',()=>showPhoto(Number(slider.value)-1));
- slider?.addEventListener('keydown',event=>{
-  const delta={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
-  if(delta===undefined)return;
-  event.preventDefault();
-  event.stopPropagation();
-  showPhoto(Math.max(0,Math.min(galleryImages(p).length-1,photoIndex()+delta)));
- });
+ bindPhotoSlider($('.photo-slider'),galleryImages(p).length);
  fitProductImage();
  placeUtility();
  const next=catalog[collection][index+1];if(next){const preload=new Image();preload.src=productImage(next);}
@@ -98,16 +95,17 @@ function renderGrid(){
   const host=$('#product'),sale=collection==='year-end-sale';
   host.className=sale?'grid-host sale-host':'grid-host';
   $('#shop').setAttribute('aria-label',collections.definitions.find(d=>d.slug===collection).label+' 商品牆');
+  const hasApprovedBag=catalog[collection].some(p=>p.kind==='lucky-bag'&&p.purchasable);
   const cards=catalog[collection].map((p,i)=>`<button class="grid-item" data-jump="${i}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small>${!p.purchasable?'<span class="grid-status">'+(p.missingRequired?.length?'資料確認中':'已售完')+'</span>':''}</button>`).join('');
   const template=collections.luckyBagTemplate;
   host.innerHTML=(sale?`<section class="sale-hero"><p>IAD SHOP</p><h1>YEAR-END<br>SALE</h1><p>年末優惠・現有折扣商品</p></section>`:'')
    +(cards?'<div class="collection-grid">'+cards+'</div>':emptyCollection())
-   +(sale?`<aside class="sale-preview"><h2>年末福袋預告</h2><p>NT$${template.price} · 尚未開放購買</p><p>內容、件數與可售尺寸確認後公布。</p></aside>`:'');
+   +(sale&&!hasApprovedBag?`<aside class="sale-preview"><h2>年末福袋預告</h2><p>NT$${template.price} · 尚未開放購買</p><p>內容、件數與可售尺寸確認後公布。</p></aside>`:'');
  }
 function placeUtility(){const nav=$('.site-utility');if(!nav)return;if(view==='browse'&&$('.purchase')){nav.style.top=($('.purchase').getBoundingClientRect().top-$('#screen').getBoundingClientRect().top)+'px';nav.style.bottom='auto';nav.style.transform='translate(-50%,-50%)';}else{nav.style.removeProperty('top');nav.style.removeProperty('bottom');nav.style.removeProperty('transform');}}
 function render(){if(!catalog[collection].length)view='grid';document.body.dataset.view=view;document.body.dataset.collection='all';$('#collection-name').textContent=collection==='year-end-sale'?'SALE':'ALL';$('[data-back]').setAttribute('aria-label','返回 IAD SHOP 首頁');view==='grid'?renderGrid():renderViewer();updateBag();placeUtility();}
 function emptyCollection(){return '<div class="empty-collection"><h2>目前沒有可選商品</h2><button data-collection="all" class="text-action">瀏覽全部商品 →</button></div>';}
-function applyRoute(){run++;switching=false;purchaseIntent=null;if($('#modal').open)$('#modal').close();$('#toast').classList.remove('show');const parts=location.hash.slice(1).split('/'),path=location.pathname.slice(basePath.length).split('/').filter(Boolean);let id='',grid=false,legacy=false;
+function applyRoute(){run++;switching=false;photoSettlesAt=0;photoTransition?.cancel();wheelGesture.lastEvent=-Infinity;purchaseIntent=null;if($('#modal').open)$('#modal').close();$('#toast').classList.remove('show');const parts=location.hash.slice(1).split('/'),path=location.pathname.slice(basePath.length).split('/').filter(Boolean);let id='',grid=false,legacy=false;
  if(['all','summer','winter',...collections.definitions.map(d=>d.slug)].includes(parts[0])){collection=['summer','winter'].includes(parts[0])?'all':parts[0];try{id=decodeURIComponent(parts[1]||'');}catch{}grid=parts[2]==='grid';legacy=true;}
  else if(path[0]==='collections'&&collections.definitions.some(d=>d.slug===path[1])){collection=path[1];try{id=decodeURIComponent(path[3]||'');}catch{}grid=path[4]==='grid'||path[2]==='grid'||collection==='year-end-sale'&&!id;}
  else if(path[0]==='menu'){view='home';showGate();queueMicrotask(showMenu);return;}
@@ -140,21 +138,25 @@ document.addEventListener('click',event=>{
  const url=new URL(link.href);
  go(url.pathname+url.search+url.hash);
 });
-async function step(delta){if(view!=='browse'||switching||$('#modal').open)return;const target=index+delta;if(target<0||target>=catalog[collection].length)return;switching=true;const activeRun=++run;
- const el=$('.product-browser');if(!reduced.matches)await el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-delta*24}px) scale(.99)`}],{duration:130,fill:'forwards'}).finished.catch(()=>{});
+async function step(delta){if(view!=='browse'||viewerBusy()||$('#modal').open)return;const target=index+delta;if(target<0||target>=catalog[collection].length)return;switching=true;const activeRun=++run;
+ const exitDuration=105;
+ const el=$('.product-browser');if(!reduced.matches)await el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-delta*16}px)`}],{duration:exitDuration,fill:'forwards',easing:'ease-in'}).finished.catch(()=>{});
  if(activeRun!==run)return;index=target;history.replaceState({},'',route());render();
- if(!reduced.matches)await $('.product-browser').animate([{opacity:0,transform:`translateX(${delta*24}px) scale(.99)`},{opacity:1,transform:'translateX(0)'}],{duration:230,easing:'ease-out'}).finished.catch(()=>{});if(activeRun===run)switching=false;
+ if(!reduced.matches)await $('.product-browser').animate([{opacity:0,transform:`translateX(${delta*16}px)`},{opacity:1,transform:'translateX(0)'}],{duration:viewerTransitionTime-exitDuration,easing:'cubic-bezier(.2,.7,.3,1)'}).finished.catch(()=>{});
+ else photoSettlesAt=performance.now()+viewerTransitionTime;
+ if(activeRun===run)switching=false;
 }
 function changePhoto(delta){
- if(view!=='browse'||switching||$('#modal').open)return;
+ if(view!=='browse'||viewerBusy()||$('#modal').open)return;
  const total=galleryImages(current()).length;
  showPhoto((photoIndex()+delta+total)%total);
 }
 
 function showPhoto(next){
- if(view!=='browse'||switching||$('#modal').open||next===photoIndex())return;
+ if(view!=='browse'||viewerBusy()||$('#modal').open||next===photoIndex())return false;
  const p=current(),total=galleryImages(p).length;
- if(next<0||next>=total)return;
+ if(next<0||next>=total)return false;
+ photoSettlesAt=performance.now()+viewerTransitionTime;
  const direction=Math.sign(next-photoIndex());
  photos.set(key(),next);
  const slider=$('.photo-slider');
@@ -168,23 +170,78 @@ function showPhoto(next){
  fitProductImage();
  photoTransition?.cancel();
  if(!reduced.matches)photoTransition=image.animate([
-  {opacity:.58,transform:`translateY(${direction*10}px)`},
+  {opacity:.48,transform:`translateY(${direction*15}px)`},
   {opacity:1,transform:'translateY(0)'}
- ],{duration:200,easing:'ease-out'});
+ ],{duration:viewerTransitionTime,easing:'cubic-bezier(.2,.7,.3,1)'});
+ return true;
+}
+function bindPhotoSlider(slider,total){
+ if(!slider)return;
+ let pointerId=null,consumed=false;
+ const adjust=requested=>{
+  const position=photoIndex()+1;
+  const next=position+Math.sign(requested-position);
+  if(next>=1&&next<=total&&(!consumed||pointerId===null)&&showPhoto(next-1))consumed=true;
+  slider.value=String(photoIndex()+1);
+ };
+ slider.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  pointerId=event.pointerId;
+  consumed=viewerBusy();
+ });
+ const release=event=>{if(event.pointerId===pointerId)pointerId=null;};
+ slider.addEventListener('pointerup',release);
+ slider.addEventListener('pointercancel',release);
+ slider.addEventListener('lostpointercapture',release);
+ slider.addEventListener('input',()=>adjust(Number(slider.value)));
+ slider.addEventListener('keydown',event=>{
+  const delta={ArrowUp:-1,ArrowLeft:-1,PageUp:-1,Home:-1,ArrowDown:1,ArrowRight:1,PageDown:1,End:1}[event.key];
+  if(delta===undefined)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(!event.repeat)adjust(photoIndex()+1+delta);
+ });
 }
 function bindGestures(el){let start=null,axis=null,suppressUntil=0;const reset=()=>{start=null;axis=null;el.classList.remove('dragging');el.style.removeProperty('--drag-x');el.style.removeProperty('--drag-y');};
- el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('button,input'))return;start={x:e.clientX,y:e.clientY};axis=null;el.setPointerCapture(e.pointerId);});
+ el.addEventListener('pointerdown',e=>{if(viewerBusy()||!e.isPrimary||e.button!==0||e.target.closest('button,input'))return;start={x:e.clientX,y:e.clientY};axis=null;el.setPointerCapture(e.pointerId);});
  el.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!axis){if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;if(Math.abs(dx)>Math.abs(dy)*1.35)axis='x';else if(Math.abs(dy)>Math.abs(dx)*1.35)axis='y';else return;}el.classList.add('dragging');el.style.setProperty('--drag-'+axis,`${Math.max(-35,Math.min(35,(axis==='x'?dx:dy)*.16))}px`);});
  el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y,locked=axis;reset();if(locked)suppressUntil=Date.now()+400;if(locked==='x'&&Math.abs(dx)>45)step(dx<0?1:-1);if(locked==='y'&&Math.abs(dy)>45)changePhoto(dy<0?1:-1);});
  el.addEventListener('pointercancel',reset);el.addEventListener('lostpointercapture',reset);el.addEventListener('click',e=>{if(Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
 }
-function bindWheel(el){let last=0,total=0,axis='',locked=false;el.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const now=performance.now();if(now-last>220){total=0;axis='';locked=false;}last=now;if(locked)return;const x=Math.abs(e.deltaX),y=Math.abs(e.deltaY);if(!axis){if(x>y*1.35)axis='x';else if(y>x*1.35)axis='y';else return;}total+=(axis==='x'?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);if(Math.abs(total)>65){locked=true;axis==='x'?step(total>0?1:-1):changePhoto(total>0?1:-1);}}, {passive:false});}
+function bindWheel(el){
+ el.addEventListener('wheel',event=>{
+  if(event.ctrlKey||(!event.deltaX&&!event.deltaY))return;
+  event.preventDefault();
+  const now=performance.now();
+  if(now-wheelGesture.lastEvent>=wheelQuietTime){
+   wheelGesture={lastEvent:now,axis:null,distance:0,consumed:viewerBusy()};
+  }
+  wheelGesture.lastEvent=now;
+  if(wheelGesture.consumed)return;
+  const x=Math.abs(event.deltaX),y=Math.abs(event.deltaY);
+  if(!wheelGesture.axis){
+   if(x>y*1.35)wheelGesture.axis='x';
+   else if(y>x*1.35)wheelGesture.axis='y';
+   else return;
+  }
+  const delta=wheelGesture.axis==='x'?event.deltaX:event.deltaY;
+  const pixels=delta*(event.deltaMode===1?16:event.deltaMode===2?el.clientHeight:1);
+  if(Math.sign(pixels)!==Math.sign(wheelGesture.distance))wheelGesture.distance=0;
+  wheelGesture.distance+=pixels;
+  if(Math.abs(wheelGesture.distance)<48)return;
+  // Trackpad momentum remains part of the same gesture, even across a product render.
+  wheelGesture.consumed=true;
+  const direction=Math.sign(wheelGesture.distance);
+  if(wheelGesture.axis==='x')step(direction);
+  else changePhoto(direction);
+ },{passive:false});
+}
 
 function placeModal(){const r=$('#screen').getBoundingClientRect();Object.assign($('#modal').style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});}
 function openModal(content,mode='info'){const modal=$('#modal');modal.dataset.mode=mode;$('#modal-content').innerHTML=content;placeModal();if(!modal.open)modal.showModal();$('#modal-content').scrollTop=0;}
 function optionAvailable(p,field,value,s){return p.inventory.some(v=>v.quantity>0&&v[field]===value&&(!s[field==='color'?'size':'color']||v[field==='color'?'size':'color']===s[field==='color'?'size':'color']));}
 function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,field,value,s)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
-function info(){purchaseIntent=null;const p=current();const facts=[['DESCRIPTION',p.description],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
+function info(){purchaseIntent=null;const p=current();const facts=[['DESCRIPTION',p.description],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
  openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(p.name)}</h2><div class="info-price">${productPrices(p)}</div>${optionsMarkup()}${!p.purchasable?'<p class="stock-note">商品資料尚待確認，暫不開放購買。</p>':''}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);
 }
 function preferenceMarkup(p,s){if(p.kind!=="lucky-bag")return "";return Object.entries(p.preferenceOptions||{}).map(([key,values])=>`<label class="preference-field">${key==="colorTone"?"色系偏好":"版型偏好"}<select data-preference="${esc(key)}">${values.map(v=>`<option ${s.preferences?.[key]===v?"selected":""}>${esc(v)}</option>`).join("")}</select></label>`).join("")+'<p class="selection-note">色系與版型為選品偏好，不保證每件商品完全符合。</p>';}
@@ -214,7 +271,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.hasAttribute('data-qty')){const item=bag[Number(b.dataset.qty)];item.qty=Math.max(1,item.qty+Number(b.dataset.delta));updateBag();showBag();}
 
 });
-document.addEventListener('keydown',e=>{if(view!=='browse'||$('#modal').open||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowDown'?1:-1);}});
+document.addEventListener('keydown',e=>{if(view!=='browse'||$('#modal').open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowDown'?1:-1);}});
 $('#modal').addEventListener('close',()=>{purchaseIntent=null;});
 window.addEventListener('resize',()=>{if($('#modal').open)placeModal();if(view==='browse')fitProductImage();placeUtility();});
 window.visualViewport?.addEventListener('resize',()=>{if($('#modal').open)placeModal();});

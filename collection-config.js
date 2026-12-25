@@ -24,7 +24,7 @@ globalThis.IAD_COLLECTIONS = (()=>{
   const d=definitions.find(v=>v.slug===slug);
   if(!d)return false;
   if(d.all)return true;
-  if(d.discounted)return p.purchasable===true&&(assignments[p.id]?.includes(slug)||p.salePrice>0&&p.price>p.salePrice);
+  if(d.discounted)return p.purchasable===true&&(p.kind==='lucky-bag'||assignments[p.id]?.includes(slug)||p.salePrice>0&&p.price>p.salePrice);
   if(assignments[p.id]?.includes(slug))return true;
   const brand=normalize(p.brand);
   return d.brand?brand===normalize(d.brand):d.brands?d.brands.some(v=>normalize(v)===brand):!d.excludeBrands.some(v=>normalize(v)===brand);

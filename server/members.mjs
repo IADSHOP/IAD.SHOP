@@ -4,7 +4,7 @@ import {digest} from './admin-auth.mjs';
 const minute=60_000, hour=60*minute, day=24*hour;
 const encoder=new TextEncoder();
 const invalidCode='驗證碼無效或已過期，請再試一次。';
-export const memberActions=['memberStatus','memberSend','memberVerify','memberLogout','memberClaim','memberReview','publicReviews'];
+export const memberActions=['memberStatus','memberSend','memberVerify','memberLogout','memberClaim','memberOpenOrder','memberReview','publicReviews'];
 export const reviewAdminActions=['adminReviews','adminReviewModerate'];
 const emailOf=value=>typeof value==='string'&&value.length<=254&&/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value.trim())?value.trim().toLowerCase():'';
 const tokenValid=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
@@ -150,6 +150,12 @@ export async function memberAction(s,action,p,ip){
  if(!session||!configured(s.env))reject('MEMBER_AUTH','請先完成 Email 驗證。');
  const customer=await identity(s,session.email);
  if(action==='memberClaim')return claim(s,p,session.email,customer,ip);
+ if(action==='memberOpenOrder'){
+  const linked=typeof p.orderId==='string'&&p.orderId.length<=80&&s.rows('SELECT order_id FROM member_orders WHERE order_id=? AND customer_id=?',p.orderId,customer)[0];
+  if(!linked)reject('ORDER_NOT_FOUND','找不到此會員的訂單。');
+  limited(s,'open-order:'+customer,30,hour);
+  return {orderId:p.orderId,accessToken:await s.grantOrderAccess(p.orderId)};
+ }
  if(action==='memberReview')return s.ctx.storage.transactionSync(()=>review(s,p,customer));
  return {enabled:true,signedIn:true,email:session.email,...history(s,linkedOrders(s,customer))};
 }

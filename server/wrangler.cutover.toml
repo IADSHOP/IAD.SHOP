@@ -8,6 +8,7 @@ workers_dev = true
 ALLOWED_ORIGINS = "https://iadshop.github.io,https://iad-shop-storefront.iad-shop.workers.dev,http://127.0.0.1:4173,http://localhost:4173"
 STOREFRONT_URL = "https://iad-shop-storefront.iad-shop.workers.dev/"
 LEGACY_CATALOG_VERSION = "ab373a21dff57f43412f"
+LEGACY_FREE_SHIPPING_THRESHOLD = "999"
 ADMIN_EMAIL = "iad.og.2022@gmail.com"
 BUYER_EMAIL_ENABLED = "false"
 MEMBER_MAIL_ENABLED = "false"

@@ -35,6 +35,13 @@ export class Orders {
  limit(key,max,window){this.sql.exec('DELETE FROM rate WHERE time<?',this.now()-3600000);if(this.rows('SELECT count(*) AS n FROM rate WHERE ip=? AND time>?',key,this.now()-window)[0].n>=max)fail('RATE_LIMIT','查詢或操作過於頻繁，請稍後再試');this.sql.exec('INSERT INTO rate VALUES (?,?)',key,this.now());}
  async schedule(){const due=[];for(const o of this.all())if(core.status(o)==='PENDING')due.push(this.expiry(o));for(const m of this.rows("SELECT next_at FROM outbox WHERE state='PENDING'"))due.push(Math.max(this.now()+1000,m.next_at||0));if(!due.length){if(this.ctx.storage.deleteAlarm)await this.ctx.storage.deleteAlarm();return;}const next=Math.max(this.now()+1000,Math.min(...due));const current=this.ctx.storage.getAlarm?await this.ctx.storage.getAlarm():null;if(!current||current>next||current<=this.now())await this.ctx.storage.setAlarm(next);}
  async authorized(row,token){if(!validToken(token))return false;const hashed=await digest(token);return row.token_hash===hashed||this.rows('SELECT token_hash FROM access_tokens WHERE order_id=? AND token_hash=? AND expires_at>?',row.id,hashed,this.now()).length>0;}
+ async grantOrderAccess(id){
+  const token=randomToken();
+  const hash=await digest(token),now=this.now();
+  this.sql.exec('DELETE FROM access_tokens WHERE expires_at<=?',now);
+  this.sql.exec('INSERT INTO access_tokens VALUES (?,?,?)',hash,id,now+86400000);
+  return token;
+ }
  async perform(action,p={},ip='test'){
   if(memberActions.includes(action)||reviewAdminActions.includes(action))return memberAction(this,action,p,ip);
   const customerResult=customerAction(this,action,p);if(customerResult!==undefined)return customerResult;
@@ -45,7 +52,7 @@ export class Orders {
    this.limit('lookup-ip:'+ip,10,900000);let phone;try{phone=core.phone(p.phone,'手機');}catch{fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');}
    const id=short(p.orderId,80).toUpperCase();if(!/^IAD-\d{4}-\d{4}-\d{3,}$/.test(id))fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');this.limit('lookup-order:'+id,30,3600000);
    this.ctx.storage.transactionSync(()=>this.expire());const row=this.rows('SELECT * FROM orders WHERE id=?',id)[0];let o=row&&JSON.parse(row.data);if(!o||o.contact.phone.replace(/^\+886/,'0')!==phone.replace(/^\+886/,'0'))fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');
-   const token=randomToken();this.sql.exec('DELETE FROM access_tokens WHERE expires_at<?',this.now());this.sql.exec('INSERT INTO access_tokens VALUES (?,?,?)',await digest(token),id,this.now()+86400000);await this.schedule();return {order:this.public(o),accessToken:token};
+   const accessToken=await this.grantOrderAccess(id);await this.schedule();return {order:this.public(o),accessToken};
   }
   if(action==='createOrder'){
    if(!validId(p.requestId)||!validToken(p.accessToken))fail('INVALID_REQUEST','送單識別格式錯誤');
@@ -53,9 +60,12 @@ export class Orders {
    if(prior){const o=JSON.parse(prior.data),items=o.items.map(v=>({productId:v.productId,season:v.season,color:v.color,size:v.size,quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})),incoming=Array.isArray(p.items)?p.items.map(v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})):null;
     const canonical={items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,contact:core.contact(p.contact),delivery:core.delivery(p.delivery),paymentMethod:p.paymentMethod,buyerNote:short(p.buyerNote),...(o.contextVersion===2?{contextVersion:2,attribution:globalThis.IADAttribution.sanitize(p.attribution),privacy:{version:globalThis.IAD_PRIVACY.version,marketingConsent:p.marketingConsent===true}}:{})};
     if(prior.token_hash!==await digest(p.accessToken)||JSON.stringify(items)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await digest(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return this.public(JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',o.orderId)[0].data));}
-   if(p.catalogVersion!==CATALOG_VERSION&&!(p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION&&p.catalogVersion===this.env.LEGACY_CATALOG_VERSION))fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
+   const isLegacy=p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION&&p.catalogVersion===this.env.LEGACY_CATALOG_VERSION;
+   if(p.catalogVersion!==CATALOG_VERSION&&!isLegacy)fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
+   const legacyThreshold=Number(this.env.LEGACY_FREE_SHIPPING_THRESHOLD);
+   const shippingThreshold=isLegacy&&Number.isSafeInteger(legacyThreshold)&&legacyThreshold>0?legacyThreshold:undefined;
    if(p.paymentMethod==='LINE_PAY'&&this.env.LINE_PAY_ENABLED!=='true')fail('INVALID_PAYMENT','LINE Pay 付款入口目前暫停');
-   const validated=core.validateOrder(p,this.products),signature=await digest(JSON.stringify(validated)),tokenHash=await digest(p.accessToken);
+   const validated=core.validateOrder(p,this.products,shippingThreshold),signature=await digest(JSON.stringify(validated)),tokenHash=await digest(p.accessToken);
    const order=this.ctx.storage.transactionSync(()=>{this.expire();const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash)fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
     core.quote(p.items,this.stock(),validated.delivery.method);this.limit('order:'+ip,10,3600000);this.sql.exec('UPDATE counter SET value=value+1 WHERE id=1');const sequence=this.rows('SELECT value FROM counter WHERE id=1')[0].value,now=this.now();const o={...validated,orderId:orderNumber(sequence,new Date(now)),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+TTL).toISOString(),paymentStatus:'PENDING',orderStatus:'NEW',stockState:'RESERVED'};
     this.sql.exec('INSERT INTO orders VALUES (?,?,?,?,?)',o.orderId,p.requestId,signature,tokenHash,JSON.stringify(o));syncCustomer(this,o);this.audit(o,'CREATED');newOrderEmails(o,p.accessToken,this.env).filter((m,i)=>i===0||this.env.BUYER_EMAIL_ENABLED==='true'&&o.contact.email).forEach((m,i)=>this.enqueue(o.orderId+'-new-'+i,m));return o;});await this.schedule();return this.public(order);
