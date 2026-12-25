@@ -9,7 +9,7 @@ export function orderNumber(sequence,now=new Date()){
 export function reportLink(env,order,token){const url=new URL(env.STOREFRONT_URL);url.hash=new URLSearchParams({order:order.orderId,token}).toString();return url.href;}
 export function newOrderEmails(order,token,env){
  const o=order,link=reportLink(env,o,token),d=o.delivery;
- const items=o.items.map(p=>`${p.productName}\n商品編號 ${p.productNumber||p.productId}\n顏色 ${p.color||'—'} / 尺寸 ${p.size||'—'} / 數量 ${p.quantity}\n單價 ${money(p.unitPrice)} / 小計 ${money(p.subtotal)}`).join('\n\n');
+ const items=o.items.map(p=>`${p.productName}\n商品編號 ${p.productNumber||p.productId}\n${p.preferences?'選品偏好 '+Object.entries(p.preferences).map(([k,v])=>k+': '+v).join(' / ')+'\n':''}顏色 ${p.color||'—'} / 尺寸 ${p.size||'—'} / 數量 ${p.quantity}\n單價 ${money(p.unitPrice)} / 小計 ${money(p.subtotal)}`).join('\n\n');
  const address=d.method==='STORE'?`${labels[d.storeType]} ${d.storeName} / 門市代碼 ${d.storeCode}`:`${d.postalCode} ${d.address}`;
  const created=new Date(o.createdAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
  const text=`IAD SHOP\n訂單編號：${o.orderId}\n建立時間：${created}（台灣時間）\n付款截止時間：${new Date(o.expiresAt||Date.parse(o.createdAt)+OrderCore.settings.paymentWindowHours*3600000).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}\n付款方式：${labels[o.paymentMethod]}\n訂單狀態：${OrderCore.statusLabels[OrderCore.status(o)]}\n\n購買人：${o.contact.name}\n手機：${o.contact.phone}\nEmail：${o.contact.email}\n\n配送方式：${labels[d.method]}\n收件人：${d.receiverName}\n收件電話：${d.receiverPhone}\n配送資訊：${address}\n\n${items}\n\n商品總額：${money(o.subtotal)}\n運費：${money(o.shippingFee)}\n折扣：${money(0)}\n訂單總額：${money(o.total)}\n備註：${o.buyerNote||'—'}\n\nIAD SHOP 採先付款後出貨，完成付款並確認款項後才會安排出貨。`;

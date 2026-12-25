@@ -1,3 +1,4 @@
+/* V2 contextual data is first-party and optional; prices remain server-authoritative. */
 /* Shared validation and pricing, also copied to Apps Script Core.gs. */
 globalThis.OrderCore = (() => {
   const settings=globalThis.IAD_SHOP_SETTINGS||(typeof require==='function'?require('./shop-settings.js'):null);
@@ -66,7 +67,8 @@ globalThis.OrderCore = (() => {
       seen.add(key);
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
-      return {productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      const preferences={};if(p.kind==='lucky-bag'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
+      return {...(p.kind==='lucky-bag'?{preferences}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method), total = subtotal + shippingFee;
@@ -79,7 +81,7 @@ globalThis.OrderCore = (() => {
     if (!paymentMethods.includes(payload.paymentMethod)) fail('INVALID_PAYMENT','請選擇付款方式');
     const amounts = quote(payload.items, products, destination.method);
     if (payload.expectedTotal !== amounts.total) fail('PRICE_CHANGED','商品金額有變動，請重新整理並確認金額');
-    return {...amounts, contact:customer, delivery:destination, paymentMethod:payload.paymentMethod, buyerNote:text(payload.buyerNote,'訂單備註',500,false)};
+    return {...amounts, contact:customer, delivery:destination, paymentMethod:payload.paymentMethod, buyerNote:text(payload.buyerNote,'訂單備註',500,false),...(payload.contextVersion===2?{contextVersion:2,attribution:globalThis.IADAttribution.sanitize(payload.attribution),privacy:{version:globalThis.IAD_PRIVACY.version,marketingConsent:payload.marketingConsent===true}}:{})};
   }
   function paymentReport(payload, method) {
     const reference = text(payload.reference,'付款參考資訊',100,false);

@@ -546,6 +546,8 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "全新品",
       "images": [
+        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
@@ -554,9 +556,10 @@ window.CATALOG = {
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
+        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
         "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
       ],
-      "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
+      "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
       "cutoutImage": null,
       "source": "2026 1205-0228/010 YSL 三折皮包",
       "sourceFiles": [

@@ -13,3 +13,6 @@ _site/
 2026 1205-0228/**/*.txt
 2026 1205-0228/**/product.json
 官網重要資訊/
+
+# Staged QR bridge is published only after acceptance.
+_transition/

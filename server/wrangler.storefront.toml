@@ -1,0 +1,15 @@
+# NOT DEPLOYED. Deploy only after acceptance and production API CORS/catalog update.
+name = "iad-shop-storefront"
+main = "storefront-production.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "../_site"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/orders", "/stock", "/admin", "/admin/*", "/*.mp4", "/首頁影片/*"]
+
+[[services]]
+binding = "ORDER_SERVICE"
+service = "iad-shop-orders"

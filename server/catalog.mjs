@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "ab373a21dff57f43412f";
+export const CATALOG_VERSION = "f5fce396b67861dc4286";
 export const RULES = {"shipping":{"freeThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -281,6 +281,8 @@ export const PRODUCTS = [
     "inventory": [],
     "purchasable": false,
     "images": [
+      "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+      "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
@@ -289,9 +291,10 @@ export const PRODUCTS = [
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
+      "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
     ],
-    "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg"
+    "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg"
   },
   {
     "id": "iad-011",

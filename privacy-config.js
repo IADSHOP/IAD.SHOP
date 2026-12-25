@@ -1,0 +1,2 @@
+globalThis.IAD_PRIVACY=Object.freeze({version:'iad-v2-20261225',unpaidRetentionDays:180,notice:'IAD SHOP 為處理訂單、配送、付款對帳與客服，蒐集您提供的姓名、手機、Email、收件資料及必要導流來源。資料保存在受保護的後端，不會公開於網站。未成交資料原則上於 180 天後去識別化；交易及爭議處理紀錄依實際必要性保留。行銷通知為選填，可隨時於訂單頁停止或透過 Instagram 聯絡我們查詢、更正、刪除資料。',marketingLabel:'我願意接收 IAD SHOP 商品及活動通知（選填，可隨時停止）',supportUrl:'https://www.instagram.com/iad.shop'});
+if(typeof module!=='undefined')module.exports=globalThis.IAD_PRIVACY;
