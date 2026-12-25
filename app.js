@@ -69,13 +69,23 @@ function renderViewer(){
  const next=catalog[collection][index+1];if(next){const preload=new Image();preload.src=productImage(next);}
 }
 function fitProductImage(){const image=$('.product-visual img');const fit=()=>{if(!image.naturalWidth)return;const ratio=image.naturalWidth/image.naturalHeight,box=image.clientWidth/image.clientHeight;const cover=Math.abs(ratio/box-1)<.005;image.style.objectFit=cover?'cover':'contain';const visual=image.parentElement,width=cover?image.clientWidth:Math.min(image.clientWidth,image.clientHeight*ratio),height=cover?image.clientHeight:Math.min(image.clientHeight,image.clientWidth/ratio);visual.style.setProperty('--info-top',`${image.offsetTop+(image.clientHeight-height)/2+16}px`);visual.style.setProperty('--info-right',`${visual.clientWidth-image.offsetLeft-image.clientWidth+(image.clientWidth-width)/2+16}px`);};image.addEventListener('load',fit,{once:true});fit();}
-function renderGrid(){view='grid';$('#product').className='grid-host';$('#shop').setAttribute('aria-label',collection.toUpperCase()+' 商品牆');$('#product').innerHTML=`<div class="collection-grid">${catalog[collection].map((p,i)=>`<button class="grid-item" data-jump="${i}" aria-label="查看 ${esc(p.name)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="${esc(p.name)}" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small>${!p.purchasable?'<span class="grid-status">DETAILS PENDING</span>':''}</button>`).join('')}</div>`;}
+function renderGrid(){
+  view='grid';
+  const host=$('#product'),sale=collection==='year-end-sale';
+  host.className=sale?'grid-host sale-host':'grid-host';
+  $('#shop').setAttribute('aria-label',collections.definitions.find(d=>d.slug===collection).label+' 商品牆');
+  const cards=catalog[collection].map((p,i)=>`<button class="grid-item" data-jump="${i}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small>${!p.purchasable?'<span class="grid-status">'+(p.missingRequired?.length?'資料確認中':'已售完')+'</span>':''}</button>`).join('');
+  const template=collections.luckyBagTemplate;
+  host.innerHTML=(sale?`<section class="sale-hero"><p>IAD SHOP</p><h1>YEAR-END<br>SALE</h1><p>年末優惠・現有折扣商品</p></section>`:'')
+   +(cards?'<div class="collection-grid">'+cards+'</div>':emptyCollection())
+   +(sale?`<aside class="sale-preview"><h2>年末福袋預告</h2><p>NT$${template.price} · 尚未開放購買</p><p>內容、件數與可售尺寸確認後公布。</p></aside>`:'');
+ }
 function placeUtility(){const nav=$('.site-utility');if(!nav)return;if(view==='browse'&&$('.purchase')){nav.style.top=($('.purchase').getBoundingClientRect().top-$('#screen').getBoundingClientRect().top)+'px';nav.style.bottom='auto';nav.style.transform='translate(-50%,-50%)';}else{nav.style.removeProperty('top');nav.style.removeProperty('bottom');nav.style.removeProperty('transform');}}
-function render(){if(!catalog[collection].length)view='grid';document.body.dataset.view=view;document.body.dataset.collection='all';$('#collection-name').textContent='ALL';$('[data-back]').setAttribute('aria-label','返回 IAD SHOP 首頁');view==='grid'?renderGrid():renderViewer();if(!catalog[collection].length)$('#product').innerHTML=emptyCollection();updateBag();placeUtility();}
-function emptyCollection(){const template=collections.luckyBagTemplate;return '<div class="empty-collection"><p>'+esc(collections.definitions.find(d=>d.slug===collection)?.label||'COLLECTION')+'</p>'+(collection==='year-end-sale'?'<h2>YEAR-END / COMING SOON</h2><div class="template-card"><small>DRAFT · 尚未開放購買</small><h3>'+esc(template.name)+'</h3><p>NT$'+template.price+' 福袋準備中</p><p>實際內容、件數、尺寸與庫存確認後才會開放。</p><p>'+esc(template.disclaimer)+'</p></div>':'<h2>商品準備中</h2>')+'<button data-collection="all" class="text-action">瀏覽全部商品 →</button></div>';}
+function render(){if(!catalog[collection].length)view='grid';document.body.dataset.view=view;document.body.dataset.collection='all';$('#collection-name').textContent=collection==='year-end-sale'?'SALE':'ALL';$('[data-back]').setAttribute('aria-label','返回 IAD SHOP 首頁');view==='grid'?renderGrid():renderViewer();updateBag();placeUtility();}
+function emptyCollection(){return '<div class="empty-collection"><h2>目前沒有可選商品</h2><button data-collection="all" class="text-action">瀏覽全部商品 →</button></div>';}
 function applyRoute(){run++;switching=false;purchaseIntent=null;if($('#modal').open)$('#modal').close();$('#toast').classList.remove('show');const parts=location.hash.slice(1).split('/'),path=location.pathname.slice(basePath.length).split('/').filter(Boolean);let id='',grid=false,legacy=false;
  if(['all','summer','winter',...collections.definitions.map(d=>d.slug)].includes(parts[0])){collection=['summer','winter'].includes(parts[0])?'all':parts[0];try{id=decodeURIComponent(parts[1]||'');}catch{}grid=parts[2]==='grid';legacy=true;}
- else if(path[0]==='collections'&&collections.definitions.some(d=>d.slug===path[1])){collection=path[1];try{id=decodeURIComponent(path[3]||'');}catch{}grid=path[4]==='grid'||path[2]==='grid';}
+ else if(path[0]==='collections'&&collections.definitions.some(d=>d.slug===path[1])){collection=path[1];try{id=decodeURIComponent(path[3]||'');}catch{}grid=path[4]==='grid'||path[2]==='grid'||collection==='year-end-sale'&&!id;}
  else if(path[0]==='menu'){view='home';showGate();queueMicrotask(showMenu);return;}
  else if(['my-iad','order-tracking','shopping-info','reviews'].includes(path[0])){view='home';showGate();(window.IADCommerce?document.dispatchEvent(new CustomEvent('iad:service',{detail:path[0]})):window.addEventListener('iad:commerce-ready',()=>document.dispatchEvent(new CustomEvent('iad:service',{detail:path[0]})),{once:true}));return;}
  else{view='home';showGate();return;}
@@ -120,7 +130,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.hasAttribute('data-explore')){collection=collections.defaultCollection;index=0;go(basePath+'collections/'+collection+'/');}
  if(b.hasAttribute('data-back'))go(basePath);
  if(b.hasAttribute('data-menu'))showMenu();if(b.hasAttribute('data-collection'))go(basePath+'collections/'+b.dataset.collection+'/');
- if(b.hasAttribute('data-overview'))go(basePath+'collections/all/grid/');
+ if(b.hasAttribute('data-overview'))go(basePath+'collections/'+(collection==='year-end-sale'?'year-end-sale':'all')+'/grid/');
  if(b.hasAttribute('data-jump')){index=Number(b.dataset.jump);go(route(),true);}
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
  if(b.hasAttribute('data-info'))info();

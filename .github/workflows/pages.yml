@@ -1,8 +1,12 @@
-name: Deploy GitHub Pages
+name: Publish legacy QR transition
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_transition:
+        description: "新正式站已驗證，發布舊 QR Code 搬遷頁"
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
   pages: write
@@ -12,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main' && inputs.publish_transition == true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -23,13 +28,12 @@ jobs:
           node-version: '24'
       - run: node scripts/verify-catalog.mjs
       - run: npm test
-      - name: Stage website
-        run: |
-          node scripts/stage-site.mjs
+      - name: Stage legacy bridge
+        run: node scripts/build-transition.mjs https://iad-shop-storefront.iad-shop.workers.dev/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: _transition
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

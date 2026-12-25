@@ -3,7 +3,7 @@ export {Orders};
 export default {
  scheduled(event,env,ctx){return orderWorker.scheduled(event,env,ctx);},
  async fetch(req,env,ctx){const url=new URL(req.url);
-  if(url.pathname.startsWith('/admin')||url.pathname==='/orders'||url.pathname==='/stock')return orderWorker.fetch(req,env,ctx);
+  if(url.pathname.startsWith('/admin')||url.pathname==='/orders'||url.pathname==='/member'||url.pathname==='/stock')return orderWorker.fetch(req,env,ctx);
   // Workers Static Assets does not serve byte ranges itself. Safari requires them for video.
   if(/\.mp4$/i.test(url.pathname)&&req.headers.has('Range')){
    const source=new Request(req);source.headers.delete('Range');const result=await env.ASSETS.fetch(source);if(!result.ok)return result;const bytes=await result.arrayBuffer(),size=bytes.byteLength,match=/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range'));

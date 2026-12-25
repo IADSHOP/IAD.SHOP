@@ -1,3 +1,4 @@
+import {initMembers,cleanMembers,memberAction,memberActions,reviewAdminActions} from './members.mjs';
 import '../attribution.js';
 import '../privacy-config.js';
 import {initializeCustomers,syncCustomer,retentionSweep,customerAction} from './customer-records.mjs';
@@ -17,6 +18,7 @@ export class Orders {
  constructor(ctx,env,products=PRODUCTS,clock=Date.now){this.ctx=ctx;this.env=env;this.products=products;this.clock=clock;this.sql=ctx.storage.sql;
   for(const q of ['CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY,value INTEGER NOT NULL)','INSERT OR IGNORE INTO counter VALUES (1,87)','CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY,request_id TEXT UNIQUE NOT NULL,request_hash TEXT NOT NULL,token_hash TEXT NOT NULL,data TEXT NOT NULL)','CREATE TABLE IF NOT EXISTS reports (request_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,signature TEXT NOT NULL,data TEXT NOT NULL)',"CREATE TABLE IF NOT EXISTS outbox (id TEXT PRIMARY KEY,data TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'PENDING',attempts INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL,next_at INTEGER NOT NULL DEFAULT 0)",'CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL,time INTEGER NOT NULL)','CREATE INDEX IF NOT EXISTS rate_ip ON rate(ip)','CREATE TABLE IF NOT EXISTS access_tokens (token_hash TEXT PRIMARY KEY,order_id TEXT NOT NULL,expires_at INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS audit_events (id INTEGER PRIMARY KEY AUTOINCREMENT,order_id TEXT NOT NULL,event TEXT NOT NULL,data TEXT NOT NULL,time INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS admin_changes (request_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,signature TEXT NOT NULL)'])this.sql.exec(q);
   initializeCustomers(this);
+  initMembers(this);
   if(!this.rows('PRAGMA table_info(outbox)').some(v=>v.name==='next_at'))this.sql.exec('ALTER TABLE outbox ADD COLUMN next_at INTEGER NOT NULL DEFAULT 0');
  }
  rows(q,...args){return this.sql.exec(q,...args).toArray();}
@@ -34,10 +36,11 @@ export class Orders {
  async schedule(){const due=[];for(const o of this.all())if(core.status(o)==='PENDING')due.push(this.expiry(o));for(const m of this.rows("SELECT next_at FROM outbox WHERE state='PENDING'"))due.push(Math.max(this.now()+1000,m.next_at||0));if(!due.length){if(this.ctx.storage.deleteAlarm)await this.ctx.storage.deleteAlarm();return;}const next=Math.max(this.now()+1000,Math.min(...due));const current=this.ctx.storage.getAlarm?await this.ctx.storage.getAlarm():null;if(!current||current>next||current<=this.now())await this.ctx.storage.setAlarm(next);}
  async authorized(row,token){if(!validToken(token))return false;const hashed=await digest(token);return row.token_hash===hashed||this.rows('SELECT token_hash FROM access_tokens WHERE order_id=? AND token_hash=? AND expires_at>?',row.id,hashed,this.now()).length>0;}
  async perform(action,p={},ip='test'){
+  if(memberActions.includes(action)||reviewAdminActions.includes(action))return memberAction(this,action,p,ip);
   const customerResult=customerAction(this,action,p);if(customerResult!==undefined)return customerResult;
   if(action==='adminLoginAttempt'){this.limit('admin-login:'+ip,5,900000);return {accepted:!!p.success};}
-  if(action==='sweep'){this.ctx.storage.transactionSync(()=>this.expire());retentionSweep(this);await this.schedule();return {scheduled:true};}
-  if(action==='getStock'){this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return {catalogVersion:CATALOG_VERSION,serverNow:this.now(),products:this.stock().map(p=>({id:p.id,season:p.season,inventory:p.inventory,purchasable:p.purchasable&&p.inventory.some(v=>v.quantity>0)}))};}
+  if(action==='sweep'){this.ctx.storage.transactionSync(()=>this.expire());retentionSweep(this);cleanMembers(this);await this.schedule();return {scheduled:true};}
+  if(action==='getStock'){this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||CATALOG_VERSION,serverNow:this.now(),products:this.stock().map(p=>({id:p.id,season:p.season,inventory:p.inventory,purchasable:p.purchasable&&p.inventory.some(v=>v.quantity>0)}))};}
   if(action==='lookupOrder'){
    this.limit('lookup-ip:'+ip,10,900000);let phone;try{phone=core.phone(p.phone,'手機');}catch{fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');}
    const id=short(p.orderId,80).toUpperCase();if(!/^IAD-\d{4}-\d{4}-\d{3,}$/.test(id))fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');this.limit('lookup-order:'+id,30,3600000);
@@ -50,7 +53,7 @@ export class Orders {
    if(prior){const o=JSON.parse(prior.data),items=o.items.map(v=>({productId:v.productId,season:v.season,color:v.color,size:v.size,quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})),incoming=Array.isArray(p.items)?p.items.map(v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})):null;
     const canonical={items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,contact:core.contact(p.contact),delivery:core.delivery(p.delivery),paymentMethod:p.paymentMethod,buyerNote:short(p.buyerNote),...(o.contextVersion===2?{contextVersion:2,attribution:globalThis.IADAttribution.sanitize(p.attribution),privacy:{version:globalThis.IAD_PRIVACY.version,marketingConsent:p.marketingConsent===true}}:{})};
     if(prior.token_hash!==await digest(p.accessToken)||JSON.stringify(items)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await digest(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return this.public(JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',o.orderId)[0].data));}
-   if(p.catalogVersion!==CATALOG_VERSION)fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
+   if(p.catalogVersion!==CATALOG_VERSION&&!(p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION&&p.catalogVersion===this.env.LEGACY_CATALOG_VERSION))fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
    if(p.paymentMethod==='LINE_PAY'&&this.env.LINE_PAY_ENABLED!=='true')fail('INVALID_PAYMENT','LINE Pay 付款入口目前暫停');
    const validated=core.validateOrder(p,this.products),signature=await digest(JSON.stringify(validated)),tokenHash=await digest(p.accessToken);
    const order=this.ctx.storage.transactionSync(()=>{this.expire();const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash)fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
@@ -64,7 +67,7 @@ export class Orders {
   if(action==='adminUpdate'||action==='adminStatus'){
    if(action==='adminStatus'&&(p.paymentStatus&&p.paymentStatus!=='PAID'||p.orderStatus&&!['CANCELLED','SHIPPED','COMPLETED'].includes(p.orderStatus)))fail('INVALID_STATUS','請使用新版管理頁面處理付款、退款或訂單狀態');
    const target=p.target||(p.orderStatus==='CANCELLED'?'CANCELLED':p.orderStatus==='SHIPPED'?'SHIPPED':p.orderStatus==='COMPLETED'?'COMPLETED':p.paymentStatus==='PAID'?'PAID':'NOTE');
-   const signature=await digest(JSON.stringify({...p,ip:undefined}));if(action==='adminUpdate'&&!validId(p.requestId))fail('INVALID_REQUEST','管理操作識別錯誤');
+   const signature=await digest(JSON.stringify({...p,ip:undefined,legacyStorefront:undefined}));if(action==='adminUpdate'&&!validId(p.requestId))fail('INVALID_REQUEST','管理操作識別錯誤');
    const result=this.ctx.storage.transactionSync(()=>{this.expire();const row=this.rows('SELECT data FROM orders WHERE id=?',p.orderId)[0];if(!row)fail('UNKNOWN_ORDER','找不到訂單');const o=JSON.parse(row.data),state=core.status(o);if(action==='adminUpdate'){const prior=this.rows('SELECT * FROM admin_changes WHERE request_id=?',p.requestId)[0];if(prior){if(prior.signature!==signature||prior.order_id!==o.orderId)fail('IDEMPOTENCY_CONFLICT','管理操作內容不一致');return o;}}
     if(target==='PAID'){if(!['PENDING','PAYMENT_REPORTED','PAID'].includes(state))fail('INVALID_STATUS','取消或出貨訂單不能直接恢復付款，請先確認庫存與退款處理');o.paymentStatus='PAID';o.stockState='SOLD';o.paidAt=o.paidAt||new Date(this.now()).toISOString();}
     else if(target==='SHIPPED'){if(!['PAID','SHIPPED'].includes(state))fail('INVALID_STATUS','請先確認收款後再出貨');o.orderStatus='SHIPPED';o.stockState='SOLD';o.trackingNumber=short(p.trackingNumber,100);if(!o.trackingNumber)fail('INVALID_FIELD','請輸入物流單號');o.shippedAt=o.shippedAt||new Date(this.now()).toISOString();}
@@ -86,24 +89,37 @@ export class Orders {
    const r={...report,amount:p.amount,createdAt:new Date(this.now()).toISOString()};this.sql.exec('INSERT INTO reports VALUES (?,?,?,?)',p.reportRequestId,p.orderId,signature,JSON.stringify(r));o.paymentStatus='PAYMENT_REPORTED';o.paymentReportedAt=r.createdAt;o.stockState='RESERVED';this.write(o);this.audit(o,'PAYMENT_REPORTED');this.enqueue(o.orderId+'-report',reportEmail(o,r,this.env));return o;});await this.schedule();return this.public(updated);
  }
  async alarm(){this.ctx.storage.transactionSync(()=>this.expire());for(const row of this.rows("SELECT * FROM outbox WHERE state='PENDING' AND next_at<=?",this.now())){if(row.attempts>=8||this.now()-row.created_at>23*3600000){this.sql.exec("UPDATE outbox SET state='FAILED' WHERE id=?",row.id);continue;}this.sql.exec('UPDATE outbox SET attempts=attempts+1,next_at=? WHERE id=?',this.now()+600000,row.id);try{await sendEmail(JSON.parse(row.data),row.id,this.env);this.sql.exec("UPDATE outbox SET state='SENT' WHERE id=?",row.id);}catch{console.error('Email delivery retry',row.id);}}this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();}
- async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...(['getStock','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
+ async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...([...memberActions,...reviewAdminActions,'getStock','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
 }
 export default {async scheduled(event,env,ctx){const stub=env.ORDERS.get(env.ORDERS.idFromName(env.ORDER_OBJECT_NAME||'iad-orders-production'));ctx.waitUntil(stub.fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({action:'sweep'})})));},async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get('Origin'),allowed=(env.ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()),admin=url.pathname.startsWith('/admin');
  const cors={'Access-Control-Allow-Origin':allowed.includes(origin)?origin:'null',Vary:'Origin','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST,GET,OPTIONS','Cache-Control':'no-store'};
  const stub=()=>env.ORDERS.get(env.ORDERS.idFromName(env.ORDER_OBJECT_NAME||'iad-orders-production'));
  const ip=await digest(req.headers.get('CF-Connecting-IP')||'unknown');
- const internal=p=>stub().fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({...p,ip})}));
+ const internal=p=>stub().fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({...p,ip,legacyStorefront:origin==='https://iadshop.github.io'})}));
  if(req.method==='OPTIONS')return new Response(null,{status:allowed.includes(origin)?204:403,headers:cors});
  if(admin&&req.method==='GET'){const authenticated=await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);const nonce=crypto.randomUUID();return new Response(adminPage(authenticated,nonce),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; img-src https: data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`}});}
  if(url.pathname==='/stock'&&req.method==='GET'){const r=await internal({action:'getStock'});return new Response(r.body,{status:r.status,headers:{...cors,'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}});}
  if(req.method!=='POST')return new Response('IAD SHOP ORDERS',{headers:{'Cache-Control':'no-store'}});
  if(Number(req.headers.get('Content-Length'))>65536)return new Response('Too large',{status:413,headers:cors});let p;try{const raw=await req.text();if(raw.length>65536)throw Error();p=JSON.parse(raw);}catch{return Response.json({ok:false,code:'INVALID_REQUEST',message:'格式錯誤'},{status:400,headers:cors});}
+ if(url.pathname==='/member'){
+  if(origin!==url.origin||!allowed.includes(url.origin)||!memberActions.includes(p?.action))return new Response('Forbidden',{status:403});
+  const session=req.headers.get('Cookie')?.match(/(?:^|;\s*)iad_member=([a-f0-9]{64})(?:;|$)/)?.[1];
+  const result=await internal({...p,session}),data=await result.json();
+  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  if(result.ok&&data.sessionToken){
+   headers['Set-Cookie']='iad_member='+data.sessionToken+'; Path=/member; Secure; HttpOnly; SameSite=Strict; Max-Age=28800';
+   delete data.sessionToken;
+  }else if(result.ok&&p.action==='memberLogout'){
+   headers['Set-Cookie']='iad_member=; Path=/member; Secure; HttpOnly; SameSite=Strict; Max-Age=0';
+  }
+  return Response.json(data,{status:result.status,headers});
+ }
  if(url.pathname==='/admin/login'){
   if(origin!==url.origin)return new Response('Forbidden',{status:403});const success=await passwordMatches(p.password,env.ADMIN_TOKEN),limited=await internal({action:'adminLoginAttempt',success});if(!limited.ok)return limited;if(!success)return Response.json({ok:false,message:'登入資料不正確'},{status:401});return Response.json({ok:true},{headers:{'Set-Cookie':sessionCookie(await issueSession(env.ADMIN_TOKEN)),'Cache-Control':'no-store'}});
  }
  if(url.pathname==='/admin/logout'){if(origin!==url.origin)return new Response('Forbidden',{status:403});return Response.json({ok:true},{headers:{'Set-Cookie':'iad_admin=; Path=/admin; Secure; HttpOnly; SameSite=Strict; Max-Age=0','Cache-Control':'no-store'}});}
- if(admin){const bearer=env.ADMIN_TOKEN&&req.headers.get('Authorization')===`Bearer ${env.ADMIN_TOKEN}`,cookie=origin===url.origin&&await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);if(!bearer&&!cookie)return new Response('Unauthorized',{status:401});if(!['adminList','adminUpdate','adminStatus','adminEmails','adminRetryEmail','adminCustomers','adminAttribution','adminExport'].includes(p.action))return new Response('Invalid action',{status:400});}
+ if(admin){const bearer=env.ADMIN_TOKEN&&req.headers.get('Authorization')===`Bearer ${env.ADMIN_TOKEN}`,cookie=origin===url.origin&&await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);if(!bearer&&!cookie)return new Response('Unauthorized',{status:401});if(![...reviewAdminActions,'adminList','adminUpdate','adminStatus','adminEmails','adminRetryEmail','adminCustomers','adminAttribution','adminExport'].includes(p.action))return new Response('Invalid action',{status:400});}
  else{if(url.pathname!=='/orders'||!allowed.includes(origin))return new Response('Forbidden',{status:403,headers:cors});if(!['createOrder','getOrder','lookupOrder','reportPayment','getStock','stopMarketing'].includes(p.action))return new Response('Invalid action',{status:400,headers:cors});if(p.action==='createOrder'&&env.PREVIEW_MODE!=='true'&&!(env.MAIL_RELAY_URL&&env.MAIL_RELAY_SECRET)&&!(env.RESEND_API_KEY&&env.EMAIL_FROM))return Response.json({ok:false,code:'NOT_CONFIGURED',message:'尚未開放線上收單'},{status:503,headers:cors});}
  const result=await internal(p);return new Response(result.body,{status:result.status,headers:{...cors,'Content-Type':'application/json','X-Content-Type-Options':'nosniff'}});
 }};
