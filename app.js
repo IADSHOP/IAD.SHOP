@@ -8,7 +8,7 @@ const priceNumber = n => Number(n).toLocaleString('en-US');
 const productPrices = p => {const actual=p.salePrice||p.price;if(!actual)return "DETAILS PENDING";return `${p.salePrice&&p.price&&p.salePrice<p.price?`<del>${priceNumber(p.price)}</del> `:""}${priceNumber(actual)}${p.discountPercent?`<span class="price-discount">${p.discountPercent}% OFF</span>`:""}`;};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const choices = new Map(), photos = new Map();
-let horizontalHintUsed=false, verticalHintUsed=false;
+let photoTransition;
 const count=n=>String(n).padStart(2,'0');
 let collection='all', index=0, view='home', switching=false, run=0, toastTimer, purchaseIntent=null, gateMode='pending';
 let bag=[];try{const saved=JSON.parse(localStorage.getItem('iad-bag')||'[]');if(Array.isArray(saved))bag=saved.filter(p=>p&&typeof p.name==='string'&&Number.isFinite(Number(p.price))&&Number.isInteger(p.qty)&&p.qty>0);}catch{}
@@ -52,18 +52,42 @@ async function showGate(){
  $('#loading').hidden=gateMode!=='pending';
  if(gateMode==='video'&&!await playPair()){gateMode='poster';videos.forEach(v=>v.pause());$('#opening').classList.add('poster-mode');}
 }
+function productArrow(direction){
+ const previous=direction<0;
+ return `<button class="product-arrow ${previous?'previous-product':'next-product'}" data-step="${direction}" aria-label="${previous?'上一件商品':'下一件商品'}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 7 45 24 26 41 19 34 28 26H3l5-9h20l-9-8z"/></svg></button>`;
+}
+
+function photoControl(total){
+ const position=photoIndex()+1;
+ return `<div class="photo-control" role="group" aria-label="商品照片控制">
+  <button type="button" data-photo="-1" aria-label="上一張商品照片"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 8 6-6 6 6"/></svg></button>
+  <input class="photo-slider" type="range" min="1" max="${total}" value="${position}" aria-label="選擇商品照片" aria-orientation="vertical" aria-valuetext="第 ${position} 張，共 ${total} 張">
+  <button type="button" data-photo="1" aria-label="下一張商品照片"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></button>
+ </div>`;
+}
+
 function renderViewer(){
  const p=current();view='browse';$('#product').className='viewer-host';$('#shop').setAttribute('aria-label','商品瀏覽');
  $('#product').innerHTML=`<article class="product-browser" aria-label="${esc(p.name)}，左右切換商品，上下切換照片">
   <div class="product-visual ${p.cutoutImage&&photoIndex()===0?'has-cutout':''}" aria-label="商品主視覺"><img src="${esc(displayedImage())}" alt="${esc(p.name)} 商品照片 ${photoIndex()+1}" draggable="false" fetchpriority="high">
-   <div class="product-arrows ${horizontalHintUsed?'used':''}">${index>0?`<button class="previous-product" data-step="-1" aria-label="上一件商品"><span>PREV</span><svg viewBox="0 0 32 16" fill="none" aria-hidden="true"><path d="M30 8H3m7-6L3 8l7 6"/></svg></button>`:""}${index<catalog[collection].length-1?`<button class="next-product" data-step="1" aria-label="下一件商品 NEXT"><span>NEXT</span><svg viewBox="0 0 32 16" fill="none" aria-hidden="true"><path d="M2 8h27m-7-6 7 6-7 6"/></svg></button>`:""}</div>
-   ${galleryImages(p).length>1?`<div class="image-hints photo-controls ${verticalHintUsed?'used':''}"><button data-photo="-1" aria-label="上一張商品照片"><svg viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="m4 9 6-6 6 6"/></svg></button><button class="photo-stack" data-photo="1" aria-label="瀏覽下一張商品照片 PHOTOS"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 4h17v17H7zM3 8v17h17"/><path d="m10 17 4-4 3 3 3-4 3 5"/></svg><span>PHOTOS</span></button><button data-photo="1" aria-label="下一張商品照片"><svg viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="m4 3 6 6 6-6"/></svg></button></div>`:''}
+   <div class="product-arrows">${index>0?productArrow(-1):''}${index<catalog[collection].length-1?productArrow(1):''}</div>
+   ${galleryImages(p).length>1?photoControl(galleryImages(p).length):''}
    <button class="info-trigger" data-info aria-label="INFO"><span aria-hidden="true">ⓘ</span> INFO</button>
   </div>
   ${galleryImages(p).length>1?`<span class="image-index" aria-label="圖片位置" aria-live="polite">${count(photoIndex()+1)} / ${count(galleryImages(p).length)}</span>`:""}
   <div class="viewer-footer"><span class="viewer-price">${productPrices(p)}</span><div class="purchase"><button data-add ${p.purchasable?"":"disabled"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z M8 7V5a4 4 0 0 1 8 0v2"/></svg>加入</button><button class="primary" data-buy ${p.purchasable?"":"disabled"}>立即購買 <span>→</span></button></div></div>
  </article>`;
- bindGestures($('.product-visual'));bindWheel($('.product-visual'));
+ bindGestures($('.product-visual'));
+ bindWheel($('.product-visual'));
+ const slider=$('.photo-slider');
+ slider?.addEventListener('input',()=>showPhoto(Number(slider.value)-1));
+ slider?.addEventListener('keydown',event=>{
+  const delta={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
+  if(delta===undefined)return;
+  event.preventDefault();
+  event.stopPropagation();
+  showPhoto(Math.max(0,Math.min(galleryImages(p).length-1,photoIndex()+delta)));
+ });
  fitProductImage();
  placeUtility();
  const next=catalog[collection][index+1];if(next){const preload=new Image();preload.src=productImage(next);}
@@ -94,21 +118,67 @@ function applyRoute(){run++;switching=false;purchaseIntent=null;if($('#modal').o
  $('#opening').hidden=true;$('#loading').hidden=true;$('#shop').hidden=false;videos.forEach(v=>v.pause());render();
 }
 function go(target,replace=false){if($('#modal').open)$('#modal').close();history[replace?'replaceState':'pushState']({},'',target||basePath);applyRoute();(view==='home'?$('[data-explore]'):$('[data-back]')).focus({preventScroll:true});}
-function showMenu(){openModal('<div class="menu-panel"><h2 id="modal-title">MENU</h2>'+collections.definitions.map(d=>'<a href="'+basePath+'collections/'+d.slug+'/" data-category-link="'+d.slug+'">'+esc(d.label)+'</a>').join('')+'<a href="'+basePath+'my-iad/" data-service="my-iad">MY IAD</a><a href="'+basePath+'order-tracking/" data-service="order-tracking">ORDER TRACKING</a><a href="'+basePath+'shopping-info/" data-service="shopping-info">SHOPPING INFO</a><a href="'+basePath+'reviews/" data-service="reviews">CUSTOMER REVIEWS</a><a href="'+basePath+'" data-home-link>返回首頁</a></div>','menu');}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-category-link],[data-service],[data-home-link]');if(a){e.preventDefault();go(a.getAttribute('href'));}});
-async function step(delta,gesture=false){if(view!=='browse'||switching||$('#modal').open)return;if(gesture)horizontalHintUsed=true;const target=index+delta;if(target<0||target>=catalog[collection].length)return;switching=true;const activeRun=++run;
+function showMenu(){
+ const {campaign,categories,services}=collections.menu;
+ const bilingual=(label,subtitle)=>`<span>${esc(label)}</span>${subtitle?`<small lang="zh-Hant">${esc(subtitle)}</small>`:''}`;
+ const destination=new URL(campaign.href,new URL(basePath,location.origin));
+ const background=/^#[a-f0-9]{6}$/i.test(campaign.background)?campaign.background:'#c3c8ac';
+ const campaignImage=campaign.image?`<img src="${esc(campaign.image)}" alt="">`:'';
+ const campaignLink=`<a class="menu-campaign" href="${esc(destination.href)}" ${destination.origin===location.origin?'data-menu-route':''} style="--campaign-background:${background}">${campaignImage}<span class="menu-campaign-copy">${bilingual(campaign.label,campaign.subtitle)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>`;
+ const categoryLinks=categories.map(slug=>{
+  const category=collections.definitions.find(item=>item.slug===slug);
+  return `<a href="${basePath}collections/${slug}/" data-menu-route>${bilingual(category.label,slug==='all'?'所有商品':'')}</a>`;
+ }).join('');
+ const serviceLinks=services.filter(item=>!item.hidden).map(item=>`<a href="${basePath}${item.slug}/" data-menu-route>${bilingual(item.label,item.subtitle)}</a>`).join('');
+ openModal(`<nav class="menu-panel" aria-labelledby="modal-title"><h2 id="modal-title">MENU</h2>${campaignLink}<div class="menu-group">${categoryLinks}</div><div class="menu-group menu-services">${serviceLinks}</div><a class="menu-home" href="${basePath}" data-menu-route>返回首頁</a></nav>`,'menu');
+}
+
+document.addEventListener('click',event=>{
+ const link=event.target.closest('[data-menu-route]');
+ if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const url=new URL(link.href);
+ go(url.pathname+url.search+url.hash);
+});
+async function step(delta){if(view!=='browse'||switching||$('#modal').open)return;const target=index+delta;if(target<0||target>=catalog[collection].length)return;switching=true;const activeRun=++run;
  const el=$('.product-browser');if(!reduced.matches)await el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-delta*24}px) scale(.99)`}],{duration:130,fill:'forwards'}).finished.catch(()=>{});
  if(activeRun!==run)return;index=target;history.replaceState({},'',route());render();
  if(!reduced.matches)await $('.product-browser').animate([{opacity:0,transform:`translateX(${delta*24}px) scale(.99)`},{opacity:1,transform:'translateX(0)'}],{duration:230,easing:'ease-out'}).finished.catch(()=>{});if(activeRun===run)switching=false;
 }
-function changePhoto(delta,gesture=false){if(view!=='browse'||switching||$('#modal').open)return;if(gesture)verticalHintUsed=true;const p=current(),next=(photoIndex()+delta+galleryImages(p).length)%galleryImages(p).length;photos.set(key(),next);const hint=$('.image-hints');if(hint)hint.classList.toggle('used',verticalHintUsed);const position=$('.image-index');if(position)position.textContent=`${count(next+1)} / ${count(galleryImages(p).length)}`;const image=$('.product-visual img');image.src=displayedImage();image.alt=`${p.name} 商品照片 ${next+1}`;fitProductImage();$('.product-visual').classList.toggle('has-cutout',!!p.cutoutImage&&next===0);if(!reduced.matches)image.animate([{opacity:.35,transform:`translateY(${delta*14}px)`},{opacity:1,transform:'translateY(0)'}],{duration:220});}
+function changePhoto(delta){
+ if(view!=='browse'||switching||$('#modal').open)return;
+ const total=galleryImages(current()).length;
+ showPhoto((photoIndex()+delta+total)%total);
+}
+
+function showPhoto(next){
+ if(view!=='browse'||switching||$('#modal').open||next===photoIndex())return;
+ const p=current(),total=galleryImages(p).length;
+ if(next<0||next>=total)return;
+ const direction=Math.sign(next-photoIndex());
+ photos.set(key(),next);
+ const slider=$('.photo-slider');
+ slider.value=String(next+1);
+ slider.setAttribute('aria-valuetext',`第 ${next+1} 張，共 ${total} 張`);
+ $('.image-index').textContent=`${count(next+1)} / ${count(total)}`;
+ const image=$('.product-visual img');
+ image.src=displayedImage();
+ image.alt=`${p.name} 商品照片 ${next+1}`;
+ $('.product-visual').classList.toggle('has-cutout',!!p.cutoutImage&&next===0);
+ fitProductImage();
+ photoTransition?.cancel();
+ if(!reduced.matches)photoTransition=image.animate([
+  {opacity:.58,transform:`translateY(${direction*10}px)`},
+  {opacity:1,transform:'translateY(0)'}
+ ],{duration:200,easing:'ease-out'});
+}
 function bindGestures(el){let start=null,axis=null,suppressUntil=0;const reset=()=>{start=null;axis=null;el.classList.remove('dragging');el.style.removeProperty('--drag-x');el.style.removeProperty('--drag-y');};
- el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;start={x:e.clientX,y:e.clientY};axis=null;el.setPointerCapture(e.pointerId);});
+ el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('button,input'))return;start={x:e.clientX,y:e.clientY};axis=null;el.setPointerCapture(e.pointerId);});
  el.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!axis){if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;if(Math.abs(dx)>Math.abs(dy)*1.35)axis='x';else if(Math.abs(dy)>Math.abs(dx)*1.35)axis='y';else return;}el.classList.add('dragging');el.style.setProperty('--drag-'+axis,`${Math.max(-35,Math.min(35,(axis==='x'?dx:dy)*.16))}px`);});
- el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y,locked=axis;reset();if(locked)suppressUntil=Date.now()+400;if(locked==='x'&&Math.abs(dx)>45)step(dx<0?1:-1,true);if(locked==='y'&&Math.abs(dy)>45)changePhoto(dy<0?1:-1,true);});
+ el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y,locked=axis;reset();if(locked)suppressUntil=Date.now()+400;if(locked==='x'&&Math.abs(dx)>45)step(dx<0?1:-1);if(locked==='y'&&Math.abs(dy)>45)changePhoto(dy<0?1:-1);});
  el.addEventListener('pointercancel',reset);el.addEventListener('lostpointercapture',reset);el.addEventListener('click',e=>{if(Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
 }
-function bindWheel(el){let last=0,total=0,axis='',locked=false;el.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const now=performance.now();if(now-last>220){total=0;axis='';locked=false;}last=now;if(locked)return;const x=Math.abs(e.deltaX),y=Math.abs(e.deltaY);if(!axis){if(x>y*1.35)axis='x';else if(y>x*1.35)axis='y';else return;}total+=(axis==='x'?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);if(Math.abs(total)>65){locked=true;axis==='x'?step(total>0?1:-1,true):changePhoto(total>0?1:-1,true);}}, {passive:false});}
+function bindWheel(el){let last=0,total=0,axis='',locked=false;el.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const now=performance.now();if(now-last>220){total=0;axis='';locked=false;}last=now;if(locked)return;const x=Math.abs(e.deltaX),y=Math.abs(e.deltaY);if(!axis){if(x>y*1.35)axis='x';else if(y>x*1.35)axis='y';else return;}total+=(axis==='x'?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);if(Math.abs(total)>65){locked=true;axis==='x'?step(total>0?1:-1):changePhoto(total>0?1:-1);}}, {passive:false});}
 
 function placeModal(){const r=$('#screen').getBoundingClientRect();Object.assign($('#modal').style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});}
 function openModal(content,mode='info'){const modal=$('#modal');modal.dataset.mode=mode;$('#modal-content').innerHTML=content;placeModal();if(!modal.open)modal.showModal();$('#modal-content').scrollTop=0;}
