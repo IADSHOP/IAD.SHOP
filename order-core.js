@@ -45,8 +45,12 @@ globalThis.OrderCore = (() => {
     if (!deliveryMethods.includes(method)) fail('INVALID_DELIVERY','請選擇配送方式');
     return subtotal>=freeThreshold?0:settings.shipping.fees[method];
   }
+  const maxItemQuantity=99;
   function availableUnits(product, color, size) {
     if (!product?.purchasable) return 0;
+    if (product.kind==='lucky-bag' && product.stockMode==='manual') {
+      return !color && !size ? maxItemQuantity : 0;
+    }
     return product.inventory?.find(v => v.color === color && v.size === size)?.quantity || 0;
   }
   function netSpend(order) {
@@ -62,7 +66,7 @@ globalThis.OrderCore = (() => {
       if (!p) fail('UNKNOWN_PRODUCT','商品已不存在，請重新加入購物袋');
       if (!p.purchasable) fail('UNAVAILABLE_PRODUCT',p.availability==='sold-out'?`${p.name} 已售完，請調整購物袋`:`${p.name} 資料尚待確認，暫不開放購買`);
       const quantity = item.quantity;
-      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) fail('INVALID_QUANTITY','每項商品數量需為 1–99');
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > maxItemQuantity) fail('INVALID_QUANTITY','每項商品數量需為 1–99');
       const color = typeof item.color === 'string' ? item.color : '';
       const size = typeof item.size === 'string' ? item.size : '';
       if ((p.colors.length ? !p.colors.includes(color) : color !== '') || (p.sizes.length ? !p.sizes.includes(size) : size !== '')) fail('INVALID_OPTION',`${p.name} 的顏色或尺寸無效，請重新選擇`);
@@ -73,7 +77,7 @@ globalThis.OrderCore = (() => {
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
       const preferences={};if(p.kind==='lucky-bag'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
-      return {...(p.kind==='lucky-bag'?{preferences}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      return {...(Object.keys(preferences).length?{preferences}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method,freeThreshold), total = subtotal + shippingFee;

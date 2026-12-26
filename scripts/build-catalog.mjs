@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {luckyBagOffers} from '../server/lucky-bag-offers.mjs';
+import {luckyBagOffers,makeManualLuckyBag} from '../server/lucky-bag-offers.mjs';
 export const SOURCE_FOLDER='2026 1205-0228';
 export function normalizeOptions(value){
  const values=Array.isArray(value)?value:[String(value??'')];
@@ -10,11 +10,11 @@ export function normalizeOptions(value){
 const aliases={1:['winter-06'],2:['winter-07'],3:['winter-08'],4:['winter-09'],5:['winter-11'],6:['summer-4'],9:['summer-5'],11:['summer-3']};
 export const retiredProductNumbers=['011'];
 const natural=(a,b)=>a.localeCompare(b,'en',{numeric:true});
-export function buildCatalog(root=process.cwd()){
+export function buildCatalog(root=process.cwd(),{includeLaunchBags=false}={}){
  const group=path.join(root,SOURCE_FOLDER);
  const dirs=fs.readdirSync(group,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d{3,}(?:\s|$)/.test(d.name)&&!retiredProductNumbers.includes(String(parseInt(d.name)).padStart(3,'0'))).sort((a,b)=>parseInt(a.name)-parseInt(b.name));
  const used=new Set();let previous=[];try{previous=JSON.parse(fs.readFileSync(path.join(root,'catalog.js'),'utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,'')).all||[];}catch{}
- return {all:dirs.map(d=>{
+ const products=dirs.map(d=>{
   const sort=parseInt(d.name),number=String(sort).padStart(3,'0');
   if(used.has(sort))throw Error('Duplicate product number: '+number);used.add(sort);
   const base=path.join(group,d.name),entries=[];
@@ -71,9 +71,16 @@ export function buildCatalog(root=process.cwd()){
   }
   const purchasable=!missingRequired.length&&inventory.some(v=>v.quantity>0);
   return {...(luckyBag?{kind:'lucky-bag',pieceCount:Number.isSafeInteger(meta.pieceCount)&&meta.pieceCount>0?meta.pieceCount:null,preferenceOptions:meta.preferenceOptions||{}}:{}),id:reservedOffer?.slug||'iad-'+number,number,sort,season:'all',brand,name,nameZh,nameEn,price:originalPrice,salePrice,referencePrice,discountPercent:originalPrice&&salePrice&&salePrice<originalPrice?Math.round((1-salePrice/originalPrice)*100):null,colors,sizes,inventory,stockCount:inventory.length?inventory.reduce((n,v)=>n+v.quantity,0):null,unknownVariants,purchasable,missingRequired,warnings,description,material,fit,delivery,sizeGuide,sizeInfo:sizeGuide,fitReport,tryOn:fitReport,condition:lines.includes('全新品')?'全新品':'',images:files.map(asset),coverImage:files.length?asset(meta.coverImage||files[0]):null,cutoutImage:meta.cutoutImage?asset(meta.cutoutImage):null,source:[SOURCE_FOLDER,d.name].join('/'),sourceFiles:notes,legacyIds:[...new Set([...(aliases[sort]||[]),...(meta.id?[meta.id]:[])])],missingOptional:[!description&&'商品介紹',!material&&'材質',!sizeGuide&&'尺寸表',!fit&&'版型',!fitReport&&'試穿資訊',!delivery&&'備貨／配送說明'].filter(Boolean)};
- })};
+ });
+ const launchBags=includeLaunchBags?luckyBagOffers.filter(offer=>!used.has(Number(offer.number))).map(makeManualLuckyBag):[];
+ return {all:[...products,...launchBags].sort((a,b)=>a.sort-b.sort)};
 }
-export function catalogAudit(catalog){return {source:SOURCE_FOLDER,count:catalog.all.length,missingNumbers:Array.from({length:Math.max(0,...catalog.all.map(p=>p.sort))},(_,i)=>i+1).filter(n=>!catalog.all.some(p=>p.sort===n)).map(n=>String(n).padStart(3,'0')),products:catalog.all.map(p=>({number:p.number,name:p.name,brand:p.brand,source:p.source,sourceFiles:p.sourceFiles,images:p.images.length,coverImage:p.coverImage,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,purchasable:p.purchasable,missingRequired:p.missingRequired,missingOptional:p.missingOptional,warnings:p.warnings}))};}
+export function catalogAudit(catalog){
+ const sourceProducts=catalog.all.filter(p=>p.source);
+ const missingNumbers=Array.from({length:Math.max(0,...sourceProducts.filter(p=>!luckyBagOffers.some(offer=>offer.number===p.number)).map(p=>p.sort))},(_,i)=>i+1)
+  .filter(n=>!sourceProducts.some(p=>p.sort===n)).map(n=>String(n).padStart(3,'0'));
+ return {source:SOURCE_FOLDER,count:catalog.all.length,missingNumbers,products:catalog.all.map(p=>({number:p.number,name:p.name,brand:p.brand,source:p.source,sourceFiles:p.sourceFiles,images:p.images.length,coverImage:p.coverImage,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,purchasable:p.purchasable,missingRequired:p.missingRequired,missingOptional:p.missingOptional,warnings:p.warnings}))};
+}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const catalog=buildCatalog();fs.writeFileSync('catalog.js','window.CATALOG = '+JSON.stringify(catalog,null,2)+';\n');fs.writeFileSync('catalog-audit.json',JSON.stringify(catalogAudit(catalog),null,2)+'\n');console.log('ALL catalog:',catalog.all.length,'products; purchase-ready:',catalog.all.filter(p=>p.purchasable).length);
+ const catalog=buildCatalog(process.cwd(),{includeLaunchBags:true});fs.writeFileSync('catalog.js','window.CATALOG = '+JSON.stringify(catalog,null,2)+';\n');fs.writeFileSync('catalog-audit.json',JSON.stringify(catalogAudit(catalog),null,2)+'\n');console.log('ALL catalog:',catalog.all.length,'products; purchase-ready:',catalog.all.filter(p=>p.purchasable).length);
 }

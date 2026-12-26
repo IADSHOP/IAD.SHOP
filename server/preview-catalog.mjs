@@ -2,7 +2,7 @@ import {CATALOG_VERSION,PRODUCTS} from './catalog.mjs';
 
 import {luckyBagOffers} from './lucky-bag-offers.mjs';
 
-export const PREVIEW_BAGS=luckyBagOffers.filter(offer=>!PRODUCTS.some(p=>p.id===offer.slug)).map(({slug,...offer})=>{
+export const PREVIEW_BAGS=luckyBagOffers.filter(offer=>!PRODUCTS.some(p=>p.id===offer.slug&&p.stockMode!=='manual')).map(({slug,...offer})=>{
  const sizes=['M','L'],color='測試規格',image='./assets/qa/lucky-bag.svg';
  return {
   ...offer,id:slug,sort:Number(offer.number),season:'all',kind:'lucky-bag',testOnly:true,
@@ -13,6 +13,6 @@ export const PREVIEW_BAGS=luckyBagOffers.filter(offer=>!PRODUCTS.some(p=>p.id===
   images:[image],coverImage:image
  };
 });
-export const PREVIEW_PRODUCTS=[...PRODUCTS,...PREVIEW_BAGS];
+export const PREVIEW_PRODUCTS=[...PRODUCTS.filter(p=>!PREVIEW_BAGS.some(bag=>bag.id===p.id)),...PREVIEW_BAGS];
 // Increment the fixture revision whenever test SKUs/options/stock rules change.
 export const PREVIEW_CATALOG_VERSION=CATALOG_VERSION+'-qa-bags-1';

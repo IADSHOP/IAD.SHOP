@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import worker,{Orders} from '../server/worker.mjs';
 import siteWorker from '../server/site-worker.mjs';
-import {CATALOG_VERSION} from '../server/catalog.mjs';
+import {CATALOG_VERSION,PRODUCTS} from '../server/catalog.mjs';
+import {luckyBagOffers} from '../server/lucky-bag-offers.mjs';
 import {PREVIEW_BAGS,PREVIEW_CATALOG_VERSION} from '../server/preview-catalog.mjs';
 import '../collection-config.js';
 import vm from 'node:vm';
@@ -11,7 +12,7 @@ import fs from 'node:fs';
 const core=globalThis.OrderCore;
 function setup(){let time=Date.UTC(2026,11,25),alarm;const db=new DatabaseSync(':memory:'),ctx={storage:{sql:{exec(q,...args){const p=db.prepare(q);if(/^\s*(SELECT|PRAGMA)/i.test(q))return{toArray:()=>p.all(...args)};p.run(...args);return{toArray:()=>[]};}},transactionSync(f){db.exec('BEGIN');try{const r=f();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},async setAlarm(t){alarm=t;},async getAlarm(){return alarm;},async deleteAlarm(){alarm=null;}}};const products=[{id:'TEST-LUCKY',number:'099',season:'all',name:'TEST LUCKY BAG',kind:'lucky-bag',preferenceOptions:{colorTone:['深色系','無偏好'],fit:['寬鬆','無偏好']},price:599,colors:['隨機選品'],sizes:['L'],images:['./test.jpg'],inventory:[{color:'隨機選品',size:'L',quantity:5}],purchasable:true}],env={ADMIN_TOKEN:'TEST-PRIVATE-ADMIN-KEY',PREVIEW_MODE:'true',ORDER_OBJECT_NAME:'TEST-ISOLATED',ALLOWED_ORIGINS:'https://preview.example',STOREFRONT_URL:'https://preview.example/',ADMIN_EMAIL:'iad.og.2022@gmail.com',LINE_PAY_ENABLED:'true',BANK_NAME:'TEST',BANK_CODE:'000',BANK_HOLDER:'TEST',BANK_ACCOUNT:'000'};const service=new Orders(ctx,env,products,()=>time);env.ORDERS={idFromName:v=>{assert.equal(v,'TEST-ISOLATED');return v;},get:()=>({fetch:r=>service.fetch(r)})};const payload=()=>({requestId:crypto.randomUUID(),accessToken:'a'.repeat(64),catalogVersion:CATALOG_VERSION,items:[{productId:'TEST-LUCKY',season:'all',color:'隨機選品',size:'L',quantity:1,preferences:{colorTone:'深色系',fit:'寬鬆'}}],contact:{name:'TEST CUSTOMER',phone:'0912345678',email:'test@example.invalid'},delivery:{method:'STORE',receiverName:'TEST CUSTOMER',receiverPhone:'0912345678',storeType:'SEVEN_ELEVEN',storeName:'TEST',storeCode:'000000'},paymentMethod:'BANK_TRANSFER',buyerNote:'TEST isolated',expectedTotal:599,contextVersion:2,attribution:{utm_source:'instagram',utm_campaign:'TEST-YEAR-END',landingPath:'/collections/year-end-sale/',category:'year-end-sale',token:'NEVER-STORE'},marketingConsent:false});return {db,ctx,env,service,payload,advance:ms=>time+=ms};}
 const admin=(id,target,more={})=>({orderId:id,target,requestId:crypto.randomUUID(),...more});
-test('test-only offers are available only in the preview runtime',async()=>{
+test('production accepts the three approved offers with manual stock, while test variants stay isolated',async()=>{
  const preview=setup(),production=setup();
  const testingService=new Orders(preview.ctx,preview.env);
  const liveService=new Orders(production.ctx,{...production.env,PREVIEW_MODE:'false'});
@@ -19,13 +20,24 @@ test('test-only offers are available only in the preview runtime',async()=>{
  const live=await liveService.perform('getStock');
  assert.equal(prepared.catalogVersion,PREVIEW_CATALOG_VERSION);
  assert.equal(live.catalogVersion,CATALOG_VERSION);
+ assert.deepEqual(PRODUCTS.filter(p=>IAD_COLLECTIONS.includes('year-end-sale',p)).map(p=>p.id),luckyBagOffers.map(o=>o.slug));
  for(const bag of PREVIEW_BAGS){
-  assert.ok(prepared.products.some(p=>p.id===bag.id&&p.purchasable));
-  assert.ok(live.products.every(p=>p.id!==bag.id));
+  assert.ok(prepared.products.some(p=>p.id===bag.id&&p.purchasable&&p.inventory.length));
+  assert.ok(live.products.some(p=>p.id===bag.id&&p.purchasable&&p.stockMode==='manual'&&!p.inventory.length));
   const request=production.payload();
   request.items=[{productId:bag.id,season:'all',color:bag.colors[0],size:bag.sizes[0],quantity:1}];
   request.expectedTotal=bag.price;
-  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'UNKNOWN_PRODUCT'});
+  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'INVALID_OPTION'});
+  request.items=[{productId:bag.id,season:'all',quantity:5}];
+  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'PRICE_CHANGED'});
+  request.expectedTotal=5*bag.price;
+  const order=await liveService.perform('createOrder',request);
+  const repeated=await liveService.perform('createOrder',request);
+  assert.equal(order.orderId,repeated.orderId);
+  assert.equal(order.total,request.expectedTotal);
+  assert.equal(order.shippingFee,0);
+  assert.equal(order.items[0].quantity,5);
+  assert.ok((await liveService.perform('getStock')).products.find(p=>p.id===bag.id).purchasable);
  }
 });
 test('Email verification, private order claim, lifetime spend and moderated verified review',async()=>{
@@ -135,7 +147,7 @@ test('legacy checkout remains compatible during cutover without accepting forged
  assert.equal(recovered.total,original.total);
  assert.equal(recovered.expiresAt,original.expiresAt);
 });
-test('stable categories use explicit brands and assignments; lucky bag stays an unsellable draft',()=>{const c=IAD_COLLECTIONS;assert.ok(c.includes('stussy',{brand:'STUSSY'}));assert.ok(c.includes('stussy',{brand:'STÜSSY'}));assert.ok(c.includes('selected-goods',{brand:'CARHARTT WIP'}));assert.equal(c.includes('year-end-sale',{id:'iad-001',brand:'STÜSSY'}),false);assert.equal(c.includes('year-end-sale',{id:'sale',purchasable:true,price:1000,salePrice:800}),true);assert.equal(c.includes('year-end-sale',{id:'draft',purchasable:false,price:1000,salePrice:800}),false);assert.equal(c.luckyBagTemplate.price,599);assert.equal(c.luckyBagTemplate.purchasable,false);assert.equal(c.luckyBagTemplate.inventory.length,0);assert.equal(c.luckyBagTemplate.pieceCount,null);});
+test('stable categories retain brand filters and exclude regular discounts from year-end sale',()=>{const c=IAD_COLLECTIONS;assert.ok(c.includes('stussy',{brand:'STUSSY'}));assert.ok(c.includes('stussy',{brand:'STÜSSY'}));assert.ok(c.includes('selected-goods',{brand:'CARHARTT WIP'}));assert.equal(c.includes('year-end-sale',{id:'iad-001',brand:'STÜSSY'}),false);assert.equal(c.includes('year-end-sale',{id:'sale',purchasable:true,price:1000,salePrice:800}),false);assert.ok(c.includes('year-end-sale',{kind:'lucky-bag'}));assert.equal(c.luckyBagTemplate.purchasable,false);});
 test('UTM context never saves private URL parameters, raw query strings or arbitrary landing data',()=>{assert.deepEqual(IADAttribution.sanitize({utm_source:'ig',utm_campaign:'a'.repeat(150),landingPath:'/order?token=private',token:'private',email:'private'}),{utm_source:'ig',utm_campaign:'a'.repeat(100)});});
 test('lucky bag preferences reach saved order; unsupported values cannot change price or stock',async()=>{const s=setup(),p=s.payload(),o=await s.service.perform('createOrder',p);assert.deepEqual(o.items[0].preferences,p.items[0].preferences);assert.equal(o.total,599);assert.equal((await s.service.perform('createOrder',p)).orderId,o.orderId);const forged=s.payload();forged.items[0].preferences.fit='保證指定品牌';await assert.rejects(()=>s.service.perform('createOrder',forged),{code:'INVALID_OPTION'});assert.equal(s.service.rows('SELECT * FROM orders').length,1);});
 test('unverified matching contact info never merges customers; unpaid orders do not count as spend',async()=>{const s=setup();await s.service.perform('createOrder',s.payload());await s.service.perform('createOrder',s.payload());let d=await s.service.perform('adminCustomers',{});assert.equal(d.total,2);assert.notEqual(d.customers[0].customerId,d.customers[1].customerId);assert.ok(d.customers.every(c=>c.actualSpend===0&&c.state==='PROSPECT'&&!c.identityVerified));const id=d.customers[0].orders[0].orderId;await s.service.perform('adminUpdate',admin(id,'PAID'));await s.service.perform('adminUpdate',admin(id,'PAID'));d=await s.service.perform('adminCustomers',{});const customer=d.customers.find(c=>c.orders[0].orderId===id);assert.equal(customer.actualSpend,599);assert.equal(customer.paidOrderCount,1);assert.equal(customer.state,'CUSTOMER');});

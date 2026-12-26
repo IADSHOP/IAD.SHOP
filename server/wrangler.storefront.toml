@@ -1,4 +1,4 @@
-# NOT DEPLOYED. Deploy only after acceptance and production API CORS/catalog update.
+# Production storefront static assets and the existing order service.
 name = "iad-shop-storefront"
 main = "storefront-production.mjs"
 compatibility_date = "2026-12-01"

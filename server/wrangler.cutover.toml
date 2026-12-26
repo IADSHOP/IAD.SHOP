@@ -4,7 +4,7 @@ compatibility_date = "2026-10-07"
 workers_dev = true
 
 [vars]
-# Prepared for the storefront cutover. Publish only after the live checks in V2-REVIEW.md.
+# Preserve the existing order service and SQLite namespace during storefront cutover.
 ALLOWED_ORIGINS = "https://iadshop.github.io,https://iad-shop-storefront.iad-shop.workers.dev,http://127.0.0.1:4173,http://localhost:4173"
 STOREFRONT_URL = "https://iad-shop-storefront.iad-shop.workers.dev/"
 LEGACY_CATALOG_VERSION = "ab373a21dff57f43412f"

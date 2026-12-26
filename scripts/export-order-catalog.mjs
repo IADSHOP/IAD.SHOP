@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import '../shop-settings.js';
 const context={window:{}};vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
-const products=Object.values(context.window.CATALOG).flat().map(p=>({...((p.kind==='lucky-bag')?{kind:p.kind,preferenceOptions:p.preferenceOptions||{}}:{}),id:p.id,number:p.number,brand:p.brand,season:p.season,name:p.name,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,purchasable:p.purchasable,images:p.images,coverImage:p.coverImage||p.images[0]}));
+const products=Object.values(context.window.CATALOG).flat().map(p=>({...((p.kind==='lucky-bag')?{kind:p.kind,preferenceOptions:p.preferenceOptions||{}}:{}),...(p.stockMode==='manual'?{stockMode:p.stockMode}:{}),id:p.id,number:p.number,brand:p.brand,season:p.season,name:p.name,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,purchasable:p.purchasable,images:p.images,coverImage:p.coverImage||p.images[0]}));
 const rules={shipping:globalThis.IAD_SHOP_SETTINGS.shipping,paymentWindowHours:globalThis.IAD_SHOP_SETTINGS.paymentWindowHours,schema:globalThis.IAD_SHOP_SETTINGS.orderSchemaVersion};
 const version=crypto.createHash('sha256').update(JSON.stringify({products,rules})).digest('hex').slice(0,20);
 fs.mkdirSync('server',{recursive:true});

@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "c90a5711642a3c428ea4";
+export const CATALOG_VERSION = "607a3b9b544ceb569e67";
 export const RULES = {"shipping":{"freeThreshold":299,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -316,5 +316,65 @@ export const PRODUCTS = [
       "./2026%201205-0228/012%20NIKE/NikeDunkHighGameRoyal3.0_1445x.jpg"
     ],
     "coverImage": "./2026%201205-0228/012%20NIKE/body_99PVYk.jpg"
+  },
+  {
+    "kind": "lucky-bag",
+    "preferenceOptions": {},
+    "stockMode": "manual",
+    "id": "iad-lucky-bag-599",
+    "number": "901",
+    "brand": "IAD",
+    "season": "all",
+    "name": "IAD LUCKY BAG",
+    "price": 599,
+    "salePrice": null,
+    "colors": [],
+    "sizes": [],
+    "inventory": [],
+    "purchasable": true,
+    "images": [
+      "./assets/menu/lucky-bag.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag.svg"
+  },
+  {
+    "kind": "lucky-bag",
+    "preferenceOptions": {},
+    "stockMode": "manual",
+    "id": "iad-lucky-bag-888",
+    "number": "902",
+    "brand": "IAD",
+    "season": "all",
+    "name": "IAD LUCKY BAG",
+    "price": 888,
+    "salePrice": null,
+    "colors": [],
+    "sizes": [],
+    "inventory": [],
+    "purchasable": true,
+    "images": [
+      "./assets/menu/lucky-bag.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag.svg"
+  },
+  {
+    "kind": "lucky-bag",
+    "preferenceOptions": {},
+    "stockMode": "manual",
+    "id": "stussy-lucky-bag-8888",
+    "number": "903",
+    "brand": "STÜSSY",
+    "season": "all",
+    "name": "STÜSSY LUCKY BAG",
+    "price": 8888,
+    "salePrice": null,
+    "colors": [],
+    "sizes": [],
+    "inventory": [],
+    "purchasable": true,
+    "images": [
+      "./assets/menu/lucky-bag.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag.svg"
   }
 ];

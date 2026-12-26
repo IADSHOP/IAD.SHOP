@@ -633,6 +633,72 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ]
+    },
+    {
+      "number": "901",
+      "name": "IAD LUCKY BAG",
+      "brand": "IAD",
+      "price": 599,
+      "id": "iad-lucky-bag-599",
+      "sort": 901,
+      "season": "all",
+      "kind": "lucky-bag",
+      "stockMode": "manual",
+      "purchasable": true,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "legacyIds": [],
+      "missingRequired": [],
+      "images": [
+        "./assets/menu/lucky-bag.svg"
+      ],
+      "coverImage": "./assets/menu/lucky-bag.svg"
+    },
+    {
+      "number": "902",
+      "name": "IAD LUCKY BAG",
+      "brand": "IAD",
+      "price": 888,
+      "id": "iad-lucky-bag-888",
+      "sort": 902,
+      "season": "all",
+      "kind": "lucky-bag",
+      "stockMode": "manual",
+      "purchasable": true,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "legacyIds": [],
+      "missingRequired": [],
+      "images": [
+        "./assets/menu/lucky-bag.svg"
+      ],
+      "coverImage": "./assets/menu/lucky-bag.svg"
+    },
+    {
+      "number": "903",
+      "name": "STÜSSY LUCKY BAG",
+      "brand": "STÜSSY",
+      "price": 8888,
+      "id": "stussy-lucky-bag-8888",
+      "sort": 903,
+      "season": "all",
+      "kind": "lucky-bag",
+      "stockMode": "manual",
+      "purchasable": true,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "legacyIds": [],
+      "missingRequired": [],
+      "images": [
+        "./assets/menu/lucky-bag.svg"
+      ],
+      "coverImage": "./assets/menu/lucky-bag.svg"
     }
   ]
 };

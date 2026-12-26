@@ -1,6 +1,6 @@
 {
   "source": "2026 1205-0228",
-  "count": 9,
+  "count": 12,
   "missingNumbers": [
     "007",
     "008",
@@ -365,6 +365,51 @@
         "庫存規格待確認：us8(26cm)*1",
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
       ]
+    },
+    {
+      "number": "901",
+      "name": "IAD LUCKY BAG",
+      "brand": "IAD",
+      "images": 1,
+      "coverImage": "./assets/menu/lucky-bag.svg",
+      "price": 599,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "stockMode": "manual",
+      "purchasable": true,
+      "missingRequired": []
+    },
+    {
+      "number": "902",
+      "name": "IAD LUCKY BAG",
+      "brand": "IAD",
+      "images": 1,
+      "coverImage": "./assets/menu/lucky-bag.svg",
+      "price": 888,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "stockMode": "manual",
+      "purchasable": true,
+      "missingRequired": []
+    },
+    {
+      "number": "903",
+      "name": "STÜSSY LUCKY BAG",
+      "brand": "STÜSSY",
+      "images": 1,
+      "coverImage": "./assets/menu/lucky-bag.svg",
+      "price": 8888,
+      "salePrice": null,
+      "colors": [],
+      "sizes": [],
+      "inventory": [],
+      "stockMode": "manual",
+      "purchasable": true,
+      "missingRequired": []
     }
   ]
 }

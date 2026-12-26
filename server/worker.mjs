@@ -48,7 +48,7 @@ export class Orders {
   const customerResult=customerAction(this,action,p);if(customerResult!==undefined)return customerResult;
   if(action==='adminLoginAttempt'){this.limit('admin-login:'+ip,5,900000);return {accepted:!!p.success};}
   if(action==='sweep'){this.ctx.storage.transactionSync(()=>this.expire());retentionSweep(this);cleanMembers(this);await this.schedule();return {scheduled:true};}
-  if(action==='getStock'){this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),products:this.stock().map(p=>({id:p.id,season:p.season,inventory:p.inventory,purchasable:p.purchasable&&p.inventory.some(v=>v.quantity>0)}))};}
+  if(action==='getStock'){this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),products:this.stock().map(p=>({id:p.id,season:p.season,inventory:p.inventory,...(p.stockMode==='manual'?{stockMode:p.stockMode}:{}),purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.purchasable&&p.inventory.some(v=>v.quantity>0)}))};}
   if(action==='lookupOrder'){
    this.limit('lookup-ip:'+ip,10,900000);let phone;try{phone=core.phone(p.phone,'手機');}catch{fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');}
    const id=short(p.orderId,80).toUpperCase();if(!/^IAD-\d{4}-\d{4}-\d{3,}$/.test(id))fail('ORDER_NOT_FOUND','訂單編號或手機號碼不正確');this.limit('lookup-order:'+id,30,3600000);
@@ -58,7 +58,9 @@ export class Orders {
   if(action==='createOrder'){
    if(!validId(p.requestId)||!validToken(p.accessToken))fail('INVALID_REQUEST','送單識別格式錯誤');
    const prior=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];
-   if(prior){const o=JSON.parse(prior.data),items=o.items.map(v=>({productId:v.productId,season:v.season,color:v.color,size:v.size,quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})),incoming=Array.isArray(p.items)?p.items.map(v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences?{preferences:v.preferences}:{})})):null;
+   if(prior){const o=JSON.parse(prior.data);
+    const itemIdentity=v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences&&Object.keys(v.preferences).length?{preferences:v.preferences}:{})});
+    const items=o.items.map(itemIdentity),incoming=Array.isArray(p.items)?p.items.map(itemIdentity):null;
     const canonical={items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,contact:core.contact(p.contact),delivery:core.delivery(p.delivery),paymentMethod:p.paymentMethod,buyerNote:short(p.buyerNote),...(o.contextVersion===2?{contextVersion:2,attribution:globalThis.IADAttribution.sanitize(p.attribution),privacy:{version:globalThis.IAD_PRIVACY.version,marketingConsent:p.marketingConsent===true}}:{})};
     if(prior.token_hash!==await digest(p.accessToken)||JSON.stringify(items)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await digest(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return this.public(JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',o.orderId)[0].data));}
    const isLegacy=p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION&&p.catalogVersion===this.env.LEGACY_CATALOG_VERSION;
