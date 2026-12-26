@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {PREVIEW_BAGS,PREVIEW_CATALOG_VERSION} from '../server/preview-catalog.mjs';
 const root=process.cwd(),target=path.resolve(root,'_site');
 if(target!==path.join(root,'_site'))throw Error('Unsafe staging path');
 if(fs.existsSync(target))fs.rmSync(target,{recursive:true});fs.mkdirSync(target);
 const context={window:{}};vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
+const preview=process.argv.includes('--preview');
+if(preview)context.window.CATALOG.all.push(...PREVIEW_BAGS);
 const files=new Set(['index.html','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','.nojekyll','首頁影片/summer-web.mp4','首頁影片/winter-web.mp4','首頁影片/summer-poster.jpg','首頁影片/winter-poster.jpg','assets/payment/line-pay.jpg']);
 vm.runInNewContext(fs.readFileSync('collection-config.js','utf8'),context);
 const menuImage=context.IAD_COLLECTIONS.menu.campaign.image;
@@ -19,4 +22,7 @@ console.log('Pages staged:',files.size,'public files; original videos, source no
 
 if(process.argv.includes('--storefront'))fs.appendFileSync(path.join(target,'checkout-config.js'),`\nwindow.IAD_CHECKOUT_CONFIG=Object.freeze({...window.IAD_CHECKOUT_CONFIG,orderApiUrl:location.origin+'/orders'});\n`);
 
-if(process.argv.includes('--preview')){const config=path.join(target,'checkout-config.js');fs.appendFileSync(config,`\nwindow.IAD_CHECKOUT_CONFIG=Object.freeze({...window.IAD_CHECKOUT_CONFIG,orderApiUrl:location.origin+'/orders',previewMode:true,disableActualPayments:true});\n`);const html=path.join(target,'index.html');let content=fs.readFileSync(html,'utf8');content=content.replace('<body>','<body><div class="preview-banner">TEST / 2.0 測試站 · 請勿付款或輸入真實個資</div>');fs.writeFileSync(html,content);fs.writeFileSync(path.join(target,'robots.txt'),'User-agent: *\nDisallow: /\n');fs.writeFileSync(path.join(target,'_headers'),'/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');}
+if(preview){
+ fs.writeFileSync(path.join(target,'catalog.js'),'window.CATALOG = '+JSON.stringify(context.window.CATALOG)+';\n');
+ fs.writeFileSync(path.join(target,'order-catalog-version.js'),'window.IAD_ORDER_CATALOG_VERSION = '+JSON.stringify(PREVIEW_CATALOG_VERSION)+';\n');
+ const config=path.join(target,'checkout-config.js');fs.appendFileSync(config,`\nwindow.IAD_CHECKOUT_CONFIG=Object.freeze({...window.IAD_CHECKOUT_CONFIG,orderApiUrl:location.origin+'/orders',previewMode:true,disableActualPayments:true});\n`);const html=path.join(target,'index.html');let content=fs.readFileSync(html,'utf8');content=content.replace('<body>','<body><div class="preview-banner">TEST / 2.0 測試站 · 請勿付款或輸入真實個資</div>');fs.writeFileSync(html,content);fs.writeFileSync(path.join(target,'robots.txt'),'User-agent: *\nDisallow: /\n');fs.writeFileSync(path.join(target,'_headers'),'/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');}

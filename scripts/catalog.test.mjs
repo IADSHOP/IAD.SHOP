@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {buildCatalog,normalizeOptions,catalogAudit,SOURCE_FOLDER} from './build-catalog.mjs';
+import {buildCatalog,normalizeOptions,catalogAudit,SOURCE_FOLDER,retiredProductNumbers} from './build-catalog.mjs';
 import '../collection-config.js';
+import {luckyBagOffers} from '../server/lucky-bag-offers.mjs';
 const catalog=()=>JSON.parse(fs.readFileSync('catalog.js','utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,''));
 test('ALL reflects real numbered folders, source assets and incomplete data',()=>{
- const c=catalog(),dirs=fs.readdirSync(SOURCE_FOLDER).filter(f=>/^\d{3,}\s/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b));
+ const c=catalog(),dirs=fs.readdirSync(SOURCE_FOLDER).filter(f=>/^\d{3,}\s/.test(f)).filter(f=>!retiredProductNumbers.includes(String(parseInt(f)).padStart(3,'0'))).sort((a,b)=>parseInt(a)-parseInt(b));
  assert.deepEqual(Object.keys(c),['all']);assert.equal(c.all.length,dirs.length);assert.deepEqual(c.all.map(p=>p.sort),dirs.map(d=>parseInt(d)));
- for(const p of c.all){assert.equal(p.season,'all');assert.equal(p.id,'iad-'+p.number);for(const file of [...p.images,p.coverImage].filter(Boolean))assert.ok(fs.existsSync(decodeURIComponent(file)));}
+ for(const p of c.all){assert.equal(p.season,'all');assert.equal(p.id,luckyBagOffers.find(o=>o.number===p.number)?.slug||'iad-'+p.number);for(const file of [...p.images,p.coverImage].filter(Boolean))assert.ok(fs.existsSync(decodeURIComponent(file)));}
  const hasSourceNotes=dirs.some(d=>fs.readdirSync(path.join(SOURCE_FOLDER,d)).some(f=>/\.txt$/i.test(f)));
  if(hasSourceNotes)assert.deepEqual(c,buildCatalog());
  for(const p of c.all){if(p.purchasable){assert.equal(p.missingRequired.length,0);assert.ok(p.inventory.some(v=>v.quantity>0));assert.ok((p.salePrice||p.price)>0);}if(p.referencePrice?.currency==='USD'&&!p.price)assert.equal(p.discountPercent,null);}
@@ -33,7 +34,7 @@ test('ambiguous stock never becomes a purchasable variant',()=>{
 test('lucky bags require approval, contents, piece count and explicit variant stock before entering sale',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'iad-lucky-approval-'));
  try{
-  const dir=path.join(root,SOURCE_FOLDER,'001 Test Lucky Bag');
+  const dir=path.join(root,SOURCE_FOLDER,'901 Test Lucky Bag');
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'01.jpg'),'fixture');
   fs.writeFileSync(path.join(dir,'商品資訊.txt'),'商品名稱 測試福袋\n官網售價 599\n顏色 隨機\n尺寸 M / L\n庫存：\nM*1\nL*0');
@@ -46,6 +47,7 @@ test('lucky bags require approval, contents, piece count and explicit variant st
   Object.assign(meta,{status:'approved',pieceCount:2,description:'測試內容'});
   const approved=load();
   assert.equal(approved.purchasable,true);
+  assert.equal(approved.id,'iad-lucky-bag-599');
   assert.equal(approved.pieceCount,2);
   assert.equal(approved.stockCount,1);
   assert.equal(IAD_COLLECTIONS.includes('year-end-sale',approved),true);

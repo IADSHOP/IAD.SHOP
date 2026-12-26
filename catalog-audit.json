@@ -1,9 +1,10 @@
 {
   "source": "2026 1205-0228",
-  "count": 10,
+  "count": 9,
   "missingNumbers": [
     "007",
-    "008"
+    "008",
+    "011"
   ],
   "products": [
     {
@@ -329,38 +330,6 @@
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序",
         "部分規格庫存未提供，該規格停用購買"
-      ]
-    },
-    {
-      "number": "011",
-      "name": "Carhartt WIP Script Bucket Hat",
-      "brand": "CARHARTT WIP",
-      "source": "2026 1205-0228/011 Carhartt WIP 美式漁夫帽 刺繡 Logo 美式 現貨 Script Bucket Hat",
-      "sourceFiles": [
-        "新文字文件.txt"
-      ],
-      "images": 6,
-      "coverImage": "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/001-69-1.jpg",
-      "price": null,
-      "salePrice": 290,
-      "colors": [
-        "湖水綠"
-      ],
-      "sizes": [],
-      "inventory": [],
-      "purchasable": false,
-      "missingRequired": [
-        "購買尺寸",
-        "明確的規格庫存數量"
-      ],
-      "missingOptional": [
-        "材質",
-        "版型",
-        "試穿資訊",
-        "備貨／配送說明"
-      ],
-      "warnings": [
-        "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
       ]
     },
     {

@@ -99,12 +99,7 @@ function linkedOrders(s,customer){
 function history(s,orders){
  const core=globalThis.OrderCore;
  const completed=orders.filter(o=>core.status(o)==='COMPLETED');
- const spend=orders.reduce((total,o)=>{
-  if(o.paymentStatus!=='PAID')return total;
-  const received=o.latePayment?.amount??o.total;
-  const refunded=o.refund?.status==='REFUNDED'?o.refund.amount:0;
-  return total+Math.max(0,received-refunded);
- },0);
+ const spend=orders.reduce((total,o)=>total+core.netSpend(o),0);
  return {spend,completedCount:completed.length,orders:orders.map(o=>({...s.public(o),canReview:completed.includes(o)&&o.paymentStatus==='PAID'&&!s.rows('SELECT id FROM member_reviews WHERE order_id=?',o.orderId).length}))};
 }
 async function claim(s,p,email,customer,ip){

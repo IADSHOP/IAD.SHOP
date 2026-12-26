@@ -4,12 +4,30 @@ import {DatabaseSync} from 'node:sqlite';
 import worker,{Orders} from '../server/worker.mjs';
 import siteWorker from '../server/site-worker.mjs';
 import {CATALOG_VERSION} from '../server/catalog.mjs';
+import {PREVIEW_BAGS,PREVIEW_CATALOG_VERSION} from '../server/preview-catalog.mjs';
 import '../collection-config.js';
 import vm from 'node:vm';
 import fs from 'node:fs';
 const core=globalThis.OrderCore;
 function setup(){let time=Date.UTC(2026,11,25),alarm;const db=new DatabaseSync(':memory:'),ctx={storage:{sql:{exec(q,...args){const p=db.prepare(q);if(/^\s*(SELECT|PRAGMA)/i.test(q))return{toArray:()=>p.all(...args)};p.run(...args);return{toArray:()=>[]};}},transactionSync(f){db.exec('BEGIN');try{const r=f();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},async setAlarm(t){alarm=t;},async getAlarm(){return alarm;},async deleteAlarm(){alarm=null;}}};const products=[{id:'TEST-LUCKY',number:'099',season:'all',name:'TEST LUCKY BAG',kind:'lucky-bag',preferenceOptions:{colorTone:['深色系','無偏好'],fit:['寬鬆','無偏好']},price:599,colors:['隨機選品'],sizes:['L'],images:['./test.jpg'],inventory:[{color:'隨機選品',size:'L',quantity:5}],purchasable:true}],env={ADMIN_TOKEN:'TEST-PRIVATE-ADMIN-KEY',PREVIEW_MODE:'true',ORDER_OBJECT_NAME:'TEST-ISOLATED',ALLOWED_ORIGINS:'https://preview.example',STOREFRONT_URL:'https://preview.example/',ADMIN_EMAIL:'iad.og.2022@gmail.com',LINE_PAY_ENABLED:'true',BANK_NAME:'TEST',BANK_CODE:'000',BANK_HOLDER:'TEST',BANK_ACCOUNT:'000'};const service=new Orders(ctx,env,products,()=>time);env.ORDERS={idFromName:v=>{assert.equal(v,'TEST-ISOLATED');return v;},get:()=>({fetch:r=>service.fetch(r)})};const payload=()=>({requestId:crypto.randomUUID(),accessToken:'a'.repeat(64),catalogVersion:CATALOG_VERSION,items:[{productId:'TEST-LUCKY',season:'all',color:'隨機選品',size:'L',quantity:1,preferences:{colorTone:'深色系',fit:'寬鬆'}}],contact:{name:'TEST CUSTOMER',phone:'0912345678',email:'test@example.invalid'},delivery:{method:'STORE',receiverName:'TEST CUSTOMER',receiverPhone:'0912345678',storeType:'SEVEN_ELEVEN',storeName:'TEST',storeCode:'000000'},paymentMethod:'BANK_TRANSFER',buyerNote:'TEST isolated',expectedTotal:599,contextVersion:2,attribution:{utm_source:'instagram',utm_campaign:'TEST-YEAR-END',landingPath:'/collections/year-end-sale/',category:'year-end-sale',token:'NEVER-STORE'},marketingConsent:false});return {db,ctx,env,service,payload,advance:ms=>time+=ms};}
 const admin=(id,target,more={})=>({orderId:id,target,requestId:crypto.randomUUID(),...more});
+test('test-only offers are available only in the preview runtime',async()=>{
+ const preview=setup(),production=setup();
+ const testingService=new Orders(preview.ctx,preview.env);
+ const liveService=new Orders(production.ctx,{...production.env,PREVIEW_MODE:'false'});
+ const prepared=await testingService.perform('getStock');
+ const live=await liveService.perform('getStock');
+ assert.equal(prepared.catalogVersion,PREVIEW_CATALOG_VERSION);
+ assert.equal(live.catalogVersion,CATALOG_VERSION);
+ for(const bag of PREVIEW_BAGS){
+  assert.ok(prepared.products.some(p=>p.id===bag.id&&p.purchasable));
+  assert.ok(live.products.every(p=>p.id!==bag.id));
+  const request=production.payload();
+  request.items=[{productId:bag.id,season:'all',color:bag.colors[0],size:bag.sizes[0],quantity:1}];
+  request.expectedTotal=bag.price;
+  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'UNKNOWN_PRODUCT'});
+ }
+});
 test('Email verification, private order claim, lifetime spend and moderated verified review',async()=>{
  const s=setup(),origin='https://preview.example';
  Object.assign(s.env,{MEMBER_MAIL_ENABLED:'true',MEMBER_CODE_SECRET:'test-only-code-secret-longer-than-32-chars',MAIL_RELAY_URL:'https://mail.invalid',MAIL_RELAY_SECRET:'test-relay'});

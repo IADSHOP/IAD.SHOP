@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "4ada2f7ffef04817f2c1";
+export const CATALOG_VERSION = "c90a5711642a3c428ea4";
 export const RULES = {"shipping":{"freeThreshold":299,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -295,30 +295,6 @@ export const PRODUCTS = [
       "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
     ],
     "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg"
-  },
-  {
-    "id": "iad-011",
-    "number": "011",
-    "brand": "CARHARTT WIP",
-    "season": "all",
-    "name": "Carhartt WIP Script Bucket Hat",
-    "price": null,
-    "salePrice": 290,
-    "colors": [
-      "湖水綠"
-    ],
-    "sizes": [],
-    "inventory": [],
-    "purchasable": false,
-    "images": [
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/001-69-1.jpg",
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/001-70-1.jpg",
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/product_xlarge%20(1).jpg",
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/product_xlarge%20(1)2.jpg",
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/product_xlarge%20(1)23.jpg",
-      "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/sz_370861_d.jpg"
-    ],
-    "coverImage": "./2026%201205-0228/011%20Carhartt%20WIP%20%E7%BE%8E%E5%BC%8F%E6%BC%81%E5%A4%AB%E5%B8%BD%20%E5%88%BA%E7%B9%A1%20Logo%20%E7%BE%8E%E5%BC%8F%20%E7%8F%BE%E8%B2%A8%20Script%20Bucket%20Hat/%E4%B8%8A%E6%9E%B6%E5%95%86%E5%93%81%20Carhartt%20WIP%20Script%20Bucket%20Hat/001-69-1.jpg"
   },
   {
     "id": "iad-012",

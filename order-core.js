@@ -49,6 +49,11 @@ globalThis.OrderCore = (() => {
     if (!product?.purchasable) return 0;
     return product.inventory?.find(v => v.color === color && v.size === size)?.quantity || 0;
   }
+  function netSpend(order) {
+    if(order.paymentStatus!=='PAID')return 0;
+    const received=order.latePayment?.amount??order.total;
+    return Math.max(0,received-(order.refund?.status==='REFUNDED'?order.refund.amount:0));
+  }
   function quote(rawItems, products, method, freeThreshold) {
     if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > 50) fail('INVALID_ITEMS','購物袋需有 1–50 項商品');
     const seen = new Set();
@@ -93,6 +98,6 @@ globalThis.OrderCore = (() => {
     if (paidAt && !Number.isFinite(Date.parse(paidAt))) fail('INVALID_TIME','付款時間格式不正確');
     return {reference, paidAt, note};
   }
-  return {contact, delivery, shipping, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, settings, status, statusLabels, phone};
+  return {contact, delivery, shipping, netSpend, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, settings, status, statusLabels, phone};
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.OrderCore;
