@@ -1,0 +1,43 @@
+{
+  "normalizedText": "商品名稱 CHICANO BOXY SHIRT\n中文名稱 美式直條紋短版襯衫\n英文名稱 CHICANO BOXY SHIRT\n顏色 深灰/黑色\n尺寸 L/XL\n售價 $580\n官網售價 $480",
+  "brand": "IAD SHOP",
+  "category": "短袖襯衫",
+  "images": [
+    "ch05.jpg",
+    "ch06.jpg",
+    "ch01.jpg",
+    "ch02.jpg",
+    "ch03.jpg",
+    "ch07.jpg"
+  ],
+  "coverImage": "ch05.jpg",
+  "inventory": [
+    {
+      "color": "深灰",
+      "size": "L",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "深灰",
+      "size": "XL",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "黑色",
+      "size": "L",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "黑色",
+      "size": "XL",
+      "quantity": 0,
+      "onOrder": 10
+    }
+  ],
+  "description": "美式老墨風的寬短襯衫，輕薄而有挺度，秋冬也可外搭。",
+  "sizeGuide": "L 衣長68 胸寬64 肩寬53 袖長30 袖寬22\nXL 衣長72 胸寬68 肩寬57 袖長32 袖寬23",
+  "fitReport": "170/67 穿 L 寬鬆、XL 寬鬆嘻哈；165/48 穿 L 寬鬆、XL 很寬鬆；180/69 穿 L 寬鬆短版、XL 寬鬆"
+}

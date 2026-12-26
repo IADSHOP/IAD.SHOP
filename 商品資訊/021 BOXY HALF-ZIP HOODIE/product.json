@@ -1,0 +1,50 @@
+{
+  "normalizedText": "商品名稱 BOXY HALF-ZIP HOODIE\n中文名稱 寬短半拉鍊連帽上衣\n英文名稱 BOXY HALF-ZIP HOODIE\n顏色 黑色/灰色/藍色\n尺寸 M/L\n售價 $790\n官網售價 $580",
+  "brand": "IAD SHOP",
+  "category": "連帽上衣",
+  "images": [
+    "99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+    "格式工廠d369eb8bab3531e7469609ad38939b9f.jpg",
+    "格式工廠tw-11134207-7rasf-m2c7vygu5netc7.jpg",
+    "格式工廠tw-11134207-7rash-m2c7vyh3irph62.jpg",
+    "abc3b4f170fdb89ca4acad6ef0e8a82f.jpg",
+    "dd33ab975e0da9aa34b2461c563bebcf.jpg",
+    "fc09cff2cb57a79892f147a1318f7bd9.jpg"
+  ],
+  "coverImage": "99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+  "inventory": [
+    {
+      "color": "黑色",
+      "size": "M",
+      "quantity": 1
+    },
+    {
+      "color": "黑色",
+      "size": "L",
+      "quantity": 0
+    },
+    {
+      "color": "灰色",
+      "size": "M",
+      "quantity": 1
+    },
+    {
+      "color": "灰色",
+      "size": "L",
+      "quantity": 0
+    },
+    {
+      "color": "藍色",
+      "size": "M",
+      "quantity": 1
+    },
+    {
+      "color": "藍色",
+      "size": "L",
+      "quantity": 0
+    }
+  ],
+  "description": "重磅挺版機能混棉面料，半拉鍊方便穿搭。",
+  "sizeGuide": "M 衣長68 胸圍128 袖長82\nL 衣長74 胸圍136 袖長85",
+  "fitReport": "165/54、167/47 穿 M 寬鬆；169/67 穿 M 微寬鬆；178/68 穿 L 寬鬆"
+}

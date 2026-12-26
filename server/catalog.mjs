@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "31ddfa462a8363bc7a1f";
+export const CATALOG_VERSION = "a90dccfbca7c45332511";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -321,6 +321,605 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/NikeDunkHighGameRoyal3.0_1445x.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/body_99PVYk.jpg"
+  },
+  {
+    "category": "外套",
+    "id": "iad-013",
+    "number": "013",
+    "brand": "",
+    "season": "all",
+    "name": "BUBBLE ZIP HOOD",
+    "price": 1580,
+    "salePrice": 1280,
+    "colors": [
+      "灰色"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "灰色",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "灰色",
+        "size": "L",
+        "quantity": 2
+      },
+      {
+        "color": "灰色",
+        "size": "XL",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/07.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/08.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/09.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/10.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg"
+  },
+  {
+    "category": "背心",
+    "id": "iad-014",
+    "number": "014",
+    "brand": "",
+    "season": "all",
+    "name": "ZIP-UP KNIT VEST",
+    "price": 580,
+    "salePrice": 490,
+    "colors": [
+      "黑色",
+      "灰色"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "黑色",
+        "size": "F",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "灰色",
+        "size": "F",
+        "quantity": 0,
+        "onOrder": 10
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E9%9B%99%E5%90%91%E6%8B%89%E9%8D%8A%E8%83%8C%E5%BF%83-1.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E6%B7%B1%E9%BB%91%E7%BE%85%E7%B4%8B%E7%AB%8B%E9%A0%98%E8%83%8C%E5%BF%83%E5%95%86%E5%93%81%E7%85%A7-2.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E6%A5%B5%E7%B0%A1%E5%AE%A4%E5%85%A7%E9%8F%A1%E9%9D%A2%E8%87%AA%E6%8B%8D%E4%BA%BA%E9%AB%94%E8%97%9D%E8%A1%93%E7%A9%BF%E6%90%AD.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E7%BE%85%E7%B4%8B%E8%83%8C%E5%BF%83%E8%88%87%E9%8A%80%E7%8F%A0%E9%A0%85%E9%8D%8A.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81ztc-mhltii5p4uf5bc.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81ztg-mhltjeapsfsx25.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81zti-mhltio1ug54ze9.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg"
+  },
+  {
+    "category": "短袖襯衫",
+    "id": "iad-015",
+    "number": "015",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "BOXY RETRO SHIRT",
+    "price": 580,
+    "salePrice": 490,
+    "colors": [
+      "紅色",
+      "藍色"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "紅色",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "紅色",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "紅色",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "藍色",
+        "size": "S",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "藍色",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "藍色",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 10
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box6.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box5.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box3.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box4.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box7.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box78.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box21.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box6.jpg"
+  },
+  {
+    "category": "長袖上衣",
+    "id": "iad-016",
+    "number": "016",
+    "brand": "",
+    "season": "all",
+    "name": "WASHED CAMO LS",
+    "price": null,
+    "salePrice": 1080,
+    "colors": [
+      "迷彩"
+    ],
+    "sizes": [
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "迷彩",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "迷彩",
+        "size": "XL",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/O1CN01N62AdC29NFOTlGXlP_!!2385118055-0-cib.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/01.jpg"
+  },
+  {
+    "category": "短袖襯衫",
+    "id": "iad-017",
+    "number": "017",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "CHICANO BOXY SHIRT",
+    "price": 580,
+    "salePrice": 480,
+    "colors": [
+      "深灰",
+      "黑色"
+    ],
+    "sizes": [
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "深灰",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "深灰",
+        "size": "XL",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "黑色",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "黑色",
+        "size": "XL",
+        "quantity": 0,
+        "onOrder": 10
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch07.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg"
+  },
+  {
+    "category": "長袖上衣",
+    "id": "iad-018",
+    "number": "018",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "NOT TODAY RAGLAN LS",
+    "price": 680,
+    "salePrice": 590,
+    "colors": [
+      "黑白",
+      "墨綠",
+      "深藍",
+      "酒紅"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "黑白",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "黑白",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "黑白",
+        "size": "XL",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "墨綠",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "墨綠",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "墨綠",
+        "size": "XL",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "深藍",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "深藍",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "深藍",
+        "size": "XL",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "酒紅",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "酒紅",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "酒紅",
+        "size": "XL",
+        "quantity": 1,
+        "onOrder": 10
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E9%BB%91%E7%99%BD%E6%8B%BC%E6%8E%A5%E9%95%B7%E8%A2%96T%E6%81%A4.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E8%B1%A1%E7%89%99%E7%99%BD%E6%B7%B1%E5%A2%A8%E7%B6%A0%E6%8B%89%E5%85%8B%E8%98%AD%E9%95%B7%E8%A2%96T%E6%81%A4.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E6%B5%B7%E8%BB%8D%E8%97%8D%E7%81%B0%E8%A2%96%E6%8B%BC%E6%8E%A5%E8%A1%9B%E8%A1%A3.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E7%B6%A0%E9%A0%98%E8%B1%A1%E7%89%99T%E6%81%A4%E4%B8%8A%E7%9A%84%E9%85%92%E7%B4%85%E6%A8%99%E8%AA%9E.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN014BVW6G1GPGAPK31la_!!3537330614-0-cib%20(1).jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN014XAAdL1GPGALora4Q_!!3537330614-0-cib.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN01FqCx6b1GPGANQScA4_!!3537330614-0-cib.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png"
+  },
+  {
+    "category": "短袖襯衫",
+    "id": "iad-019",
+    "number": "019",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "BOXY WORK SHIRT",
+    "price": 498,
+    "salePrice": 390,
+    "colors": [
+      "黑色",
+      "白色",
+      "藍色"
+    ],
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑色",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "黑色",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "白色",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 10
+      },
+      {
+        "color": "白色",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "藍色",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 10
+      },
+      {
+        "color": "藍色",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 10
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_15_30.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/WS1.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/tc_endms001a-blu_m8.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/WS.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_29_56.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/90E246C3-BAD8-49A9-B2BE-145C8C86E298_1_105_c.jpeg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/O1CN01PDN7KO202Kj1ayEXo_!!2215208976791-0-cib.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_03_11.png"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_15_30.png"
+  },
+  {
+    "category": "針織上衣",
+    "id": "iad-020",
+    "number": "020",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "WAFFLE KNIT",
+    "price": 680,
+    "salePrice": 490,
+    "colors": [
+      "黑色",
+      "灰色",
+      "軍綠",
+      "水藍",
+      "咖啡"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑色",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "黑色",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "黑色",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "灰色",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "灰色",
+        "size": "M",
+        "quantity": 1
+      },
+      {
+        "color": "灰色",
+        "size": "L",
+        "quantity": 1
+      },
+      {
+        "color": "軍綠",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "軍綠",
+        "size": "M",
+        "quantity": 2
+      },
+      {
+        "color": "軍綠",
+        "size": "L",
+        "quantity": 2
+      },
+      {
+        "color": "水藍",
+        "size": "S",
+        "quantity": 1
+      },
+      {
+        "color": "水藍",
+        "size": "M",
+        "quantity": 1
+      },
+      {
+        "color": "水藍",
+        "size": "L",
+        "quantity": 1
+      },
+      {
+        "color": "咖啡",
+        "size": "S",
+        "quantity": 1
+      },
+      {
+        "color": "咖啡",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "咖啡",
+        "size": "L",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh5iuc9mv8e5.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81zth-mj9n518thcsg84.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztj-mizmmf4w41du82.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztn-mj9pabvfq0ht54.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81zto-mgq6ktuemqz046.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztp-mj9n8ev9ndae5f.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg"
+  },
+  {
+    "category": "連帽上衣",
+    "id": "iad-021",
+    "number": "021",
+    "brand": "IAD SHOP",
+    "season": "all",
+    "name": "BOXY HALF-ZIP HOODIE",
+    "price": 790,
+    "salePrice": 580,
+    "colors": [
+      "黑色",
+      "灰色",
+      "藍色"
+    ],
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑色",
+        "size": "M",
+        "quantity": 1
+      },
+      {
+        "color": "黑色",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "灰色",
+        "size": "M",
+        "quantity": 1
+      },
+      {
+        "color": "灰色",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "藍色",
+        "size": "M",
+        "quantity": 1
+      },
+      {
+        "color": "藍色",
+        "size": "L",
+        "quantity": 0
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0d369eb8bab3531e7469609ad38939b9f.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0tw-11134207-7rasf-m2c7vygu5netc7.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0tw-11134207-7rash-m2c7vyh3irph62.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/abc3b4f170fdb89ca4acad6ef0e8a82f.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/dd33ab975e0da9aa34b2461c563bebcf.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/fc09cff2cb57a79892f147a1318f7bd9.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg"
   },
   {
     "kind": "lucky-bag",

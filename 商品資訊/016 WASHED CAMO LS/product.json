@@ -1,0 +1,29 @@
+{
+  "normalizedText": "商品名稱 WASHED CAMO LS\n中文名稱 水洗迷彩長袖\n英文名稱 WASHED CAMO LS\n顏色 迷彩\n尺寸 L/XL\n官網售價 $1080",
+  "brand": "",
+  "category": "長袖上衣",
+  "images": [
+    "01.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "02.jpg",
+    "O1CN01N62AdC29NFOTlGXlP_!!2385118055-0-cib.jpg"
+  ],
+  "coverImage": "01.jpg",
+  "inventory": [
+    {
+      "color": "迷彩",
+      "size": "L",
+      "quantity": 0
+    },
+    {
+      "color": "迷彩",
+      "size": "XL",
+      "quantity": 1
+    }
+  ],
+  "description": "美式復古水洗迷彩長袖。",
+  "sizeGuide": "L 衣長71 袖長66 肩寬64 胸圍142\nXL 衣長73 袖長68 肩寬67 胸圍146",
+  "fitReport": "169/67 穿 L 寬鬆；178/68 穿 XL 寬鬆；170/47 穿 L 寬鬆"
+}

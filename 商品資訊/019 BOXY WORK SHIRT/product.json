@@ -1,0 +1,57 @@
+{
+  "normalizedText": "商品名稱 BOXY WORK SHIRT\n中文名稱 日系寬短條紋工作襯衫\n英文名稱 BOXY WORK SHIRT\n顏色 黑色/白色/藍色\n尺寸 M/L\n售價 $498\n官網售價 $390",
+  "brand": "IAD SHOP",
+  "category": "短袖襯衫",
+  "images": [
+    "ChatGPT Image 2026年9月1日 上午07_15_30.png",
+    "WS1.jpg",
+    "tc_endms001a-blu_m8.webp",
+    "WS.jpg",
+    "ChatGPT Image 2026年9月1日 上午07_29_56.png",
+    "90E246C3-BAD8-49A9-B2BE-145C8C86E298_1_105_c.jpeg",
+    "O1CN01PDN7KO202Kj1ayEXo_!!2215208976791-0-cib.jpg",
+    "ChatGPT Image 2026年9月1日 上午07_03_11.png"
+  ],
+  "coverImage": "ChatGPT Image 2026年9月1日 上午07_15_30.png",
+  "inventory": [
+    {
+      "color": "黑色",
+      "size": "M",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "黑色",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "白色",
+      "size": "M",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "白色",
+      "size": "L",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "藍色",
+      "size": "M",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "藍色",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    }
+  ],
+  "description": "寬短剪裁，細直條紋輕薄而有挺度，適合日常或稍正式的搭配。想穿得合身一點可參考 M。",
+  "sizeGuide": "店家 BOXY WORK SHIRT 圖表（CM）\nM 衣長68 胸圍128 袖長30 肩寬53\nL 衣長72 胸圍136 袖長31 肩寬57",
+  "fitReport": "182/70 穿 L 寬鬆；167/47 穿 M 寬鬆；170/67 穿 M 寬短，內搭 T 恤露出"
+}

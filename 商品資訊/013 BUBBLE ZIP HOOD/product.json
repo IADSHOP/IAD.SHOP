@@ -1,0 +1,36 @@
+{
+  "normalizedText": "商品名稱 BUBBLE ZIP HOOD\n中文名稱 600G 灰色連帽外套\n英文名稱 BUBBLE ZIP HOOD\n顏色 灰色\n尺寸 M/L/XL\n售價 $1580\n官網售價 $1280",
+  "brand": "",
+  "category": "外套",
+  "images": [
+    "01.jpg",
+    "02.jpg",
+    "05.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "06.jpg",
+    "10.jpg"
+  ],
+  "coverImage": "01.jpg",
+  "inventory": [
+    {
+      "color": "灰色",
+      "size": "M",
+      "quantity": 0
+    },
+    {
+      "color": "灰色",
+      "size": "L",
+      "quantity": 2
+    },
+    {
+      "color": "灰色",
+      "size": "XL",
+      "quantity": 1
+    }
+  ],
+  "description": "",
+  "sizeGuide": "M 衣長68 胸圍138 袖長54 肩寬61\nL 衣長71 胸圍142 袖長56 肩寬64\nXL 衣長73 胸圍146 袖長58 肩寬66",
+  "fitReport": "170/47 穿 M 寬鬆；165/54 穿 M 微寬鬆；170/68、165/49 穿 L 寬鬆"
+}

@@ -1,6 +1,6 @@
 {
   "source": "商品資訊",
-  "count": 12,
+  "count": 21,
   "missingNumbers": [
     "007",
     "008",
@@ -369,6 +369,605 @@
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
       ]
+    },
+    {
+      "number": "013",
+      "name": "BUBBLE ZIP HOOD",
+      "brand": "",
+      "source": "商品資訊/013 BUBBLE ZIP HOOD",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg",
+      "price": 1580,
+      "salePrice": 1280,
+      "colors": [
+        "灰色"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 2
+        },
+        {
+          "color": "灰色",
+          "size": "XL",
+          "quantity": 1
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "商品介紹",
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "014",
+      "name": "ZIP-UP KNIT VEST",
+      "brand": "",
+      "source": "商品資訊/014 ZIP-UP KNIT VEST",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg",
+      "price": 580,
+      "salePrice": 490,
+      "colors": [
+        "黑色",
+        "灰色"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "F",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "灰色",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "015",
+      "name": "BOXY RETRO SHIRT",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/015 BOXY RETRO SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 7,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box6.jpg",
+      "price": 580,
+      "salePrice": 490,
+      "colors": [
+        "紅色",
+        "藍色"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "紅色",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "紅色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "紅色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "S",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "016",
+      "name": "WASHED CAMO LS",
+      "brand": "",
+      "source": "商品資訊/016 WASHED CAMO LS",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/01.jpg",
+      "price": null,
+      "salePrice": 1080,
+      "colors": [
+        "迷彩"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "迷彩",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "迷彩",
+          "size": "XL",
+          "quantity": 1
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "017",
+      "name": "CHICANO BOXY SHIRT",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/017 CHICANO BOXY SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg",
+      "price": 580,
+      "salePrice": 480,
+      "colors": [
+        "深灰",
+        "黑色"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "深灰",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "深灰",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "018",
+      "name": "NOT TODAY RAGLAN LS",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/018 NOT TODAY RAGLAN LS",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png",
+      "price": 680,
+      "salePrice": 590,
+      "colors": [
+        "黑白",
+        "墨綠",
+        "深藍",
+        "酒紅"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "黑白",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "黑白",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "黑白",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "XL",
+          "quantity": 1,
+          "onOrder": 10
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "019",
+      "name": "BOXY WORK SHIRT",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/019 BOXY WORK SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_15_30.png",
+      "price": 498,
+      "salePrice": 390,
+      "colors": [
+        "黑色",
+        "白色",
+        "藍色"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "白色",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "白色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "020",
+      "name": "WAFFLE KNIT",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/020 WAFFLE KNIT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 7,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+      "price": 680,
+      "salePrice": 490,
+      "colors": [
+        "黑色",
+        "灰色",
+        "軍綠",
+        "水藍",
+        "咖啡"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "軍綠",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "軍綠",
+          "size": "M",
+          "quantity": 2
+        },
+        {
+          "color": "軍綠",
+          "size": "L",
+          "quantity": 2
+        },
+        {
+          "color": "水藍",
+          "size": "S",
+          "quantity": 1
+        },
+        {
+          "color": "水藍",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "水藍",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "咖啡",
+          "size": "S",
+          "quantity": 1
+        },
+        {
+          "color": "咖啡",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "咖啡",
+          "size": "L",
+          "quantity": 1
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "021",
+      "name": "BOXY HALF-ZIP HOODIE",
+      "brand": "IAD SHOP",
+      "source": "商品資訊/021 BOXY HALF-ZIP HOODIE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 7,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+      "price": 790,
+      "salePrice": 580,
+      "colors": [
+        "黑色",
+        "灰色",
+        "藍色"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 0
+        }
+      ],
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
     },
     {
       "number": "901",

@@ -47,12 +47,25 @@ globalThis.OrderCore = (() => {
     return subtotal>=storeThreshold?0:settings.shipping.fees.STORE;
   }
   const maxItemQuantity=99;
+  const fulfillmentTypes={
+    IN_STOCK:{label:'IN STOCK｜現貨',eta:'2 個工作日內寄出'},
+    ON_ORDER:{label:'ON ORDER｜預定',eta:'約 7–14 個工作日寄出'},
+    PRE_ORDER:{label:'PRE-ORDER｜預購',eta:'約 15–30 個工作日寄出'}
+  };
+  function fulfillment(product,color,size){
+    const v=product.inventory?.find(row=>row.color===color&&row.size===size);
+    if(!v)return null;
+    if(v.quantity>0)return {type:'IN_STOCK',quantity:v.quantity,...fulfillmentTypes.IN_STOCK};
+    if(v.onOrder>0)return {type:'ON_ORDER',quantity:v.onOrder,...fulfillmentTypes.ON_ORDER};
+    if(v.preOrder>0)return {type:'PRE_ORDER',quantity:v.preOrder,...fulfillmentTypes.PRE_ORDER};
+    return null;
+  }
   function availableUnits(product, color, size) {
     if (!product?.purchasable) return 0;
     if (product.kind==='lucky-bag' && product.stockMode==='manual') {
       return !color && !size ? maxItemQuantity : 0;
     }
-    return product.inventory?.find(v => v.color === color && v.size === size)?.quantity || 0;
+    return Math.min(maxItemQuantity,fulfillment(product,color,size)?.quantity||0);
   }
   function netSpend(order) {
     if(order.paymentStatus!=='PAID')return 0;
@@ -78,7 +91,8 @@ globalThis.OrderCore = (() => {
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
       const preferences={};if(p.kind==='lucky-bag'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
-      return {...(Object.keys(preferences).length?{preferences}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      const offer=p.stockMode==='manual'?null:fulfillment(p,color,size);
+      return {...(Object.keys(preferences).length?{preferences}:{}),...(offer?{fulfillmentType:offer.type,shippingEstimate:offer.eta}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method,freeThreshold), total = subtotal + shippingFee;
@@ -103,6 +117,6 @@ globalThis.OrderCore = (() => {
     if (paidAt && !Number.isFinite(Date.parse(paidAt))) fail('INVALID_TIME','付款時間格式不正確');
     return {reference, paidAt, note};
   }
-  return {contact, delivery, shipping, netSpend, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, settings, status, statusLabels, phone};
+  return {contact, delivery, shipping, netSpend, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, fulfillment, fulfillmentTypes, settings, status, statusLabels, phone};
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.OrderCore;

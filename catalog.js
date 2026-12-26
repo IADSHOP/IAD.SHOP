@@ -636,6 +636,868 @@ window.CATALOG = {
       ]
     },
     {
+      "category": "外套",
+      "id": "iad-013",
+      "number": "013",
+      "sort": 13,
+      "season": "all",
+      "brand": "",
+      "name": "BUBBLE ZIP HOOD",
+      "nameZh": "600G 灰色連帽外套",
+      "nameEn": "BUBBLE ZIP HOOD",
+      "price": 1580,
+      "salePrice": 1280,
+      "referencePrice": null,
+      "discountPercent": 19,
+      "colors": [
+        "灰色"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 2
+        },
+        {
+          "color": "灰色",
+          "size": "XL",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 3,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "M 衣長68 胸圍138 袖長54 肩寬61\nL 衣長71 胸圍142 袖長56 肩寬64\nXL 衣長73 胸圍146 袖長58 肩寬66",
+      "sizeInfo": "M 衣長68 胸圍138 袖長54 肩寬61\nL 衣長71 胸圍142 袖長56 肩寬64\nXL 衣長73 胸圍146 袖長58 肩寬66",
+      "fitReport": "170/47 穿 M 寬鬆；165/54 穿 M 微寬鬆；170/68、165/49 穿 L 寬鬆",
+      "tryOn": "170/47 穿 M 寬鬆；165/54 穿 M 微寬鬆；170/68、165/49 穿 L 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/09.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/10.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/013 BUBBLE ZIP HOOD",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "商品介紹",
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "背心",
+      "id": "iad-014",
+      "number": "014",
+      "sort": 14,
+      "season": "all",
+      "brand": "",
+      "name": "ZIP-UP KNIT VEST",
+      "nameZh": "雙拉鍊針織背心",
+      "nameEn": "ZIP-UP KNIT VEST",
+      "price": 580,
+      "salePrice": 490,
+      "referencePrice": null,
+      "discountPercent": 16,
+      "colors": [
+        "黑色",
+        "灰色"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "F",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "灰色",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "修飾身形的針織背心，雙拉鍊可變換搭配。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F 衣長51、胸圍48，可伸展3–8公分",
+      "sizeInfo": "F 衣長51、胸圍48，可伸展3–8公分",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E9%9B%99%E5%90%91%E6%8B%89%E9%8D%8A%E8%83%8C%E5%BF%83-1.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E6%B7%B1%E9%BB%91%E7%BE%85%E7%B4%8B%E7%AB%8B%E9%A0%98%E8%83%8C%E5%BF%83%E5%95%86%E5%93%81%E7%85%A7-2.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E6%A5%B5%E7%B0%A1%E5%AE%A4%E5%85%A7%E9%8F%A1%E9%9D%A2%E8%87%AA%E6%8B%8D%E4%BA%BA%E9%AB%94%E8%97%9D%E8%A1%93%E7%A9%BF%E6%90%AD.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E7%BE%85%E7%B4%8B%E8%83%8C%E5%BF%83%E8%88%87%E9%8A%80%E7%8F%A0%E9%A0%85%E9%8D%8A.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81ztc-mhltii5p4uf5bc.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81ztg-mhltjeapsfsx25.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/tw-11134207-81zti-mhltio1ug54ze9.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/014 ZIP-UP KNIT VEST",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "短袖襯衫",
+      "id": "iad-015",
+      "number": "015",
+      "sort": 15,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "BOXY RETRO SHIRT",
+      "nameZh": "復古格紋短版襯衫",
+      "nameEn": "BOXY RETRO SHIRT",
+      "price": 580,
+      "salePrice": 490,
+      "referencePrice": null,
+      "discountPercent": 16,
+      "colors": [
+        "紅色",
+        "藍色"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "紅色",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "紅色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "紅色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "S",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "寬短版型，復古格紋。想穿得合身一些可參考 M，請配合尺寸表選碼。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "原圖標示（CM，胸圍欄照錄）\nS 衣長63 肩寬49 袖長28 胸圍60\nM 衣長65 肩寬51 袖長28 胸圍62\nL 衣長69 肩寬55 袖長30 胸圍66",
+      "sizeInfo": "原圖標示（CM，胸圍欄照錄）\nS 衣長63 肩寬49 袖長28 胸圍60\nM 衣長65 肩寬51 袖長28 胸圍62\nL 衣長69 肩寬55 袖長30 胸圍66",
+      "fitReport": "165/54 穿 M；172/47 穿 L；170/67 穿 S 有短版感、不緊，M 微寬鬆，L 嘻哈；180/69 穿 M 短版微寬鬆",
+      "tryOn": "165/54 穿 M；172/47 穿 L；170/67 穿 S 有短版感、不緊，M 微寬鬆，L 嘻哈；180/69 穿 M 短版微寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box6.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box5.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box3.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box4.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box7.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box78.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box21.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/015%20BOXY%20RETRO%20SHIRT/box6.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/015 BOXY RETRO SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "長袖上衣",
+      "id": "iad-016",
+      "number": "016",
+      "sort": 16,
+      "season": "all",
+      "brand": "",
+      "name": "WASHED CAMO LS",
+      "nameZh": "水洗迷彩長袖",
+      "nameEn": "WASHED CAMO LS",
+      "price": null,
+      "salePrice": 1080,
+      "referencePrice": null,
+      "discountPercent": null,
+      "colors": [
+        "迷彩"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "迷彩",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "迷彩",
+          "size": "XL",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "美式復古水洗迷彩長袖。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "L 衣長71 袖長66 肩寬64 胸圍142\nXL 衣長73 袖長68 肩寬67 胸圍146",
+      "sizeInfo": "L 衣長71 袖長66 肩寬64 胸圍142\nXL 衣長73 袖長68 肩寬67 胸圍146",
+      "fitReport": "169/67 穿 L 寬鬆；178/68 穿 XL 寬鬆；170/47 穿 L 寬鬆",
+      "tryOn": "169/67 穿 L 寬鬆；178/68 穿 XL 寬鬆；170/47 穿 L 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/O1CN01N62AdC29NFOTlGXlP_!!2385118055-0-cib.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/016%20WASHED%20CAMO%20LS/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/016 WASHED CAMO LS",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "短袖襯衫",
+      "id": "iad-017",
+      "number": "017",
+      "sort": 17,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "CHICANO BOXY SHIRT",
+      "nameZh": "美式直條紋短版襯衫",
+      "nameEn": "CHICANO BOXY SHIRT",
+      "price": 580,
+      "salePrice": 480,
+      "referencePrice": null,
+      "discountPercent": 17,
+      "colors": [
+        "深灰",
+        "黑色"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "深灰",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "深灰",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "美式老墨風的寬短襯衫，輕薄而有挺度，秋冬也可外搭。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "L 衣長68 胸寬64 肩寬53 袖長30 袖寬22\nXL 衣長72 胸寬68 肩寬57 袖長32 袖寬23",
+      "sizeInfo": "L 衣長68 胸寬64 肩寬53 袖長30 袖寬22\nXL 衣長72 胸寬68 肩寬57 袖長32 袖寬23",
+      "fitReport": "170/67 穿 L 寬鬆、XL 寬鬆嘻哈；165/48 穿 L 寬鬆、XL 很寬鬆；180/69 穿 L 寬鬆短版、XL 寬鬆",
+      "tryOn": "170/67 穿 L 寬鬆、XL 寬鬆嘻哈；165/48 穿 L 寬鬆、XL 很寬鬆；180/69 穿 L 寬鬆短版、XL 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch07.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/017 CHICANO BOXY SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "長袖上衣",
+      "id": "iad-018",
+      "number": "018",
+      "sort": 18,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "NOT TODAY RAGLAN LS",
+      "nameZh": "NOT TODAY 棒球長袖",
+      "nameEn": "NOT TODAY RAGLAN LS",
+      "price": 680,
+      "salePrice": 590,
+      "referencePrice": null,
+      "discountPercent": 13,
+      "colors": [
+        "黑白",
+        "墨綠",
+        "深藍",
+        "酒紅"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "黑白",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "黑白",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "黑白",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "墨綠",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "深藍",
+          "size": "XL",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "酒紅",
+          "size": "XL",
+          "quantity": 1,
+          "onOrder": 10
+        }
+      ],
+      "stockCount": 8,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "IAD 自製美式棒球長袖，微寬鬆，適合單穿或內搭。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "M 衣長70 胸圍110 袖長57 肩寬53\nL 衣長74 胸圍116 袖長58 肩寬56\nXL 衣長77 胸圍124 袖長60 肩寬60",
+      "sizeInfo": "M 衣長70 胸圍110 袖長57 肩寬53\nL 衣長74 胸圍116 袖長58 肩寬56\nXL 衣長77 胸圍124 袖長60 肩寬60",
+      "fitReport": "170/68、167/45、165/45 均穿 L 寬鬆",
+      "tryOn": "170/68、167/45、165/45 均穿 L 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E9%BB%91%E7%99%BD%E6%8B%BC%E6%8E%A5%E9%95%B7%E8%A2%96T%E6%81%A4.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E8%B1%A1%E7%89%99%E7%99%BD%E6%B7%B1%E5%A2%A8%E7%B6%A0%E6%8B%89%E5%85%8B%E8%98%AD%E9%95%B7%E8%A2%96T%E6%81%A4.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E6%B5%B7%E8%BB%8D%E8%97%8D%E7%81%B0%E8%A2%96%E6%8B%BC%E6%8E%A5%E8%A1%9B%E8%A1%A3.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E7%B6%A0%E9%A0%98%E8%B1%A1%E7%89%99T%E6%81%A4%E4%B8%8A%E7%9A%84%E9%85%92%E7%B4%85%E6%A8%99%E8%AA%9E.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN014BVW6G1GPGAPK31la_!!3537330614-0-cib%20(1).jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN014XAAdL1GPGALora4Q_!!3537330614-0-cib.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/O1CN01FqCx6b1GPGANQScA4_!!3537330614-0-cib.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png",
+      "cutoutImage": null,
+      "source": "商品資訊/018 NOT TODAY RAGLAN LS",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "短袖襯衫",
+      "id": "iad-019",
+      "number": "019",
+      "sort": 19,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "BOXY WORK SHIRT",
+      "nameZh": "日系寬短條紋工作襯衫",
+      "nameEn": "BOXY WORK SHIRT",
+      "price": 498,
+      "salePrice": 390,
+      "referencePrice": null,
+      "discountPercent": 22,
+      "colors": [
+        "黑色",
+        "白色",
+        "藍色"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "白色",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 10
+        },
+        {
+          "color": "白色",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 10
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 10
+        }
+      ],
+      "stockCount": 3,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "寬短剪裁，細直條紋輕薄而有挺度，適合日常或稍正式的搭配。想穿得合身一點可參考 M。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "店家 BOXY WORK SHIRT 圖表（CM）\nM 衣長68 胸圍128 袖長30 肩寬53\nL 衣長72 胸圍136 袖長31 肩寬57",
+      "sizeInfo": "店家 BOXY WORK SHIRT 圖表（CM）\nM 衣長68 胸圍128 袖長30 肩寬53\nL 衣長72 胸圍136 袖長31 肩寬57",
+      "fitReport": "182/70 穿 L 寬鬆；167/47 穿 M 寬鬆；170/67 穿 M 寬短，內搭 T 恤露出",
+      "tryOn": "182/70 穿 L 寬鬆；167/47 穿 M 寬鬆；170/67 穿 M 寬短，內搭 T 恤露出",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_15_30.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/WS1.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/tc_endms001a-blu_m8.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/WS.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_29_56.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/90E246C3-BAD8-49A9-B2BE-145C8C86E298_1_105_c.jpeg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/O1CN01PDN7KO202Kj1ayEXo_!!2215208976791-0-cib.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_03_11.png"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/019%20BOXY%20WORK%20SHIRT/ChatGPT%20Image%202026%E5%B9%B49%E6%9C%881%E6%97%A5%20%E4%B8%8A%E5%8D%8807_15_30.png",
+      "cutoutImage": null,
+      "source": "商品資訊/019 BOXY WORK SHIRT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "針織上衣",
+      "id": "iad-020",
+      "number": "020",
+      "sort": 20,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "WAFFLE KNIT",
+      "nameZh": "寬鬆華夫格針織上衣",
+      "nameEn": "WAFFLE KNIT",
+      "price": 680,
+      "salePrice": 490,
+      "referencePrice": null,
+      "discountPercent": 28,
+      "colors": [
+        "黑色",
+        "灰色",
+        "軍綠",
+        "水藍",
+        "咖啡"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "軍綠",
+          "size": "S",
+          "quantity": 0
+        },
+        {
+          "color": "軍綠",
+          "size": "M",
+          "quantity": 2
+        },
+        {
+          "color": "軍綠",
+          "size": "L",
+          "quantity": 2
+        },
+        {
+          "color": "水藍",
+          "size": "S",
+          "quantity": 1
+        },
+        {
+          "color": "水藍",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "水藍",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "咖啡",
+          "size": "S",
+          "quantity": 1
+        },
+        {
+          "color": "咖啡",
+          "size": "M",
+          "quantity": 0
+        },
+        {
+          "color": "咖啡",
+          "size": "L",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 11,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "重磅粗孔華夫格針織，版型寬鬆、自然垂墜，約有 2–6 公分彈性。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "S 衣長65–69 胸圍104–120 袖長54（推薦175以下）\nM 衣長69–73 胸圍112–130 袖長56（推薦185以下）\nL 衣長73–78 胸圍118–140 袖長58（推薦190以下）",
+      "sizeInfo": "S 衣長65–69 胸圍104–120 袖長54（推薦175以下）\nM 衣長69–73 胸圍112–130 袖長56（推薦185以下）\nL 衣長73–78 胸圍118–140 袖長58（推薦190以下）",
+      "fitReport": "169/65 穿 M 寬鬆、L 袖長；164/49 穿 S 微寬鬆、M 寬鬆且袖長；182/70 穿 S 合身、M～L 寬鬆；167/47 穿 S 寬鬆",
+      "tryOn": "169/65 穿 M 寬鬆、L 袖長；164/49 穿 S 微寬鬆、M 寬鬆且袖長；182/70 穿 S 合身、M～L 寬鬆；167/47 穿 S 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh5iuc9mv8e5.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81zth-mj9n518thcsg84.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztj-mizmmf4w41du82.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztn-mj9pabvfq0ht54.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81zto-mgq6ktuemqz046.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztp-mj9n8ev9ndae5f.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/020 WAFFLE KNIT",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "category": "連帽上衣",
+      "id": "iad-021",
+      "number": "021",
+      "sort": 21,
+      "season": "all",
+      "brand": "IAD SHOP",
+      "name": "BOXY HALF-ZIP HOODIE",
+      "nameZh": "寬短半拉鍊連帽上衣",
+      "nameEn": "BOXY HALF-ZIP HOODIE",
+      "price": 790,
+      "salePrice": 580,
+      "referencePrice": null,
+      "discountPercent": 27,
+      "colors": [
+        "黑色",
+        "灰色",
+        "藍色"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "黑色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "灰色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "灰色",
+          "size": "L",
+          "quantity": 0
+        },
+        {
+          "color": "藍色",
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "color": "藍色",
+          "size": "L",
+          "quantity": 0
+        }
+      ],
+      "stockCount": 3,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "重磅挺版機能混棉面料，半拉鍊方便穿搭。",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "M 衣長68 胸圍128 袖長82\nL 衣長74 胸圍136 袖長85",
+      "sizeInfo": "M 衣長68 胸圍128 袖長82\nL 衣長74 胸圍136 袖長85",
+      "fitReport": "165/54、167/47 穿 M 寬鬆；169/67 穿 M 微寬鬆；178/68 穿 L 寬鬆",
+      "tryOn": "165/54、167/47 穿 M 寬鬆；169/67 穿 M 微寬鬆；178/68 穿 L 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0d369eb8bab3531e7469609ad38939b9f.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0tw-11134207-7rasf-m2c7vygu5netc7.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/%E6%A0%BC%E5%BC%8F%E5%B7%A5%E5%BB%A0tw-11134207-7rash-m2c7vyh3irph62.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/abc3b4f170fdb89ca4acad6ef0e8a82f.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/dd33ab975e0da9aa34b2461c563bebcf.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/fc09cff2cb57a79892f147a1318f7bd9.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/021 BOXY HALF-ZIP HOODIE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
       "number": "901",
       "name": "IAD LUCKY BAG",
       "brand": "IAD",

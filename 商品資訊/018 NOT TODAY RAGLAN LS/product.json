@@ -1,0 +1,93 @@
+{
+  "normalizedText": "商品名稱 NOT TODAY RAGLAN LS\n中文名稱 NOT TODAY 棒球長袖\n英文名稱 NOT TODAY RAGLAN LS\n顏色 黑白/墨綠/深藍/酒紅\n尺寸 M/L/XL\n售價 $680\n官網售價 $590",
+  "brand": "IAD SHOP",
+  "category": "長袖上衣",
+  "images": [
+    "三件服裝與三道漸層色帶.png",
+    "黑白拼接長袖T恤.png",
+    "象牙白深墨綠拉克蘭長袖T恤.png",
+    "海軍藍灰袖拼接衛衣.png",
+    "綠領象牙T恤上的酒紅標語.png",
+    "O1CN014BVW6G1GPGAPK31la_!!3537330614-0-cib (1).jpg",
+    "O1CN014XAAdL1GPGALora4Q_!!3537330614-0-cib.jpg",
+    "O1CN01FqCx6b1GPGANQScA4_!!3537330614-0-cib.jpg"
+  ],
+  "coverImage": "三件服裝與三道漸層色帶.png",
+  "inventory": [
+    {
+      "color": "黑白",
+      "size": "M",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "黑白",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "黑白",
+      "size": "XL",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "墨綠",
+      "size": "M",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "墨綠",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "墨綠",
+      "size": "XL",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "深藍",
+      "size": "M",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "深藍",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "深藍",
+      "size": "XL",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "酒紅",
+      "size": "M",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "酒紅",
+      "size": "L",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "酒紅",
+      "size": "XL",
+      "quantity": 1,
+      "onOrder": 10
+    }
+  ],
+  "description": "IAD 自製美式棒球長袖，微寬鬆，適合單穿或內搭。",
+  "sizeGuide": "M 衣長70 胸圍110 袖長57 肩寬53\nL 衣長74 胸圍116 袖長58 肩寬56\nXL 衣長77 胸圍124 袖長60 肩寬60",
+  "fitReport": "170/68、167/45、165/45 均穿 L 寬鬆"
+}

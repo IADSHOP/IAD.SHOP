@@ -4,8 +4,8 @@
  */
 const IAD_STOCK_URL = 'https://iad-shop-storefront.iad-shop.workers.dev/stock';
 const IAD_STOCK_COLUMNS = {
-  STOCK:['商品編號','商品名稱','品牌','官網售價','可售件數','狀態','同步時間'],
-  SKU:['商品編號','顏色','尺寸','可售件數','狀態','同步時間'],
+  STOCK:['商品編號','商品名稱','品牌','官網售價','可售件數','狀態','同步時間','商品分類','預定剩餘','預購剩餘'],
+  SKU:['商品編號','顏色','尺寸','可售件數','狀態','同步時間','可預定','預定剩餘','可預購','預購剩餘'],
   'SOLD OUT':['商品編號','商品名稱','狀態','同步時間'],
   HISTORY:['時間（台灣）','商品編號','顏色','尺寸','欄位','異動前','異動後','目錄版本','紀錄鍵']
 };
@@ -33,17 +33,18 @@ function syncIadStock() {
     for (const p of data.products) {
       const no=String(p.number||p.id);
       const available=p.inventoryKnown?p.inventory.reduce((n,v)=>n+v.quantity,0):'';
-      const status=p.stockMode==='manual'?'店家人工安排':!p.inventoryKnown?'庫存待確認':p.purchasable?'可購買':available===0?'售罄':'暫停販售';
-      stock.push([no,p.name,p.brand||'',p.salePrice||p.price||'',available,status,time]);
+      const onOrder=p.inventory.reduce((n,v)=>n+(v.onOrder||0),0),preOrder=p.inventory.reduce((n,v)=>n+(v.preOrder||0),0);
+      const status=p.stockMode==='manual'?'店家人工安排':!p.inventoryKnown?'庫存待確認':p.purchasable?[available>0?'現貨':'',onOrder>0?'預定':'',preOrder>0?'預購':''].filter(Boolean).join(' / '):available===0?'售罄':'暫停販售';
+      stock.push([no,p.name,p.brand||'',p.salePrice||p.price||'',available,status,time,p.category||'',onOrder,preOrder]);
       if (status==='售罄') sold.push([no,p.name,status,time]);
       for (const color of p.colors||[]) for (const size of p.sizes||[]) {
         const variant=p.inventory.find(v=>v.color===color&&v.size===size);
-        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':variant.quantity>0?'有庫存':'售罄',time]);
+        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':variant.quantity>0?'現貨':variant.onOrder>0?'預定':variant.preOrder>0?'預購':'售罄',time,variant?.onOrder!==undefined?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined?'是':'否',variant?.preOrder??'']);
       }
     }
     for (const p of data.retired||[]) sold.push([String(p.number),p.name,'已售出／下架',time]);
     const sheets=Object.fromEntries(Object.entries(IAD_STOCK_COLUMNS).map(([name,columns])=>[name,iadStockTab(book,name,columns)]));
-    const previous=iadStockState(iadStockRows(sheets.STOCK,7),iadStockRows(sheets.SKU,6),iadStockRows(sheets['SOLD OUT'],4));
+    const previous=iadStockState(iadStockRows(sheets.STOCK,10),iadStockRows(sheets.SKU,10),iadStockRows(sheets['SOLD OUT'],4));
     const next=iadStockState(stock,sku,sold);
     const changes=[];
     const oldToken=JSON.stringify([...previous.entries()].sort());
@@ -66,8 +67,8 @@ function syncIadStock() {
         history.getRange(last+1,1,changes.length,9).setValues(iadSafeRows(changes));
       }
     }
-    iadWriteStockRows(sheets.STOCK,stock,7);
-    iadWriteStockRows(sheets.SKU,sku,6);
+    iadWriteStockRows(sheets.STOCK,stock,10);
+    iadWriteStockRows(sheets.SKU,sku,10);
     iadWriteStockRows(sheets['SOLD OUT'],sold,4);
     SpreadsheetApp.flush();
     PropertiesService.getScriptProperties().deleteProperty('IAD_STOCK_SYNC_ID');
@@ -81,17 +82,18 @@ function iadStockState(stock,sku,sold) {
     put(no,'','','商品名稱',name);put(no,'','','官網售價',price);
     put(no,'','','可售件數',qty);put(no,'','','商品狀態',status);
   }
-  for(const [no,color,size,qty] of sku)put(no,color,size,'規格庫存',qty);
+  for(const [no,color,size,qty,,,,onOrder,,preOrder] of sku){put(no,color,size,'規格庫存',qty);put(no,color,size,'預定剩餘',onOrder??'');put(no,color,size,'預購剩餘',preOrder??'');}
   for(const [no,,status] of sold)put(no,'','','售罄清單',status);
   return state;
 }
 
 function iadStockTab(book,name,columns){
   const sheet=book.getSheetByName(name)||book.insertSheet(name);
-  if(sheet.getLastRow()>0&&JSON.stringify(sheet.getRange(1,1,1,columns.length).getValues()[0])!==JSON.stringify(columns)){
+  const existing=sheet.getLastRow()?sheet.getRange(1,1,1,columns.length).getValues()[0]:[];
+  if(existing.some((value,index)=>value!==''&&value!==columns[index])){
     throw Error(name+' 已有其他欄位，請先保留原資料再重新命名該分頁。');
   }
-  if(!sheet.getLastRow()){
+  if(existing.length===0||existing.includes('')){
     sheet.getRange(1,1,1,columns.length).setValues([columns]).setFontWeight('bold').setBackground('#27342e').setFontColor('#ffffff').setWrap(true);
     sheet.setFrozenRows(1);
     sheet.setColumnWidths(1,columns.length,110);

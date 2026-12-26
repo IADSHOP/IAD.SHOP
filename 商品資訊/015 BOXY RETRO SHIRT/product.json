@@ -1,0 +1,56 @@
+{
+  "normalizedText": "商品名稱 BOXY RETRO SHIRT\n中文名稱 復古格紋短版襯衫\n英文名稱 BOXY RETRO SHIRT\n顏色 紅色/藍色\n尺寸 S/M/L\n售價 $580\n官網售價 $490",
+  "brand": "IAD SHOP",
+  "category": "短袖襯衫",
+  "images": [
+    "box6.jpg",
+    "box5.jpg",
+    "box3.jpg",
+    "box4.jpg",
+    "box7.jpg",
+    "box78.jpg",
+    "box21.jpg"
+  ],
+  "coverImage": "box6.jpg",
+  "inventory": [
+    {
+      "color": "紅色",
+      "size": "S",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "紅色",
+      "size": "M",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "紅色",
+      "size": "L",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "藍色",
+      "size": "S",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "藍色",
+      "size": "M",
+      "quantity": 0,
+      "onOrder": 10
+    },
+    {
+      "color": "藍色",
+      "size": "L",
+      "quantity": 0,
+      "onOrder": 10
+    }
+  ],
+  "description": "寬短版型，復古格紋。想穿得合身一些可參考 M，請配合尺寸表選碼。",
+  "sizeGuide": "原圖標示（CM，胸圍欄照錄）\nS 衣長63 肩寬49 袖長28 胸圍60\nM 衣長65 肩寬51 袖長28 胸圍62\nL 衣長69 肩寬55 袖長30 胸圍66",
+  "fitReport": "165/54 穿 M；172/47 穿 L；170/67 穿 S 有短版感、不緊，M 微寬鬆，L 嘻哈；180/69 穿 M 短版微寬鬆"
+}

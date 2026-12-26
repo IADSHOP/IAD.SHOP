@@ -1,0 +1,33 @@
+{
+  "normalizedText": "商品名稱 ZIP-UP KNIT VEST\n中文名稱 雙拉鍊針織背心\n英文名稱 ZIP-UP KNIT VEST\n顏色 黑色/灰色\n尺寸 F\n售價 $580\n官網售價 $490",
+  "brand": "",
+  "category": "背心",
+  "images": [
+    "灰色針織背心鏡自拍-2.jpg",
+    "灰色針織雙向拉鍊背心-1.jpg",
+    "深黑羅紋立領背心商品照-2.jpg",
+    "極簡室內鏡面自拍人體藝術穿搭.jpg",
+    "灰色羅紋背心與銀珠項鍊.jpg",
+    "tw-11134207-81ztc-mhltii5p4uf5bc.jpg",
+    "tw-11134207-81ztg-mhltjeapsfsx25.jpg",
+    "tw-11134207-81zti-mhltio1ug54ze9.jpg"
+  ],
+  "coverImage": "灰色針織背心鏡自拍-2.jpg",
+  "inventory": [
+    {
+      "color": "黑色",
+      "size": "F",
+      "quantity": 1,
+      "onOrder": 10
+    },
+    {
+      "color": "灰色",
+      "size": "F",
+      "quantity": 0,
+      "onOrder": 10
+    }
+  ],
+  "description": "修飾身形的針織背心，雙拉鍊可變換搭配。",
+  "sizeGuide": "F 衣長51、胸圍48，可伸展3–8公分",
+  "fitReport": ""
+}

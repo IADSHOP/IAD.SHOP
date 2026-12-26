@@ -44,6 +44,22 @@ test('first shipping is reserved once, released on an unpaid cancellation and co
 test('bag quotes do not reserve stock; create reserves once with fixed server deadline',async()=>{
  const s=setup(),p=s.payload();for(let i=0;i<3;i++)core.quote(p.items,s.products,'STORE');let stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,1);assert.equal(s.db.prepare('SELECT value FROM counter').get().value,87);const o=await s.service.perform('createOrder',p);assert.equal(Date.parse(o.expiresAt),START+6*HOUR);assert.equal(o.status,'PENDING');stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,0);assert.equal(stock.products[0].purchasable,false);s.advance(HOUR);const restored=await s.service.perform('getOrder',{orderId:o.orderId,accessToken:p.accessToken});assert.equal(restored.expiresAt,o.expiresAt);assert.equal(restored.serverNow,START+HOUR);
 });
+test('separate stock pools switch by SKU and release only the pool used by the order',async()=>{
+ const s=setup({price:1280});
+ Object.assign(s.products[0].inventory[0],{onOrder:1,preOrder:2});
+ const order=async(type)=>s.service.perform('createOrder',{...s.payload(),expectedFulfillment:[type]});
+ const first=await order('IN_STOCK');
+ await assert.rejects(()=>order('IN_STOCK'),{code:'FULFILLMENT_CHANGED'});
+ const second=await order('ON_ORDER');
+ const third=await order('PRE_ORDER');
+ assert.equal(first.items[0].fulfillmentType,'IN_STOCK');
+ assert.equal(second.items[0].fulfillmentType,'ON_ORDER');
+ assert.equal(third.items[0].shippingEstimate,'約 15–30 個工作日寄出');
+ await s.service.perform('adminUpdate',admin(second.orderId,'CANCELLED',{reason:'Fixture'}));
+ const [{quantity,onOrder,preOrder}]=(await s.service.perform('getStock')).products[0].inventory;
+ assert.deepEqual([quantity,onOrder,preOrder],[0,1,1]);
+ assert.equal((await order('ON_ORDER')).items[0].fulfillmentType,'ON_ORDER');
+});
 test('backend alarm expires at six hours without a buyer, releases once and retains record',async()=>withMail(async()=>{
  const s=setup(),p=s.payload(),o=await s.service.perform('createOrder',p);s.advance(6*HOUR-1);assert.equal((await s.service.perform('getStock')).products[0].inventory[0].quantity,0);s.advance(1);await s.service.alarm();let expired=await s.service.perform('getOrder',{orderId:o.orderId,accessToken:p.accessToken});assert.equal(expired.status,'CANCELLED');assert.ok(expired.cancellationReason.includes('六小時'));for(let i=0;i<3;i++)await s.service.alarm();assert.equal((await s.service.perform('getStock')).products[0].inventory[0].quantity,1);assert.equal(s.db.prepare("SELECT count(*) AS n FROM audit_events WHERE event='AUTO_EXPIRED'").get().n,1);assert.equal(s.db.prepare('SELECT count(*) AS n FROM orders').get().n,1);await assert.rejects(()=>s.service.perform('reportPayment',report(s,p,o)),e=>e.code==='ORDER_EXPIRED');
 }));

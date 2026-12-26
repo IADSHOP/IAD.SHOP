@@ -1,0 +1,95 @@
+{
+  "normalizedText": "商品名稱 WAFFLE KNIT\n中文名稱 寬鬆華夫格針織上衣\n英文名稱 WAFFLE KNIT\n顏色 黑色/灰色/軍綠/水藍/咖啡\n尺寸 S/M/L\n售價 $680\n官網售價 $490",
+  "brand": "IAD SHOP",
+  "category": "針織上衣",
+  "images": [
+    "tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+    "tw-11134207-81ztg-mivh5iuc9mv8e5.jpg",
+    "tw-11134207-81zth-mj9n518thcsg84.jpg",
+    "tw-11134207-81ztj-mizmmf4w41du82.jpg",
+    "tw-11134207-81ztn-mj9pabvfq0ht54.jpg",
+    "tw-11134207-81zto-mgq6ktuemqz046.jpg",
+    "tw-11134207-81ztp-mj9n8ev9ndae5f.jpg"
+  ],
+  "coverImage": "tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+  "inventory": [
+    {
+      "color": "黑色",
+      "size": "S",
+      "quantity": 0
+    },
+    {
+      "color": "黑色",
+      "size": "M",
+      "quantity": 0
+    },
+    {
+      "color": "黑色",
+      "size": "L",
+      "quantity": 0
+    },
+    {
+      "color": "灰色",
+      "size": "S",
+      "quantity": 0
+    },
+    {
+      "color": "灰色",
+      "size": "M",
+      "quantity": 1
+    },
+    {
+      "color": "灰色",
+      "size": "L",
+      "quantity": 1
+    },
+    {
+      "color": "軍綠",
+      "size": "S",
+      "quantity": 0
+    },
+    {
+      "color": "軍綠",
+      "size": "M",
+      "quantity": 2
+    },
+    {
+      "color": "軍綠",
+      "size": "L",
+      "quantity": 2
+    },
+    {
+      "color": "水藍",
+      "size": "S",
+      "quantity": 1
+    },
+    {
+      "color": "水藍",
+      "size": "M",
+      "quantity": 1
+    },
+    {
+      "color": "水藍",
+      "size": "L",
+      "quantity": 1
+    },
+    {
+      "color": "咖啡",
+      "size": "S",
+      "quantity": 1
+    },
+    {
+      "color": "咖啡",
+      "size": "M",
+      "quantity": 0
+    },
+    {
+      "color": "咖啡",
+      "size": "L",
+      "quantity": 1
+    }
+  ],
+  "description": "重磅粗孔華夫格針織，版型寬鬆、自然垂墜，約有 2–6 公分彈性。",
+  "sizeGuide": "S 衣長65–69 胸圍104–120 袖長54（推薦175以下）\nM 衣長69–73 胸圍112–130 袖長56（推薦185以下）\nL 衣長73–78 胸圍118–140 袖長58（推薦190以下）",
+  "fitReport": "169/65 穿 M 寬鬆、L 袖長；164/49 穿 S 微寬鬆、M 寬鬆且袖長；182/70 穿 S 合身、M～L 寬鬆；167/47 穿 S 寬鬆"
+}

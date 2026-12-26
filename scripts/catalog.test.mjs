@@ -13,7 +13,7 @@ test('ALL reflects real numbered folders, source assets and incomplete data',()=
  for(const p of c.all){assert.equal(p.season,'all');assert.equal(p.id,luckyBagOffers.find(o=>o.number===p.number)?.slug||'iad-'+p.number);for(const file of [...p.images,p.coverImage].filter(Boolean))assert.ok(fs.existsSync(decodeURIComponent(file)));}
  const hasSourceNotes=dirs.some(d=>fs.readdirSync(path.join(SOURCE_FOLDER,d)).some(f=>/\.txt$/i.test(f)));
  if(hasSourceNotes)assert.deepEqual(c,buildCatalog(process.cwd(),{includeLaunchBags:true}));
- for(const p of c.all){if(p.purchasable){assert.equal(p.missingRequired.length,0);assert.ok(p.stockMode==='manual'||p.inventory.some(v=>v.quantity>0));assert.ok((p.salePrice||p.price)>0);}if(p.referencePrice?.currency==='USD'&&!p.price)assert.equal(p.discountPercent,null);}
+ for(const p of c.all){if(p.purchasable){assert.equal(p.missingRequired.length,0);assert.ok(p.stockMode==='manual'||p.inventory.some(v=>v.quantity>0||v.onOrder>0||v.preOrder>0));assert.ok((p.salePrice||p.price)>0);}if(p.referencePrice?.currency==='USD'&&!p.price)assert.equal(p.discountPercent,null);}
 
 });
 test('new folder numbers, alternate notes, zero-based images and incomplete products need no HTML changes',()=>{

@@ -40,7 +40,17 @@ export class Orders {
  }
  expire(){const now=this.now();for(const o of this.all()){if(core.status(o)==='PENDING'&&now>=this.expiry(o)){o.orderStatus='CANCELLED';o.stockState='RELEASED';o.cancelledAt=new Date(now).toISOString();o.cancellationReason='超過六小時未完成付款回報，系統自動取消';o.cancellationCode='PAYMENT_EXPIRED';this.write(o);this.audit(o,'AUTO_EXPIRED');}}}
  public(o){return {...(this.env.PREVIEW_MODE==='true'?{isPreview:true}:{}),orderId:o.orderId,createdAt:o.createdAt,expiresAt:new Date(this.expiry(o)).toISOString(),serverNow:this.now(),items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,paymentMethod:o.paymentMethod,paymentStatus:o.paymentStatus,orderStatus:o.orderStatus,status:core.status(o),deliveryMethod:o.delivery?.method,trackingNumber:o.trackingNumber||'',cancellationReason:o.cancellationReason||'',paymentReportedAt:o.paymentReportedAt||null};}
- stock(){const active=this.all().filter(o=>this.consumes(o));return this.products.map(p=>({...p,inventory:(p.inventory||[]).map(v=>({...v,quantity:Math.max(0,v.quantity-active.flatMap(o=>o.items).filter(i=>i.productId===p.id&&i.season===p.season&&i.color===v.color&&i.size===v.size).reduce((n,i)=>n+i.quantity,0))}))}));}
+ stock(){
+  const reserved=new Map();
+  for(const order of this.all().filter(o=>this.consumes(o)))for(const i of order.items){
+   const key=JSON.stringify([i.productId,i.season,i.color,i.size,i.fulfillmentType||'IN_STOCK']);
+   reserved.set(key,(reserved.get(key)||0)+i.quantity);
+  }
+  return this.products.map(p=>({...p,inventory:(p.inventory||[]).map(v=>{
+   const left=(quantity,type)=>Math.max(0,quantity-(reserved.get(JSON.stringify([p.id,p.season,v.color,v.size,type]))||0));
+   return {...v,quantity:left(v.quantity,'IN_STOCK'),...(v.onOrder!==undefined?{onOrder:left(v.onOrder,'ON_ORDER')}:{}),...(v.preOrder!==undefined?{preOrder:left(v.preOrder,'PRE_ORDER')}:{})};
+  })}));
+ }
  enqueue(id,message){if(this.env.PREVIEW_MODE==='true')return;this.sql.exec('INSERT OR IGNORE INTO outbox (id,data,created_at,next_at) VALUES (?,?,?,?)',id,JSON.stringify(message),this.now(),this.now()+1000);}
  limit(key,max,window){this.sql.exec('DELETE FROM rate WHERE time<?',this.now()-3600000);if(this.rows('SELECT count(*) AS n FROM rate WHERE ip=? AND time>?',key,this.now()-window)[0].n>=max)fail('RATE_LIMIT','查詢或操作過於頻繁，請稍後再試');this.sql.exec('INSERT INTO rate VALUES (?,?)',key,this.now());}
  async schedule(){const due=[];for(const o of this.all())if(core.status(o)==='PENDING')due.push(this.expiry(o));for(const m of this.rows("SELECT next_at FROM outbox WHERE state='PENDING'"))due.push(Math.max(this.now()+1000,m.next_at||0));if(!due.length){if(this.ctx.storage.deleteAlarm)await this.ctx.storage.deleteAlarm();return;}const next=Math.max(this.now()+1000,Math.min(...due));const current=this.ctx.storage.getAlarm?await this.ctx.storage.getAlarm():null;if(!current||current>next||current<=this.now())await this.ctx.storage.setAlarm(next);}
@@ -62,9 +72,9 @@ export class Orders {
    return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),
    retired:[{number:'011',name:'Carhartt WIP Script Bucket Hat'}],products:this.stock().map(p=>({
     id:p.id,number:p.number,season:p.season,name:p.name,brand:p.brand,price:p.price,salePrice:p.salePrice,
-    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,
+    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,
     inventoryKnown:p.stockMode!=='manual'&&p.inventory.length>0,
-    purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.purchasable&&p.inventory.some(v=>v.quantity>0)
+    purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.inventory.some(v=>core.availableUnits(p,v.color,v.size)>0)
    }))};
   }
   if(action==='quoteOrder'){
@@ -73,8 +83,8 @@ export class Orders {
    const identity=await verifiedShippingIdentity(this,p.session);
    return this.ctx.storage.transactionSync(()=>{
     this.expire();this.limit('shipping-quote:'+ip,35,900000);
-    const {subtotal,shippingFee,total}=core.quote(p.items,this.stock(),p.method,this.shippingThreshold(phone,identity));
-    return {subtotal,shippingFee,total};
+    const {subtotal,shippingFee,total,items}=core.quote(p.items,this.stock(),p.method,this.shippingThreshold(phone,identity));
+    return {subtotal,shippingFee,total,fulfillment:items.map(v=>v.fulfillmentType||null)};
    });
   }
   if(action==='lookupOrder'){
@@ -103,11 +113,16 @@ export class Orders {
    const upper=core.settings.shipping.repeatStoreThreshold;
    const initial=core.quote(p.items,this.products,p.delivery?.method,legacyShipping??upper);
    const threshold=legacyShipping??(p.expectedTotal===initial.total?upper:core.settings.shipping.firstStoreThreshold);
-   const validated=core.validateOrder(p,this.products,threshold);
+   const available=this.ctx.storage.transactionSync(()=>{this.expire();return this.stock();});
+   const validated=core.validateOrder(p,available,threshold);
    const [signature,tokenHash]=await Promise.all([digest(JSON.stringify(validated)),digest(p.accessToken)]);
    const order=this.ctx.storage.transactionSync(()=>{this.expire();const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash)fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
     const current=core.quote(p.items,this.stock(),validated.delivery.method,legacyShipping??this.shippingThreshold(phone,identity));
     if(current.total!==validated.total)fail('PRICE_CHANGED','配送金額已更新，請重新確認後送單');
+    const fulfillment=current.items.map(v=>v.fulfillmentType||null);
+    if(JSON.stringify(fulfillment)!==JSON.stringify(validated.items.map(v=>v.fulfillmentType||null))||
+       p.expectedFulfillment!==undefined&&JSON.stringify(p.expectedFulfillment)!==JSON.stringify(fulfillment))
+     fail('FULFILLMENT_CHANGED','商品出貨狀態已更新，請重新確認後送單');
     this.limit('order:'+ip,10,3600000);this.sql.exec('UPDATE counter SET value=value+1 WHERE id=1');const sequence=this.rows('SELECT value FROM counter WHERE id=1')[0].value,now=this.now();
     const firstShippingClaim=!legacyShipping&&validated.delivery.method==='STORE'&&current.shippingFee===0&&current.subtotal<upper;
     const o={...validated,...(firstShippingClaim?{firstShippingClaim}:{}),...(identity?{shippingIdentity:identity.identityHash}:{}),orderId:orderNumber(sequence,new Date(now)),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+TTL).toISOString(),paymentStatus:'PENDING',orderStatus:'NEW',stockState:'RESERVED'};
