@@ -19,7 +19,27 @@ async function withMail(fn){const old=globalThis.fetch;globalThis.fetch=async()=
 const report=(s,p,o)=>({orderId:o.orderId,accessToken:p.accessToken,reportRequestId:crypto.randomUUID(),reference:'12345',amount:o.total,paidAt:new Date(s.now()).toISOString(),note:'TEST 沒有實際付款'});
 const admin=(orderId,target,extra={})=>({orderId,target,requestId:crypto.randomUUID(),...extra});
 test('298 / 299 / 300 shipping is identical in quote, saved order and notification',async()=>{
- for(const price of [298,299,300])for(const method of ['STORE','HOME']){const s=setup({price}),p=s.payload();p.delivery=method==='STORE'?p.delivery:{method:'HOME',receiverName:'TEST',receiverPhone:'0912345678',postalCode:'100',address:'TEST 非實際配送地址'};p.expectedTotal=price+(price<299?(method==='STORE'?70:150):0);const q=core.quote(p.items,s.products,method),o=await s.service.perform('createOrder',p);assert.equal(q.total,p.expectedTotal);assert.equal(o.total,p.expectedTotal);const email=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);assert.ok(email.text.includes('付款截止時間'));assert.ok(email.text.includes('訂單狀態：待付款'));}
+ for(const price of [298,299,300])for(const method of ['STORE','HOME']){const s=setup({price}),p=s.payload();p.delivery=method==='STORE'?p.delivery:{method:'HOME',receiverName:'TEST',receiverPhone:'0912345678',postalCode:'100',address:'TEST 非實際配送地址'};p.expectedTotal=price+(method==='HOME'?150:price<299?70:0);const q=core.quote(p.items,s.products,method),o=await s.service.perform('createOrder',p);assert.equal(q.total,p.expectedTotal);assert.equal(o.total,p.expectedTotal);const email=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);assert.ok(email.text.includes('付款截止時間'));assert.ok(email.text.includes('訂單狀態：待付款'));}
+});
+test('first shipping is reserved once, released on an unpaid cancellation and consumed by a paid sale',async()=>{
+ const s=setup({price:599,quantity:10});
+ const quote=p=>s.service.perform('quoteOrder',{catalogVersion:p.catalogVersion,phone:p.contact.phone,items:p.items,method:'STORE'});
+ const first=s.payload(),second=s.payload();
+ second.contact.phone='+886912345678';
+ assert.equal((await quote(first)).shippingFee,0);
+ const attempts=await Promise.allSettled([first,second].map(p=>s.service.perform('createOrder',p)));
+ assert.equal(attempts.filter(r=>r.status==='fulfilled').length,1);
+ assert.equal(attempts.find(r=>r.status==='rejected').reason.code,'PRICE_CHANGED');
+ const initial=attempts.find(r=>r.status==='fulfilled').value;
+ assert.equal((await quote(first)).shippingFee,70);
+ s.advance(6*HOUR+1);
+ assert.equal((await quote(first)).shippingFee,0);
+ const paid=await s.service.perform('createOrder',s.payload());
+ await s.service.perform('adminUpdate',admin(paid.orderId,'PAID'));
+ assert.equal((await quote(second)).shippingFee,70);
+ const repeat=s.payload();repeat.expectedTotal=669;
+ assert.equal((await s.service.perform('createOrder',repeat)).shippingFee,70);
+ assert.equal((await s.service.perform('getOrder',{orderId:initial.orderId,accessToken:first.accessToken})).total,599);
 });
 test('bag quotes do not reserve stock; create reserves once with fixed server deadline',async()=>{
  const s=setup(),p=s.payload();for(let i=0;i<3;i++)core.quote(p.items,s.products,'STORE');let stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,1);assert.equal(s.db.prepare('SELECT value FROM counter').get().value,87);const o=await s.service.perform('createOrder',p);assert.equal(Date.parse(o.expiresAt),START+6*HOUR);assert.equal(o.status,'PENDING');stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,0);assert.equal(stock.products[0].purchasable,false);s.advance(HOUR);const restored=await s.service.perform('getOrder',{orderId:o.orderId,accessToken:p.accessToken});assert.equal(restored.expiresAt,o.expiresAt);assert.equal(restored.serverNow,START+HOUR);

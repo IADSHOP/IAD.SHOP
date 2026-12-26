@@ -5,6 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import worker,{Orders} from '../server/worker.mjs';
+import {readMemberCookie} from '../server/members.mjs';
 const root=process.cwd(),db=new DatabaseSync(':memory:');
 const stagedPreview=process.argv.includes('--staged-preview');
 const port=stagedPreview?4182:4173,origin='http://127.0.0.1:'+port;
@@ -22,7 +23,7 @@ if(stagedPreview)Object.assign(previewEnv,{
 });
 const orders=new Orders(ctx,previewEnv);previewEnv.ORDERS={idFromName:v=>v,get:()=>({fetch:req=>orders.fetch(req)})};
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.mp4':'video/mp4','.svg':'image/svg+xml'};
-const publicFiles=new Set(['index.html','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','catalog-audit.json']);
+const publicFiles=new Set(['index.html','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','shop-info.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','catalog-audit.json']);
 const server=http.createServer(async(req,res)=>{try{
  const url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
  if(stagedPreview&&url==='/__fixture/mail'&&req.method==='POST'){
@@ -45,11 +46,11 @@ const server=http.createServer(async(req,res)=>{try{
  if(url==='/__preview/review'&&req.method==='GET'){const report=path.join(root,'.tools/performance/all-review-20261206.html');if(!fs.existsSync(report)){res.writeHead(404).end('Run node scripts/build-review.mjs');return;}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}).end(fs.readFileSync(report));return;}
  if(url==='/__preview/orders'&&req.method==='POST'){
   let body='';for await(const chunk of req){body+=chunk;if(body.length>65536)throw Error('Too large');}
-  try{const p=JSON.parse(body);if(!['createOrder','getOrder','reportPayment','lookupOrder','getStock','stopMarketing'].includes(p.action))throw Error('Invalid action');const result=await orders.perform(p.action,p);const data=p.action==='getStock'?result:p.action==='lookupOrder'?{...result,order:{...result.order,isPreview:true}}:{order:{...result,isPreview:true}};res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:true,...data}));}catch(e){res.writeHead(400,{'Content-Type':'application/json'}).end(JSON.stringify({ok:false,code:e.code||'INVALID_REQUEST',message:e.message}));}return;
+  try{const p=JSON.parse(body);if(!['createOrder','quoteOrder','getOrder','reportPayment','lookupOrder','getStock','stopMarketing'].includes(p.action))throw Error('Invalid action');const result=await orders.perform(p.action,{...p,session:readMemberCookie(req.headers.cookie)});const data=['getStock','quoteOrder'].includes(p.action)?result:p.action==='lookupOrder'?{...result,order:{...result.order,isPreview:true}}:{order:{...result,isPreview:true}};res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:true,...data}));}catch(e){res.writeHead(400,{'Content-Type':'application/json'}).end(JSON.stringify({ok:false,code:e.code||'INVALID_REQUEST',message:e.message}));}return;
  }
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
  const relative=url==='/'||/^\/(collections|menu|my-iad|order-tracking|shopping-info|reviews)(?:\/|$)/.test(url)?'index.html':url.replace(/^\//,'');
- const file=path.resolve(siteRoot,relative),asset=/^(2026 1205-0228|首頁影片|assets)[/\\]/.test(relative)&&/\.(jpe?g|png|webp|avif|mp4|svg)$/i.test(relative);
+ const file=path.resolve(siteRoot,relative),asset=/^(商品資訊|首頁影片|assets)[/\\]/.test(relative)&&/\.(jpe?g|png|webp|avif|mp4|svg)$/i.test(relative);
  if(!file.startsWith(siteRoot+path.sep)||(!publicFiles.has(relative)&&!asset)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  const size=fs.statSync(file).size;let start=0,end=size-1,status=200;
  const headers={'Content-Type':types[path.extname(file)]||'application/json','Accept-Ranges':'bytes','Cache-Control':'no-store'};

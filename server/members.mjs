@@ -10,6 +10,15 @@ const emailOf=value=>typeof value==='string'&&value.length<=254&&/^[\w.!#$%&'*+/
 const tokenValid=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const randomToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
 const configured=env=>env.MEMBER_MAIL_ENABLED==='true'&&env.MEMBER_CODE_SECRET?.length>=32&&!!env.MAIL_RELAY_URL&&!!env.MAIL_RELAY_SECRET;
+export const readMemberCookie=cookie=>cookie?.match(/(?:^|;\s*)iad_member=([a-f0-9]{64})(?:;|$)/)?.[1];
+export async function verifiedShippingIdentity(s,token){
+ if(!configured(s.env)||!tokenValid(token))return null;
+ const session=s.rows('SELECT email FROM member_sessions WHERE hash=? AND expires>?',await digest(token),s.now())[0];
+ if(!session)return null;
+ const identityHash=await digest(session.email);
+ const member=s.rows('SELECT customer_id FROM verified_identities WHERE identity_hash=?',identityHash)[0];
+ return {identityHash,orderIds:new Set(member?s.rows('SELECT order_id FROM member_orders WHERE customer_id=?',member.customer_id).map(r=>r.order_id):[])};
+}
 function reject(code,message){throw Object.assign(new Error(message),{code});}
 function codeNumber(){
  const sample=new Uint32Array(1);

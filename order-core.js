@@ -40,10 +40,11 @@ globalThis.OrderCore = (() => {
     }
     return result;
   }
-  function shipping(subtotal, method, freeThreshold=settings.shipping.freeThreshold) {
+  function shipping(subtotal, method, storeThreshold=settings.shipping.firstStoreThreshold) {
     if (!Number.isSafeInteger(subtotal) || subtotal < 0) fail('INVALID_TOTAL','商品金額不正確');
     if (!deliveryMethods.includes(method)) fail('INVALID_DELIVERY','請選擇配送方式');
-    return subtotal>=freeThreshold?0:settings.shipping.fees[method];
+    if(method==='HOME')return settings.shipping.fees.HOME;
+    return subtotal>=storeThreshold?0:settings.shipping.fees.STORE;
   }
   const maxItemQuantity=99;
   function availableUnits(product, color, size) {

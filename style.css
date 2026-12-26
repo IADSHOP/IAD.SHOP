@@ -121,3 +121,4 @@ body[data-view=browse] .site-utility{background:var(--paper);padding:0 5px}body[
  .photo-control button{height:22px}
 }
 @media(prefers-reduced-motion:reduce){.menu-campaign svg,.photo-control,.product-arrow,.product-arrow svg{transition:none}}
+.fixed-shop-text,.info-section p{white-space:pre-line}

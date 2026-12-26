@@ -10,9 +10,9 @@ window.CATALOG = {
       "nameZh": "STUSSY 重磅 大學衛衣 世界巡迴系列 WORLD TOUR CREW",
       "nameEn": "STUSSY WORLD TOUR  CREWNECK",
       "price": 5980,
-      "salePrice": 4980,
+      "salePrice": 4880,
       "referencePrice": null,
-      "discountPercent": 17,
+      "discountPercent": 18,
       "colors": [
         "灰色"
       ],
@@ -25,18 +25,20 @@ window.CATALOG = {
           "color": "灰色",
           "size": "L",
           "quantity": 1
-        },
-        {
-          "color": "灰色",
-          "size": "XL",
-          "quantity": 1
         }
       ],
-      "stockCount": 2,
-      "unknownVariants": [],
+      "stockCount": 1,
+      "unknownVariants": [
+        {
+          "color": "灰色",
+          "size": "XL"
+        }
+      ],
       "purchasable": true,
       "missingRequired": [],
-      "warnings": [],
+      "warnings": [
+        "部分規格庫存未提供，該規格停用購買"
+      ],
       "description": "寬鬆版型\n採用 430 g/m² 重磅棉混紡刷毛布料\n圓領、袖口與下襬皆採羅紋設計\n男女可穿",
       "material": "棉",
       "fit": "",
@@ -47,16 +49,16 @@ window.CATALOG = {
       "tryOn": "MODEL 170/65 穿L\nMODEL 164/49 穿L\nMODEL 182/70 穿L~XL\nMODEL 167/47 穿L",
       "condition": "",
       "images": [
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/01.jpg",
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/02.jpg",
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/03.jpg",
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/04.jpg",
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/05.jpg",
-        "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/06.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/06.jpg"
       ],
-      "coverImage": "./2026%201205-0228/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/001%20STUSSY%20%E9%87%8D%E7%A3%85%20%E5%A4%A7%E5%AD%B8%E8%A1%9B%E8%A1%A3%20%E4%B8%96%E7%95%8C%E5%B7%A1%E8%BF%B4%E7%B3%BB%E5%88%97%20WORLD%20TOUR%20CREW/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/001 STUSSY 重磅 大學衛衣 世界巡迴系列 WORLD TOUR CREW",
+      "source": "商品資訊/001 STUSSY 重磅 大學衛衣 世界巡迴系列 WORLD TOUR CREW",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -77,14 +79,15 @@ window.CATALOG = {
       "name": "STÜSSY BASIC SKULLCAP",
       "nameZh": "STUSSY 冷帽 經典款",
       "nameEn": "STÜSSY BASIC SKULLCAP",
-      "price": 2080,
+      "price": 2280,
       "salePrice": 1790,
       "referencePrice": null,
-      "discountPercent": 14,
+      "discountPercent": 21,
       "colors": [
         "黑色",
         "深藍",
-        "水藍"
+        "水藍",
+        "酒紅"
       ],
       "sizes": [
         "F"
@@ -104,9 +107,14 @@ window.CATALOG = {
           "color": "水藍",
           "size": "F",
           "quantity": 1
+        },
+        {
+          "color": "酒紅",
+          "size": "F",
+          "quantity": 1
         }
       ],
-      "stockCount": 3,
+      "stockCount": 4,
       "unknownVariants": [],
       "purchasable": true,
       "missingRequired": [],
@@ -121,18 +129,18 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/01.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/02.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/03.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/04.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/05.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/07.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/08.jpg",
-        "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/09.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/09.jpg"
       ],
-      "coverImage": "./2026%201205-0228/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/002 STUSSY 冷帽 經典款",
+      "source": "商品資訊/002 STUSSY 冷帽 經典款",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -156,10 +164,10 @@ window.CATALOG = {
       "name": "STÜSSY BASIC CUFF BEANIE",
       "nameZh": "STUSSY 毛帽 經典 反摺",
       "nameEn": "STÜSSY BASIC CUFF BEANIE",
-      "price": 2080,
+      "price": 2180,
       "salePrice": 1790,
       "referencePrice": null,
-      "discountPercent": 14,
+      "discountPercent": 18,
       "colors": [
         "黑色",
         "深藍",
@@ -184,20 +192,18 @@ window.CATALOG = {
           "color": "淺灰",
           "size": "F",
           "quantity": 1
-        }
-      ],
-      "stockCount": 3,
-      "unknownVariants": [
+        },
         {
           "color": "霧粉",
-          "size": "F"
+          "size": "F",
+          "quantity": 1
         }
       ],
+      "stockCount": 4,
+      "unknownVariants": [],
       "purchasable": true,
       "missingRequired": [],
-      "warnings": [
-        "部分規格庫存未提供，該規格停用購買"
-      ],
+      "warnings": [],
       "description": "每年的經典款冷帽\n\n可下單=現貨\n\n此款為24~25年版本\n\n最新版新色 洽詢IG預購\n\n#經典款每年皆有新版\n色澤.刺繡微微調整\n很在意的要新款請預購哦",
       "material": "",
       "fit": "",
@@ -208,19 +214,19 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/00.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/01.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/02.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/03.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/04.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/05.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/06.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/07.jpg",
-        "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/08.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/00.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/08.jpg"
       ],
-      "coverImage": "./2026%201205-0228/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/00.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/00.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/003 STUSSY 毛帽 經典 反摺",
+      "source": "商品資訊/003 STUSSY 毛帽 經典 反摺",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -245,11 +251,10 @@ window.CATALOG = {
       "nameZh": "STUSSY LEOPARD SKULLCAP 豹紋毛帽",
       "nameEn": "STUSSY LEOPARD SKULLCAP",
       "price": 2580,
-      "salePrice": 1980,
+      "salePrice": 1880,
       "referencePrice": null,
-      "discountPercent": 23,
+      "discountPercent": 27,
       "colors": [
-        "黃色",
         "粉色"
       ],
       "sizes": [
@@ -257,17 +262,12 @@ window.CATALOG = {
       ],
       "inventory": [
         {
-          "color": "黃色",
-          "size": "F",
-          "quantity": 1
-        },
-        {
           "color": "粉色",
           "size": "F",
           "quantity": 1
         }
       ],
-      "stockCount": 2,
+      "stockCount": 1,
       "unknownVariants": [],
       "purchasable": true,
       "missingRequired": [],
@@ -282,17 +282,14 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/01.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/02.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/03.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/04.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/05.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/06.jpg",
-        "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/07.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/06.jpg"
       ],
-      "coverImage": "./2026%201205-0228/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/004%20STUSSY%20LEOPARD%20SKULLCAP%20%E8%B1%B9%E7%B4%8B%E6%AF%9B%E5%B8%BD/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/004 STUSSY LEOPARD SKULLCAP 豹紋毛帽",
+      "source": "商品資訊/004 STUSSY LEOPARD SKULLCAP 豹紋毛帽",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -318,9 +315,9 @@ window.CATALOG = {
       "nameZh": "STUSSY BRUSHED OVAL STOCK SKULLCAP",
       "nameEn": "STÜSSY BRUSHED OVAL STOCK SKULLCAP",
       "price": 2480,
-      "salePrice": 1980,
+      "salePrice": 1880,
       "referencePrice": null,
-      "discountPercent": 20,
+      "discountPercent": 24,
       "colors": [
         "深藍"
       ],
@@ -349,13 +346,13 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/01.jpg",
-        "./2026%201205-0228/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/02.jpg",
-        "./2026%201205-0228/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/03.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/03.jpg"
       ],
-      "coverImage": "./2026%201205-0228/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/005%20STUSSY%20BRUSHED%20OVAL%20STOCK%20SKULLCAP/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/005 STUSSY BRUSHED OVAL STOCK SKULLCAP",
+      "source": "商品資訊/005 STUSSY BRUSHED OVAL STOCK SKULLCAP",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -381,9 +378,9 @@ window.CATALOG = {
       "nameZh": "STUSSY 2Tone Nylon Boonie Hat OG",
       "nameEn": "STUSSY 2Tone Nylon Boonie Hat OG",
       "price": 2680,
-      "salePrice": 1980,
+      "salePrice": 1790,
       "referencePrice": null,
-      "discountPercent": 26,
+      "discountPercent": 33,
       "colors": [
         "黑色"
       ],
@@ -412,15 +409,15 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/01.jpg",
-        "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/02.jpg",
-        "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/03.jpg",
-        "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/04.jpg",
-        "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/05.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/05.jpg"
       ],
-      "coverImage": "./2026%201205-0228/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/006%20STUSSY%202Tone%20Nylon%20Boonie%20Hat%20OG/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/006 STUSSY 2Tone Nylon Boonie Hat OG",
+      "source": "商品資訊/006 STUSSY 2Tone Nylon Boonie Hat OG",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -477,15 +474,15 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/01.jpg",
-        "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/02.jpg",
-        "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/03.jpg",
-        "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/04.jpg",
-        "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/05.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/05.jpg"
       ],
-      "coverImage": "./2026%201205-0228/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/01.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/009%20SUPREME%20Reflective%20Patch%20Boonie%20OG/01.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/009 SUPREME Reflective Patch Boonie OG",
+      "source": "商品資訊/009 SUPREME Reflective Patch Boonie OG",
       "sourceFiles": [
         "商品資訊.txt"
       ],
@@ -511,9 +508,9 @@ window.CATALOG = {
       "nameZh": "YSL 三折皮包",
       "nameEn": "YSLMonogram Saint Laurent",
       "price": 21700,
-      "salePrice": 14900,
+      "salePrice": 13680,
       "referencePrice": null,
-      "discountPercent": 31,
+      "discountPercent": 37,
       "colors": [
         "黑色銀標"
       ],
@@ -546,22 +543,22 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "全新品",
       "images": [
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.webp",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
-        "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
       ],
-      "coverImage": "./2026%201205-0228/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/010 YSL 三折皮包",
+      "source": "商品資訊/010 YSL 三折皮包",
       "sourceFiles": [
         "商品.txt"
       ],
@@ -582,27 +579,31 @@ window.CATALOG = {
       "nameZh": "NIKE",
       "nameEn": "Nike Dunk High Kentucky",
       "price": null,
-      "salePrice": 1890,
+      "salePrice": 1880,
       "referencePrice": {
         "amount": 100,
         "currency": "USD",
         "source": "原價$100美金"
       },
       "discountPercent": null,
-      "colors": [],
+      "colors": [
+        "藍色"
+      ],
       "sizes": [
         "us8(26cm)"
       ],
-      "inventory": [],
-      "stockCount": null,
-      "unknownVariants": [],
-      "purchasable": false,
-      "missingRequired": [
-        "顏色",
-        "庫存規格對應需確認"
+      "inventory": [
+        {
+          "color": "藍色",
+          "size": "us8(26cm)",
+          "quantity": 1
+        }
       ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
       "warnings": [
-        "庫存規格待確認：us8(26cm)*1",
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
       ],
       "description": "【中古販売】\nDD1399-102\n附原盒 奶油鞋帶",
@@ -615,13 +616,13 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "",
       "images": [
-        "./2026%201205-0228/012%20NIKE/body_99PVYk.jpg",
-        "./2026%201205-0228/012%20NIKE/nike-dunk-high-game-royal-3-v1623833837037.webp",
-        "./2026%201205-0228/012%20NIKE/NikeDunkHighGameRoyal3.0_1445x.jpg"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/body_99PVYk.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/nike-dunk-high-game-royal-3-v1623833837037.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/NikeDunkHighGameRoyal3.0_1445x.jpg"
       ],
-      "coverImage": "./2026%201205-0228/012%20NIKE/body_99PVYk.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/body_99PVYk.jpg",
       "cutoutImage": null,
-      "source": "2026 1205-0228/012 NIKE",
+      "source": "商品資訊/012 NIKE",
       "sourceFiles": [
         "新文字文件.txt"
       ],

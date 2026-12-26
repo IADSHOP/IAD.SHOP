@@ -10,8 +10,8 @@ _site/
 *.sqlite-*
 
 # Source notes remain local; deploy only generated catalog and referenced images.
-2026 1205-0228/**/*.txt
-2026 1205-0228/**/product.json
+商品資訊/**/*.txt
+商品資訊/**/product.json
 官網重要資訊/
 
 # Staged QR bridge is published only after acceptance.

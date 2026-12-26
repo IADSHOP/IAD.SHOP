@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-catalog.mjs && node scripts/export-order-catalog.mjs",
+    "build": "node scripts/build-shop-info.mjs && node scripts/build-catalog.mjs && node scripts/export-order-catalog.mjs",
     "test": "node --test scripts/catalog.test.mjs scripts/orders.test.mjs scripts/lifecycle.test.mjs scripts/v2.test.mjs scripts/transition.test.mjs",
     "start": "node scripts/server.mjs"
   }

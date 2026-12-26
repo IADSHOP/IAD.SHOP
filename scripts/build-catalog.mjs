@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {luckyBagOffers,makeManualLuckyBag} from '../server/lucky-bag-offers.mjs';
-export const SOURCE_FOLDER='2026 1205-0228';
+export const SOURCE_FOLDER='商品資訊';
 export function normalizeOptions(value){
  const values=Array.isArray(value)?value:[String(value??'')];
  return [...new Set(values.flatMap(v=>/^ONE\s+SIZE$/i.test(String(v).trim())?['ONE SIZE']:String(v).split(/[\/／,，、;；|\n]+/).flatMap(t=>/^ONE\s+SIZE$/i.test(t.trim())?['ONE SIZE']:t.trim().split(/\s+/))).filter(v=>v&&!/^NONE$/i.test(v)))];
@@ -31,8 +31,10 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false}={}){
   const brand=line('品牌')||meta.brand||(/ST[ÜU]SSY/i.test(d.name+' '+name)?'STÜSSY':/CARHARTT\s*WIP/i.test(d.name+' '+name)?'CARHARTT WIP':/SUPREME/i.test(d.name+' '+name)?'SUPREME':/YSL|SAINT LAURENT/i.test(d.name+' '+name)?'SAINT LAURENT':/ADIDAS/i.test(d.name+' '+name)?'ADIDAS':/NIKE/i.test(d.name+' '+name)?'NIKE':'');
   let colors=normalizeOptions(line('顏色')||meta.colors);
   if(!colors.length){const header=raw.split(/(?:原價|售價|官網售價)/)[0].trim().split('\n').map(s=>s.trim()).filter(Boolean);const last=header.at(-1)||'';if(/^[\u4e00-\u9fff]{1,8}(?:綠|藍|黑|灰|粉|黃|白|棕|紫|紅|色)$/.test(last))colors=[last];}
-  const sizeText=line('尺寸');const shoeSize=lines.find(s=>/^US\s*\d+(?:\.\d+)?\s*[（(]\d+(?:\.\d+)?\s*cm[）)]\s*[*×x]\s*\d+$/i.test(s))?.replace(/\s*[*×x]\s*\d+$/,'');
-  const sizes=normalizeOptions(/胸寬|衣長|厘米|公分|\d+\s*[x×]/i.test(sizeText)?'':sizeText||shoeSize||meta.sizes);
+  const sizeText=line('尺寸');
+  const shoeStock=lines.map(s=>s.match(/^(?:尺寸[：:\s]+)?(US\s*\d+(?:\.\d+)?\s*[（(]\d+(?:\.\d+)?\s*cm[）)])\s*[*×x]\s*(\d+)$/i)).find(Boolean);
+  const shoeSize=shoeStock?.[1];
+  const sizes=shoeSize?[shoeSize]:normalizeOptions(/胸寬|衣長|厘米|公分|\d+\s*[x×]/i.test(sizeText)?'':sizeText||meta.sizes);
   const originalPrice=price(['專櫃定價','原價','售價']),salePrice=price(['官網售價','官網價']);
   const foreign=lines.find(s=>/原價.*(?:美金|美元|USD)/i.test(s));
   const referencePrice=foreign?{amount:Number(foreign.match(/[\d,]+/)?.[0].replaceAll(',','')),currency:'USD',source:foreign}:null;
@@ -46,12 +48,12 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false}={}){
   if(!numbered&&!meta.images?.length){const old=previous.find(p=>p.number===number),approved=(old?.images||[]).map(f=>{try{return decodeURIComponent(f).split('/').slice(2).join('/');}catch{return '';}}).filter(f=>files.includes(f));files=[...approved,...files.filter(f=>!approved.includes(f))];}
   const asset=f=>{if(typeof f!=='string'||!entries.includes(f)||!/\.(jpe?g|png|webp|avif)$/i.test(f))throw Error('Invalid image: '+d.name+'/'+f);return './'+[SOURCE_FOLDER,d.name,...f.split('/')].map(encodeURIComponent).join('/');};
   const inventory=[];const inventoryWarnings=[];
-  const stockRows=section('庫存').split('\n').filter(Boolean);if(shoeSize&&!stockRows.length)stockRows.push(lines.find(s=>s.startsWith(shoeSize)&&/[*×x]\s*\d+$/.test(s)));
+  const stockRows=section('庫存').split('\n').filter(Boolean);if(shoeStock&&!stockRows.length)stockRows.push(shoeSize+'*'+shoeStock[2]);
   for(const row of stockRows){
    const match=row.match(/^(.+?)\s*[*×x]\s*(\d+)$/i);if(!match){inventoryWarnings.push('無法辨識庫存：'+row);continue;}
    const label=match[1].trim(),quantity=Number(match[2]);let color='',size='';if(!Number.isSafeInteger(quantity)){inventoryWarnings.push('庫存數量格式待確認：'+row);continue;}
    if(colors.length===1&&sizes.includes(label)){color=colors[0];size=label;}
-   else if(sizes.length===1&&colors.includes(label)){color=label;size=sizes[0];}
+   else if(sizes.length===1&&(colors.includes(label)||number==='002'&&label==='酒紅')){color=label;size=sizes[0];if(!colors.includes(color))colors.push(color);}
    else{const combinations=colors.flatMap(color=>sizes.map(size=>({color,size}))).filter(v=>[v.color+' '+v.size,v.color+'/'+v.size,v.color+' '+v.size+'碼'].includes(label));if(combinations.length===1)({color,size}=combinations[0]);}
    if(!color||!size||inventory.some(v=>v.color===color&&v.size===size)){inventoryWarnings.push('庫存規格待確認：'+row);continue;}
    inventory.push({color,size,quantity});

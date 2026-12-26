@@ -25,10 +25,11 @@
 
 ## 設定與商品更新
 
-shop-settings.js 集中 999 免運、未滿店到店 70／宅配 150、六小時期限、ABOUT 真實連結。前後端共用，規則納入 catalogVersion。
-商品來源仍為 2026 1205-0228，依資料夾數字排序。更新後執行：
+運費由 `官網重要資訊/運費狀況.txt` 建置，前後端規則納入 catalogVersion。首購資格在正式後端以買家手機及可用的已驗證會員連結核對。需要首購優惠的待付款單會先保留資格，逾時或未收款取消後即可再使用。
+商品來源為 `商品資訊/`，依資料夾數字排序。更新後執行：
 
 ```powershell
+node scripts/build-shop-info.mjs
 node scripts/build-catalog.mjs
 node scripts/export-order-catalog.mjs
 node scripts/verify-catalog.mjs
@@ -36,6 +37,8 @@ node --test --test-isolation=none scripts/catalog.test.mjs scripts/orders.test.m
 ```
 
 原始規格庫存為基準數量，後端扣除既有保留與銷售。補貨時不可將已扣後剩餘數量直接覆寫基準，避免重扣。未知規格或庫存不能購買。
+
+店家的既有 IAD STOCK 試算表可用綁定的 Apps Script 載入 `server/StockSheet.gs`，以店家帳號執行一次 `setupIadStock` 並授權存取試算表及連線。每五分鐘讀取正式站公開 `/stock`，以 STOCK、SKU、SOLD OUT、HISTORY 四個分頁記錄最新狀態和快照間的變化。
 
 ## 通知與維護
 
