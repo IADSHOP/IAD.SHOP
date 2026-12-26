@@ -80,6 +80,10 @@ test('Email verification, private order claim, lifetime spend and moderated veri
   await s.service.perform('adminUpdate',admin(o.orderId,'PAID'));
   await s.service.perform('adminUpdate',admin(o.orderId,'SHIPPED',{trackingNumber:'TEST-1234'}));
   await s.service.perform('adminUpdate',admin(o.orderId,'COMPLETED'));
+  const changedPhone={action:'quoteOrder',phone:'0987654321',catalogVersion:CATALOG_VERSION,method:'STORE',items:p.items};
+  const checkoutQuote=(headers,body=changedPhone)=>worker.fetch(new Request(origin+'/orders',{method:'POST',headers:{Origin:origin,...headers},body:JSON.stringify(body)}),s.env).then(r=>r.json());
+  assert.equal((await checkoutQuote({Cookie:cookie})).shippingFee,70);
+  assert.equal((await checkoutQuote({}, {...changedPhone,session:cookie.split('=')[1]})).shippingFee,0);
   const history=(await api('memberStatus',{},cookie)).data;
   assert.equal(history.spend,o.total);
   assert.equal(history.completedCount,1);

@@ -1,4 +1,7 @@
-// Bound to the owner's existing IAD STOCK spreadsheet. Only public stock is read.
+/**
+ * Bound to the owner's existing IAD STOCK spreadsheet. Only public stock is read.
+ * @OnlyCurrentDoc
+ */
 const IAD_STOCK_URL = 'https://iad-shop-storefront.iad-shop.workers.dev/stock';
 const IAD_STOCK_COLUMNS = {
   STOCK:['商品編號','商品名稱','品牌','官網售價','可售件數','狀態','同步時間'],
@@ -24,6 +27,7 @@ function syncIadStock() {
     const data=JSON.parse(response.getContentText());
     if (!data.ok||!data.catalogVersion||!Array.isArray(data.products)||!data.products.length) throw Error('庫存資料格式有誤');
     const book=SpreadsheetApp.getActiveSpreadsheet();
+    if(!book)throw Error('請從 IAD STOCK 的擴充功能開啟此指令碼');
     const time=Utilities.formatDate(new Date(),'Asia/Taipei','yyyy-MM-dd HH:mm:ss');
     const stock=[],sku=[],sold=[];
     for (const p of data.products) {
