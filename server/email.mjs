@@ -7,6 +7,14 @@ export function orderNumber(sequence,now=new Date()){
  return `IAD-${parts.year}-${parts.month}${parts.day}-${String(sequence).padStart(3,'0')}`;
 }
 export function reportLink(env,order,token){const url=new URL(env.STOREFRONT_URL);url.hash=new URLSearchParams({order:order.orderId,token}).toString();return url.href;}
+export function buyerStatusEmail(o,event,env){
+ const title={paid:'付款確認',shipped:'商品已出貨',cancelled:'訂單取消'}[event];
+ const d=o.delivery;
+ const items=o.items.map(i=>[i.productName,i.color,i.size,'× '+i.quantity].filter(Boolean).join('　')).join('\n');
+ const delivery=d.method==='STORE'?[labels[d.storeType],d.storeName,d.storeCode].join(' '):[d.postalCode,d.address].join(' ');
+ const details=[`訂單編號：${o.orderId}`,`商品明細\n${items}`,`訂單總額：${money(o.total)}`,`付款狀態：${o.paymentStatus==='PAID'?'已收款':o.paymentStatus==='FAILED'?'付款失敗':'未確認收款'}`,`配送：${labels[d.method]} ${delivery}`,o.trackingNumber&&`物流單號：${o.trackingNumber}`,event==='cancelled'&&o.cancellationReason&&`取消原因：${o.cancellationReason}`,event==='cancelled'&&o.refund?.status==='PENDING'&&'退款待店家處理。',`私人訂單連結（請勿轉傳）\n${o.buyerPrivateLink}`].filter(Boolean);
+ return {to:o.contact.email,subject:`IAD SHOP｜${title}｜${o.orderId}`,text:details.join('\n\n'),button:{label:'查看訂單',url:o.buyerPrivateLink}};
+}
 export function newOrderEmails(order,token,env){
  const o=order,link=reportLink(env,o,token),d=o.delivery;
  const items=o.items.map(p=>`${p.productName}\n商品編號 ${p.productNumber||p.productId}\n${p.preferences?'選品偏好 '+Object.entries(p.preferences).map(([k,v])=>k+': '+v).join(' / ')+'\n':''}顏色 ${p.color||'—'} / 尺寸 ${p.size||'—'} / 數量 ${p.quantity}\n單價 ${money(p.unitPrice)} / 小計 ${money(p.subtotal)}`).join('\n\n');

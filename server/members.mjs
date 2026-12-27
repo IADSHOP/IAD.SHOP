@@ -5,7 +5,7 @@ const minute=60_000, hour=60*minute, day=24*hour;
 const encoder=new TextEncoder();
 const invalidCode='驗證碼無效或已過期，請再試一次。';
 export const memberActions=['memberStatus','memberSend','memberVerify','memberLogout','memberClaim','memberOpenOrder','memberReview','publicReviews'];
-export const reviewAdminActions=['adminReviews','adminReviewModerate'];
+export const reviewAdminActions=['adminReviews','adminReviewModerate','adminReviewDisplay'];
 const emailOf=value=>typeof value==='string'&&value.length<=254&&/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value.trim())?value.trim().toLowerCase():'';
 const tokenValid=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const randomToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -37,6 +37,8 @@ export function initMembers(s){
  s.sql.exec('CREATE TABLE IF NOT EXISTS member_orders (order_id TEXT PRIMARY KEY,customer_id TEXT NOT NULL)');
  s.sql.exec('CREATE INDEX IF NOT EXISTS member_owned_orders ON member_orders(customer_id)');
  s.sql.exec('CREATE TABLE IF NOT EXISTS member_reviews (id TEXT PRIMARY KEY,order_id TEXT UNIQUE NOT NULL,rating INTEGER NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL,reason TEXT NOT NULL,created INTEGER NOT NULL)');
+ s.sql.exec('CREATE TABLE IF NOT EXISTS product_reviews (id TEXT PRIMARY KEY,order_id TEXT NOT NULL,product_id TEXT NOT NULL,rating INTEGER NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL,reason TEXT NOT NULL,created INTEGER NOT NULL,UNIQUE(order_id,product_id))');
+ s.sql.exec('CREATE TABLE IF NOT EXISTS review_display (scope TEXT PRIMARY KEY, enabled INTEGER NOT NULL)');
 }
 export function cleanMembers(s){
  for(const table of ['member_challenges','member_sessions'])s.sql.exec('DELETE FROM '+table+' WHERE expires<=?',s.now());
@@ -108,8 +110,14 @@ function linkedOrders(s,customer){
 function history(s,orders){
  const core=globalThis.OrderCore;
  const completed=orders.filter(o=>core.status(o)==='COMPLETED');
- const spend=orders.reduce((total,o)=>total+core.netSpend(o),0);
- return {spend,completedCount:completed.length,orders:orders.map(o=>({...s.public(o),canReview:completed.includes(o)&&o.paymentStatus==='PAID'&&!s.rows('SELECT id FROM member_reviews WHERE order_id=?',o.orderId).length}))};
+ const valid=orders.filter(o=>core.status(o)!=='CANCELLED'&&core.netSpend(o)>0);
+ const spend=valid.reduce((total,o)=>total+core.netSpend(o),0);
+ const profile=orders.find(o=>!o.anonymizedAt)?.contact;
+ return {spend,completedCount:completed.length,paidCount:valid.length,profile:{name:profile?.name||'',phone:profile?.phone||''},orders:orders.map(o=>{
+  const reviewed=new Set(s.rows('SELECT product_id FROM product_reviews WHERE order_id=?',o.orderId).map(r=>r.product_id));
+  const reviewProducts=completed.includes(o)&&o.paymentStatus==='PAID'?[...new Map(o.items.map(i=>[i.productId,i.productName])).entries()].filter(([id])=>!reviewed.has(id)):[];
+  return {...s.public(o),reviewProducts,canReview:reviewProducts.length>0};
+ })};
 }
 async function claim(s,p,email,customer,ip){
  limited(s,'claim:'+ip,18,hour);
@@ -131,18 +139,34 @@ function review(s,p,customer){
  if(!Number.isInteger(p.rating)||p.rating<1||p.rating>5||body.length<3||body.length>500||/@|https?:|[0-9０-９](?:[\s().+\-]*[0-9０-９]){7}/i.test(body))reject('INVALID_REVIEW','請填寫 3–500 字及 1–5 星，留言請勿包含聯絡資料或連結。');
  const order=linkedOrders(s,customer).find(o=>o.orderId===p.orderId);
  if(!order||globalThis.OrderCore.status(order)!=='COMPLETED'||order.paymentStatus!=='PAID')reject('REVIEW_NOT_ALLOWED','此訂單尚未符合評價資格。');
- if(s.rows('SELECT id FROM member_reviews WHERE order_id=?',p.orderId).length)reject('REVIEW_EXISTS','此訂單已提交評價。');
- s.sql.exec('INSERT INTO member_reviews VALUES (?,?,?,?,?,?,?)',crypto.randomUUID(),p.orderId,p.rating,body,'PENDING','',s.now());
+ const productId=p.productId;
+ if(!order.items.some(i=>i.productId===productId))reject('REVIEW_NOT_ALLOWED','只能評價這筆訂單購買的商品。');
+ if(s.rows('SELECT id FROM product_reviews WHERE order_id=? AND product_id=?',p.orderId,productId).length)reject('REVIEW_EXISTS','此商品已提交評價。');
+ s.sql.exec('INSERT INTO product_reviews VALUES (?,?,?,?,?,?,?,?)',crypto.randomUUID(),p.orderId,productId,p.rating,body,'PENDING','',s.now());
  return {submitted:true};
 }
 export async function memberAction(s,action,p,ip){
- if(action==='publicReviews')return {reviews:s.rows("SELECT rating,body,created FROM member_reviews WHERE status='PUBLISHED' ORDER BY created DESC LIMIT 60")};
- if(action==='adminReviews')return {reviews:s.rows("SELECT * FROM member_reviews ORDER BY CASE WHEN status='PENDING' THEN 0 ELSE 1 END, created DESC LIMIT 100")};
+ const displayed=scope=>s.rows('SELECT enabled FROM review_display WHERE scope=?',scope)[0]?.enabled===1;
+ if(action==='publicReviews'){
+  if(!displayed('*'))return {reviews:[]};
+  const filters=p.productId?[' AND r.product_id=?',[p.productId]]:['',[]];
+  const reviews=s.rows("SELECT r.product_id AS productId,r.rating,r.body,r.created FROM product_reviews r JOIN review_display d ON d.scope=r.product_id AND d.enabled=1 JOIN orders o ON o.id=r.order_id WHERE r.status='PUBLISHED' AND json_extract(o.data,'$.orderStatus')='COMPLETED' AND json_extract(o.data,'$.paymentStatus')='PAID'"+filters[0]+" ORDER BY r.created DESC LIMIT 60",...filters[1]);
+  return {reviews};
+ }
+ if(action==='adminReviews')return {
+  reviews:s.rows("SELECT id,order_id,product_id,rating,body,status,reason,created FROM product_reviews UNION ALL SELECT id,order_id,NULL,rating,body,status,reason,created FROM member_reviews ORDER BY created DESC LIMIT 100 OFFSET ?",Number.isSafeInteger(p.offset)&&p.offset>=0?p.offset:0),
+  global:displayed('*'),products:s.products.map(v=>({id:v.id,name:v.name,enabled:displayed(v.id)}))
+ };
+ if(action==='adminReviewDisplay'){
+  if(typeof p.enabled!=='boolean'||p.scope!=='*'&&!s.products.some(v=>v.id===p.scope))reject('INVALID_REVIEW','無效展示設定。');
+  s.sql.exec('INSERT OR REPLACE INTO review_display VALUES (?,?)',p.scope,p.enabled?1:0);return {updated:true};
+ }
  if(action==='adminReviewModerate'){
   if(!['PUBLISHED','HIDDEN'].includes(p.status)||typeof p.id!=='string'||p.id.length!==36)reject('INVALID_REVIEW','請選擇刊登或隱藏。');
   const reasons=['個人資料','垃圾或廣告','辱罵或不當內容'];
   if(p.status==='HIDDEN'&&!reasons.includes(p.reason))reject('INVALID_REVIEW','請選擇隱藏原因。');
   s.sql.exec('UPDATE member_reviews SET status=?,reason=? WHERE id=?',p.status,p.status==='HIDDEN'?p.reason:'',p.id);
+  s.sql.exec('UPDATE product_reviews SET status=?,reason=? WHERE id=?',p.status,p.status==='HIDDEN'?p.reason:'',p.id);
   return {updated:true};
  }
  if(action==='memberSend')return sendCode(s,p,ip);

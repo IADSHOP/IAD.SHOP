@@ -25,10 +25,10 @@ window.IADMemberUI=(()=>{
    <p>${esc(new Date(o.createdAt).toLocaleDateString('zh-TW'))}${o.trackingNumber?' · 物流單號 '+esc(o.trackingNumber):''}</p>
    <ul>${o.items.map(i=>`<li>${esc(i.productName)} · ${esc(i.color||'')} ${esc(i.size||'')} × ${i.quantity}</li>`).join('')}</ul>
    <button type="button" class="text-action" data-member-order="${esc(o.orderId)}">查看訂單及付款狀態 →</button>
-   ${o.canReview?`<form data-member-form="review"><input type="hidden" name="orderId" value="${esc(o.orderId)}"><label class="field"><span>星等</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} 星</option>`).join('')}</select></label><label class="field"><span>購買心得（請勿填寫個人資料）</span><textarea name="body" required minlength="3" maxlength="500" rows="3"></textarea></label><button class="overlay-action">送出評價</button></form>`:''}</details>`).join('');
+   ${o.canReview?`<form data-member-form="review"><input type="hidden" name="orderId" value="${esc(o.orderId)}"><label class="field"><span>商品</span><select name="productId">${o.reviewProducts.map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('')}</select></label><p>評價預設不公開，店家審核後可選擇公開展示。</p><label class="field"><span>星等</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} 星</option>`).join('')}</select></label><label class="field"><span>購買心得（請勿填寫個人資料）</span><textarea name="body" required minlength="3" maxlength="500" rows="3"></textarea></label><button class="overlay-action">送出評價</button></form>`:''}</details>`).join('');
   let recent=false;
   try{recent=!!JSON.parse(localStorage.getItem('iad-last-order'))?.accessToken;}catch{}
-  panel('MY IAD',`<p>${esc(data.email)}</p><p>累積消費 ${money(data.spend)} · 已完成 ${data.completedCount} 筆</p>${orders||'<p>目前沒有已連結的訂單。</p>'}
+  panel('MY IAD',`<p>${esc(data.email)}${data.profile?.name?' · '+esc(data.profile.name):''}${data.profile?.phone?' · '+esc(data.profile.phone):''}</p><p>累積消費 ${money(data.spend)} · 有效購買 ${data.paidCount} 筆</p>${orders||'<p>目前沒有已連結的訂單。</p>'}
    <form data-member-form="claim"><label class="field"><span>原始私人回報連結</span><input type="url" name="link" maxlength="500" placeholder="貼上訂單成立時保存的私人連結"></label><button class="overlay-action">連結訂單</button>${recent?'<button type="button" class="text-action" data-member-recent>連結這台裝置的最近訂單</button>':''}</form>
    <button class="text-action" data-member-logout>登出</button>`);
  }
@@ -37,7 +37,7 @@ window.IADMemberUI=(()=>{
   if(target==='reviews'){
    const {reviews}=await call('publicReviews');
    if(current!==activePanel||!current?.isConnected)return;
-   panel('CUSTOMER REVIEWS',reviews.map(r=>`<article class="member-review"><p aria-label="${r.rating} 星">${'★'.repeat(r.rating)} · 已驗證購買</p><p>${shop.esc(r.body)}</p></article>`).join('')||'<p>目前還沒有刊登的購買評價。</p>');
+   panel('CUSTOMER FEEDBACK｜精選顧客回饋',reviews.map(r=>`<article class="member-review"><p aria-label="${r.rating} 星">${'★'.repeat(r.rating)} · 已驗證購買</p><p>${shop.esc(r.body)}</p></article>`).join('')||'<p>目前還沒有刊登的購買評價。</p>');
   }else{
    const data=await call('memberStatus');
    if(current===activePanel&&current?.isConnected)display(data);
@@ -64,7 +64,7 @@ window.IADMemberUI=(()=>{
     await call('memberClaim',{orderId:params.get('order'),accessToken:params.get('token')});
     if(form.isConnected){await load();message('已連結訂單。');}
    }
-   if(action==='review'){await call('memberReview',{orderId:data.orderId,rating:Number(data.rating),body:data.body});if(form.isConnected){await load();message('評價已提交，等待內容審核。');}}
+   if(action==='review'){await call('memberReview',{orderId:data.orderId,productId:data.productId,rating:Number(data.rating),body:data.body});if(form.isConnected){await load();message('評價已提交，等待內容審核。');}}
   }catch(error){if(form.isConnected)message(error.message);}
   finally{button.disabled=false;}
  });
@@ -91,9 +91,23 @@ window.IADMemberUI=(()=>{
   finally{button.disabled=false;}
  });
  return {
+  async productFeedback(productId,host){
+   try{
+    const {reviews}=await call('publicReviews',{productId});
+    if(!host?.isConnected||!reviews.length)return;
+    const section=document.createElement('section');
+    section.className='info-section';
+    const title=document.createElement('h3');title.textContent='CUSTOMER FEEDBACK｜精選顧客回饋';section.append(title);
+    for(const review of reviews){
+     const caption=document.createElement('p');caption.textContent=review.rating+' / 5 星 · 已驗證購買';
+     const body=document.createElement('p');body.textContent=review.body;section.append(caption,body);
+    }
+    host.append(section);
+   }catch{/* Reviews must not block product information. */}
+  },
   open(target,bridge){
    shop=bridge;
-   const title=target==='reviews'?'CUSTOMER REVIEWS':'MY IAD';
+   const title=target==='reviews'?'CUSTOMER FEEDBACK｜精選顧客回饋':'MY IAD';
    panel(title,'<p>載入中…</p>');
    const pending=activePanel;
    load(target).catch(error=>{

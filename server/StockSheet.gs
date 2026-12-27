@@ -4,26 +4,28 @@
  */
 const IAD_STOCK_URL = 'https://iad-shop-storefront.iad-shop.workers.dev/stock';
 const IAD_STOCK_COLUMNS = {
-  STOCK:['商品編號','商品名稱','品牌','官網售價','可售件數','狀態','同步時間','商品分類','預定剩餘','預購剩餘'],
-  SKU:['商品編號','顏色','尺寸','可售件數','狀態','同步時間','可預定','預定剩餘','可預購','預購剩餘'],
+  STOCK:['商品編號','商品名稱','品牌','官網售價','可售件數','狀態','同步時間','商品分類','預定剩餘','預購剩餘','訂單保留現貨','訂單保留預定','訂單保留預購'],
+  SKU:['商品編號','顏色','尺寸','可售件數','狀態','同步時間','可預定','預定剩餘','可預購','預購剩餘','訂單保留現貨','訂單保留預定','訂單保留預購'],
   'SOLD OUT':['商品編號','商品名稱','狀態','同步時間'],
   HISTORY:['時間（台灣）','商品編號','顏色','尺寸','欄位','異動前','異動後','目錄版本','紀錄鍵']
 };
 
 function setupIadStock() {
   syncIadStock();
-  for (const trigger of ScriptApp.getProjectTriggers()) {
-    if (trigger.getHandlerFunction() === 'syncIadStock') ScriptApp.deleteTrigger(trigger);
-  }
-  ScriptApp.newTrigger('syncIadStock').timeBased().everyMinutes(5).create();
+  const prior=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='syncIadStock');
+  ScriptApp.newTrigger('syncIadStock').timeBased().everyMinutes(15).create();
+  prior.forEach(t=>ScriptApp.deleteTrigger(t));
 }
 
 function syncIadStock() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return;
+  const props=PropertiesService.getScriptProperties();
   try {
-    const response=UrlFetchApp.fetch(IAD_STOCK_URL,{muteHttpExceptions:true});
-    if (response.getResponseCode()!==200) throw Error('官網庫存服務暫時無法讀取');
+    const secret=props.getProperty('STOCK_SYNC_TOKEN');
+    if(!secret)throw Error('缺少 STOCK_SYNC_TOKEN');
+    const response=UrlFetchApp.fetch(IAD_STOCK_URL,{muteHttpExceptions:true,headers:{Authorization:'Bearer '+secret}});
+    if (response.getResponseCode()!==200) throw Error('庫存服務 HTTP '+response.getResponseCode());
     const data=JSON.parse(response.getContentText());
     if (!data.ok||!data.catalogVersion||!Array.isArray(data.products)||!data.products.length) throw Error('庫存資料格式有誤');
     const book=SpreadsheetApp.getActiveSpreadsheet();
@@ -35,16 +37,17 @@ function syncIadStock() {
       const available=p.inventoryKnown?p.inventory.reduce((n,v)=>n+v.quantity,0):'';
       const onOrder=p.inventory.reduce((n,v)=>n+(v.onOrder||0),0),preOrder=p.inventory.reduce((n,v)=>n+(v.preOrder||0),0);
       const status=p.stockMode==='manual'?'店家人工安排':!p.inventoryKnown?'庫存待確認':p.purchasable?[available>0?'現貨':'',onOrder>0?'預定':'',preOrder>0?'預購':''].filter(Boolean).join(' / '):available===0?'售罄':'暫停販售';
-      stock.push([no,p.name,p.brand||'',p.salePrice||p.price||'',available,status,time,p.category||'',onOrder,preOrder]);
+      const reserved=p.inventory.reduce((n,v)=>[n[0]+(v.reserved?.physical||0),n[1]+(v.reserved?.onOrder||0),n[2]+(v.reserved?.preOrder||0)],[0,0,0]);
+      stock.push([no,p.name,p.brand||'',p.salePrice||p.price||'',available,status,time,p.category||'',onOrder,preOrder,...reserved]);
       if (status==='售罄') sold.push([no,p.name,status,time]);
       for (const color of p.colors||[]) for (const size of p.sizes||[]) {
         const variant=p.inventory.find(v=>v.color===color&&v.size===size);
-        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':variant.quantity>0?'現貨':variant.onOrder>0?'預定':variant.preOrder>0?'預購':'售罄',time,variant?.onOrder!==undefined?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined?'是':'否',variant?.preOrder??'']);
+        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':variant.quantity>0?'現貨':variant.onOrder>0?'預定':variant.preOrder>0?'預購':'售罄',time,variant?.onOrder!==undefined?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined?'是':'否',variant?.preOrder??'',variant?.reserved?.physical??'',variant?.reserved?.onOrder??'',variant?.reserved?.preOrder??'']);
       }
     }
     for (const p of data.retired||[]) sold.push([String(p.number),p.name,'已售出／下架',time]);
     const sheets=Object.fromEntries(Object.entries(IAD_STOCK_COLUMNS).map(([name,columns])=>[name,iadStockTab(book,name,columns)]));
-    const previous=iadStockState(iadStockRows(sheets.STOCK,10),iadStockRows(sheets.SKU,10),iadStockRows(sheets['SOLD OUT'],4));
+    const previous=iadStockState(iadStockRows(sheets.STOCK,13),iadStockRows(sheets.SKU,13),iadStockRows(sheets['SOLD OUT'],4));
     const next=iadStockState(stock,sku,sold);
     const changes=[];
     const oldToken=JSON.stringify([...previous.entries()].sort());
@@ -54,7 +57,8 @@ function syncIadStock() {
       const stamp=properties.getProperty('IAD_STOCK_SYNC_ID')||Utilities.getUuid();
       properties.setProperty('IAD_STOCK_SYNC_ID',stamp);
       const history=sheets.HISTORY,last=history.getLastRow();
-      const tail=last>1?new Set(history.getRange(Math.max(2,last-199),9,Math.min(200,last-1),1).getValues().flat()):new Set();
+      const maxChanges=previous.size+next.size;
+      const tail=last>1?new Set(history.getRange(Math.max(2,last-maxChanges+1),9,Math.min(maxChanges,last-1),1).getValues().flat()):new Set();
       for(const key of new Set([...previous.keys(),...next.keys()])){
         const before=previous.get(key),after=next.get(key);
         if(before===after)continue;
@@ -67,11 +71,16 @@ function syncIadStock() {
         history.getRange(last+1,1,changes.length,9).setValues(iadSafeRows(changes));
       }
     }
-    iadWriteStockRows(sheets.STOCK,stock,10);
-    iadWriteStockRows(sheets.SKU,sku,10);
+    iadWriteStockRows(sheets.STOCK,stock,13);
+    iadWriteStockRows(sheets.SKU,sku,13);
     iadWriteStockRows(sheets['SOLD OUT'],sold,4);
     SpreadsheetApp.flush();
-    PropertiesService.getScriptProperties().deleteProperty('IAD_STOCK_SYNC_ID');
+    props.setProperty('IAD_STOCK_LAST_SUCCESS',time);
+    props.deleteProperty('IAD_STOCK_LAST_ERROR');
+    props.deleteProperty('IAD_STOCK_SYNC_ID');
+  } catch(error) {
+    props.setProperty('IAD_STOCK_LAST_ERROR',new Date().toISOString()+' '+String(error.message).slice(0,300));
+    throw error;
   } finally { lock.releaseLock(); }
 }
 
@@ -82,7 +91,7 @@ function iadStockState(stock,sku,sold) {
     put(no,'','','商品名稱',name);put(no,'','','官網售價',price);
     put(no,'','','可售件數',qty);put(no,'','','商品狀態',status);
   }
-  for(const [no,color,size,qty,,,,onOrder,,preOrder] of sku){put(no,color,size,'規格庫存',qty);put(no,color,size,'預定剩餘',onOrder??'');put(no,color,size,'預購剩餘',preOrder??'');}
+  for(const [no,color,size,qty,,,,onOrder,,preOrder,held,onHeld,preHeld] of sku){put(no,color,size,'規格庫存',qty);put(no,color,size,'預定剩餘',onOrder??'');put(no,color,size,'預購剩餘',preOrder??'');put(no,color,size,'保留現貨',held??'');put(no,color,size,'保留預定',onHeld??'');put(no,color,size,'保留預購',preHeld??'');}
   for(const [no,,status] of sold)put(no,'','','售罄清單',status);
   return state;
 }

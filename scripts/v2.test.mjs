@@ -75,7 +75,7 @@ test('Email verification, private order claim, lifetime spend and moderated veri
   const unlinked=await s.service.perform('createOrder',{...s.payload(),expectedTotal:669});
   assert.equal((await api('memberOpenOrder',{orderId:unlinked.orderId},cookie)).data.code,'ORDER_NOT_FOUND');
   assert.equal((await s.service.perform('adminCustomers',{})).total,2);
-  const review={orderId:o.orderId,rating:2,body:'版型與預期不同，但出貨很快。'};
+  const review={orderId:o.orderId,productId:o.items[0].productId,rating:2,body:'版型與預期不同，但出貨很快。'};
   assert.equal((await api('memberReview',review,cookie)).data.code,'REVIEW_NOT_ALLOWED');
   await s.service.perform('adminUpdate',admin(o.orderId,'PAID'));
   await s.service.perform('adminUpdate',admin(o.orderId,'SHIPPED',{trackingNumber:'TEST-1234'}));
@@ -93,7 +93,11 @@ test('Email verification, private order claim, lifetime spend and moderated veri
   assert.equal((await api('publicReviews')).data.reviews.length,0);
   const queued=(await s.service.perform('adminReviews',{})).reviews[0];
   await s.service.perform('adminReviewModerate',{id:queued.id,status:'PUBLISHED'});
-  const published=(await api('publicReviews')).data.reviews[0];
+  assert.equal((await api('publicReviews')).data.reviews.length,0);
+  await s.service.perform('adminReviewDisplay',{scope:'*',enabled:true});
+  assert.equal((await api('publicReviews')).data.reviews.length,0);
+  await s.service.perform('adminReviewDisplay',{scope:review.productId,enabled:true});
+  const published=(await api('publicReviews',{productId:review.productId})).data.reviews[0];
   assert.equal(published.rating,2);
   assert.equal(published.order_id,undefined);
   assert.equal(published.body,review.body);

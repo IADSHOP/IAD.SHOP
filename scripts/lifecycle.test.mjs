@@ -44,6 +44,28 @@ test('first shipping is reserved once, released on an unpaid cancellation and co
 test('bag quotes do not reserve stock; create reserves once with fixed server deadline',async()=>{
  const s=setup(),p=s.payload();for(let i=0;i<3;i++)core.quote(p.items,s.products,'STORE');let stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,1);assert.equal(s.db.prepare('SELECT value FROM counter').get().value,87);const o=await s.service.perform('createOrder',p);assert.equal(Date.parse(o.expiresAt),START+6*HOUR);assert.equal(o.status,'PENDING');stock=await s.service.perform('getStock');assert.equal(stock.products[0].inventory[0].quantity,0);assert.equal(stock.products[0].purchasable,false);s.advance(HOUR);const restored=await s.service.perform('getOrder',{orderId:o.orderId,accessToken:p.accessToken});assert.equal(restored.expiresAt,o.expiresAt);assert.equal(restored.serverNow,START+HOUR);
 });
+test('buyer lifecycle notifications queue once and the protected stock feed omits personal data',async()=>{
+ const s=setup({price:599,quantity:3});
+ Object.assign(s.env,{BUYER_EMAIL_ENABLED:'true',STOCK_SYNC_TOKEN:'dedicated-fixture-token'});
+ const make=()=>{const p=s.payload();p.contact.email='buyer@example.invalid';return p;};
+ const p=make(),o=await s.service.perform('createOrder',p);
+ const stock=authorization=>worker.fetch(new Request('https://iadshop.github.io/stock',{headers:authorization?{Authorization:authorization}:{}}),s.env);
+ const pub=await (await stock()).json();
+ assert.equal(pub.products[0].inventory[0].reserved,undefined);
+ assert.equal((await stock('Bearer wrong')).status,401);
+ const sync=await (await stock('Bearer '+s.env.STOCK_SYNC_TOKEN)).json();
+ assert.equal(sync.products[0].inventory[0].reserved.physical,1);
+ assert.doesNotMatch(JSON.stringify(sync),/buyer@example|0912345678/);
+ const paid=admin(o.orderId,'PAID'),shipped=admin(o.orderId,'SHIPPED',{trackingNumber:'FIXTURE'});
+ await s.service.perform('adminUpdate',paid);
+ await s.service.perform('adminUpdate',paid);
+ await s.service.perform('adminUpdate',shipped);
+ const cancelled=await s.service.perform('createOrder',{...make(),expectedTotal:669});
+ await s.service.perform('adminUpdate',admin(cancelled.orderId,'CANCELLED',{reason:'Fixture'}));
+ const mails=s.db.prepare('SELECT id,data FROM outbox').all().filter(m=>m.id.includes('-buyer-')||m.id.endsWith('-new-1'));
+ assert.equal(mails.length,5);
+ assert.ok(mails.every(m=>JSON.parse(m.data).to===p.contact.email&&JSON.parse(m.data).button.url.includes('#order=')));
+});
 test('separate stock pools switch by SKU and release only the pool used by the order',async()=>{
  const s=setup({price:1280});
  Object.assign(s.products[0].inventory[0],{onOrder:1,preOrder:2});

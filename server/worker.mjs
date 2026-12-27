@@ -7,6 +7,7 @@ import '../order-core.js';
 import {PRODUCTS,CATALOG_VERSION} from './catalog.mjs';
 import {PREVIEW_PRODUCTS,PREVIEW_CATALOG_VERSION} from './preview-catalog.mjs';
 import {orderNumber,newOrderEmails,reportEmail,sendEmail} from './email.mjs';
+import {buyerStatusEmail} from './email.mjs';
 import {digest,issueSession,sessionValid,sessionCookie,passwordMatches} from './admin-auth.mjs';
 import {adminPage} from './admin-ui.mjs';
 const core=globalThis.OrderCore,TTL=core.settings.paymentWindowHours*3600000;
@@ -38,7 +39,7 @@ export class Orders {
   });
   return blocked?core.settings.shipping.repeatStoreThreshold:core.settings.shipping.firstStoreThreshold;
  }
- expire(){const now=this.now();for(const o of this.all()){if(core.status(o)==='PENDING'&&now>=this.expiry(o)){o.orderStatus='CANCELLED';o.stockState='RELEASED';o.cancelledAt=new Date(now).toISOString();o.cancellationReason='超過六小時未完成付款回報，系統自動取消';o.cancellationCode='PAYMENT_EXPIRED';this.write(o);this.audit(o,'AUTO_EXPIRED');}}}
+ expire(){const now=this.now();for(const o of this.all()){if(core.status(o)==='PENDING'&&now>=this.expiry(o)){o.orderStatus='CANCELLED';o.stockState='RELEASED';o.cancelledAt=new Date(now).toISOString();o.cancellationReason='超過六小時未完成付款回報，系統自動取消';o.cancellationCode='PAYMENT_EXPIRED';this.write(o);this.audit(o,'AUTO_EXPIRED');this.notifyBuyer(o,'cancelled');}}}
  public(o){return {...(this.env.PREVIEW_MODE==='true'?{isPreview:true}:{}),orderId:o.orderId,createdAt:o.createdAt,expiresAt:new Date(this.expiry(o)).toISOString(),serverNow:this.now(),items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,paymentMethod:o.paymentMethod,paymentStatus:o.paymentStatus,orderStatus:o.orderStatus,status:core.status(o),deliveryMethod:o.delivery?.method,trackingNumber:o.trackingNumber||'',cancellationReason:o.cancellationReason||'',paymentReportedAt:o.paymentReportedAt||null};}
  stock(){
   const reserved=new Map();
@@ -52,6 +53,9 @@ export class Orders {
   })}));
  }
  enqueue(id,message){if(this.env.PREVIEW_MODE==='true')return;this.sql.exec('INSERT OR IGNORE INTO outbox (id,data,created_at,next_at) VALUES (?,?,?,?)',id,JSON.stringify(message),this.now(),this.now()+1000);}
+ notifyBuyer(order,event){
+  if(this.env.BUYER_EMAIL_ENABLED==='true'&&order.contact?.email&&order.buyerPrivateLink)this.enqueue(order.orderId+'-buyer-'+event,buyerStatusEmail(order,event,this.env));
+ }
  limit(key,max,window){this.sql.exec('DELETE FROM rate WHERE time<?',this.now()-3600000);if(this.rows('SELECT count(*) AS n FROM rate WHERE ip=? AND time>?',key,this.now()-window)[0].n>=max)fail('RATE_LIMIT','查詢或操作過於頻繁，請稍後再試');this.sql.exec('INSERT INTO rate VALUES (?,?)',key,this.now());}
  async schedule(){const due=[];for(const o of this.all())if(core.status(o)==='PENDING')due.push(this.expiry(o));for(const m of this.rows("SELECT next_at FROM outbox WHERE state='PENDING'"))due.push(Math.max(this.now()+1000,m.next_at||0));if(!due.length){if(this.ctx.storage.deleteAlarm)await this.ctx.storage.deleteAlarm();return;}const next=Math.max(this.now()+1000,Math.min(...due));const current=this.ctx.storage.getAlarm?await this.ctx.storage.getAlarm():null;if(!current||current>next||current<=this.now())await this.ctx.storage.setAlarm(next);}
  async authorized(row,token){if(!validToken(token))return false;const hashed=await digest(token);return row.token_hash===hashed||this.rows('SELECT token_hash FROM access_tokens WHERE order_id=? AND token_hash=? AND expires_at>?',row.id,hashed,this.now()).length>0;}
@@ -76,6 +80,19 @@ export class Orders {
     inventoryKnown:p.stockMode!=='manual'&&p.inventory.length>0,
     purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.inventory.some(v=>core.availableUnits(p,v.color,v.size)>0)
    }))};
+  }
+  if(action==='stockSync'){
+   const snapshot=await this.perform('getStock');
+   const reserved=new Map();
+   for(const order of this.all().filter(o=>['PENDING','PAYMENT_REPORTED'].includes(core.status(o))))for(const item of order.items){
+    const key=JSON.stringify([item.productId,item.color,item.size,item.fulfillmentType||'IN_STOCK']);
+    reserved.set(key,(reserved.get(key)||0)+item.quantity);
+   }
+   for(const p of snapshot.products)for(const v of p.inventory){
+    const count=type=>reserved.get(JSON.stringify([p.id,v.color,v.size,type]))||0;
+    v.reserved={physical:count('IN_STOCK'),onOrder:count('ON_ORDER'),preOrder:count('PRE_ORDER')};
+   }
+   return snapshot;
   }
   if(action==='quoteOrder'){
    if(p.catalogVersion!==this.catalogVersion)fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
@@ -126,12 +143,14 @@ export class Orders {
     this.limit('order:'+ip,10,3600000);this.sql.exec('UPDATE counter SET value=value+1 WHERE id=1');const sequence=this.rows('SELECT value FROM counter WHERE id=1')[0].value,now=this.now();
     const firstShippingClaim=!legacyShipping&&validated.delivery.method==='STORE'&&current.shippingFee===0&&current.subtotal<upper;
     const o={...validated,...(firstShippingClaim?{firstShippingClaim}:{}),...(identity?{shippingIdentity:identity.identityHash}:{}),orderId:orderNumber(sequence,new Date(now)),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+TTL).toISOString(),paymentStatus:'PENDING',orderStatus:'NEW',stockState:'RESERVED'};
-    this.sql.exec('INSERT INTO orders VALUES (?,?,?,?,?)',o.orderId,p.requestId,signature,tokenHash,JSON.stringify(o));syncCustomer(this,o);this.audit(o,'CREATED');newOrderEmails(o,p.accessToken,this.env).filter((m,i)=>i===0||this.env.BUYER_EMAIL_ENABLED==='true'&&o.contact.email).forEach((m,i)=>this.enqueue(o.orderId+'-new-'+i,m));return o;});await this.schedule();return this.public(order);
+    const emails=newOrderEmails(o,p.accessToken,this.env);
+    if(this.env.BUYER_EMAIL_ENABLED==='true'&&o.contact.email)o.buyerPrivateLink=emails[1].button.url;
+    this.sql.exec('INSERT INTO orders VALUES (?,?,?,?,?)',o.orderId,p.requestId,signature,tokenHash,JSON.stringify(o));syncCustomer(this,o);this.audit(o,'CREATED');this.enqueue(o.orderId+'-new-0',emails[0]);if(o.buyerPrivateLink)this.enqueue(o.orderId+'-new-1',emails[1]);return o;});await this.schedule();return this.public(order);
   }
   if(action==='adminEmails')return {emails:this.rows('SELECT id,state,attempts,next_at FROM outbox ORDER BY created_at DESC LIMIT 100')};
   if(action==='adminRetryEmail'){const mail=this.rows('SELECT * FROM outbox WHERE id=?',p.id)[0];if(!mail||mail.state!=='FAILED')fail('INVALID_REQUEST','只能重送失敗通知');this.sql.exec("UPDATE outbox SET state='PENDING',attempts=0,created_at=?,next_at=? WHERE id=?",this.now(),this.now()+1000,p.id);await this.schedule();return {queued:true};}
   if(action==='adminList'){this.ctx.storage.transactionSync(()=>this.expire());const ranks={PAYMENT_REPORTED:0,PAID:1,PENDING:2,SHIPPED:3,COMPLETED:4,CANCELLED:5},search=short(p.search,80).toUpperCase(),status=short(p.status,30),offset=Number.isSafeInteger(p.offset)&&p.offset>=0?p.offset:0;
-   const orders=this.all().filter(o=>(!search||o.orderId.includes(search))&&(!status||core.status(o)===status)).sort((a,b)=>ranks[core.status(a)]-ranks[core.status(b)]||Date.parse(b.createdAt)-Date.parse(a.createdAt));await this.schedule();return {total:orders.length,orders:orders.slice(offset,offset+50).map(o=>({...o,status:core.status(o),expiresAt:new Date(this.expiry(o)).toISOString(),reports:this.rows('SELECT data FROM reports WHERE order_id=? ORDER BY rowid',o.orderId).map(v=>JSON.parse(v.data)),history:this.rows('SELECT event,data,time FROM audit_events WHERE order_id=? ORDER BY id DESC LIMIT 30',o.orderId).map(v=>({...v,data:JSON.parse(v.data)}))})),serverNow:this.now()};}
+   const orders=this.all().filter(o=>(!search||o.orderId.includes(search))&&(!status||core.status(o)===status)).sort((a,b)=>ranks[core.status(a)]-ranks[core.status(b)]||Date.parse(b.createdAt)-Date.parse(a.createdAt));await this.schedule();return {total:orders.length,orders:orders.slice(offset,offset+50).map(({buyerPrivateLink,...o})=>({...o,status:core.status(o),expiresAt:new Date(this.expiry(o)).toISOString(),reports:this.rows('SELECT data FROM reports WHERE order_id=? ORDER BY rowid',o.orderId).map(v=>JSON.parse(v.data)),history:this.rows('SELECT event,data,time FROM audit_events WHERE order_id=? ORDER BY id DESC LIMIT 30',o.orderId).map(v=>({...v,data:JSON.parse(v.data)}))})),serverNow:this.now()};}
   if(action==='adminUpdate'||action==='adminStatus'){
    if(action==='adminStatus'&&(p.paymentStatus&&p.paymentStatus!=='PAID'||p.orderStatus&&!['CANCELLED','SHIPPED','COMPLETED'].includes(p.orderStatus)))fail('INVALID_STATUS','請使用新版管理頁面處理付款、退款或訂單狀態');
    const target=p.target||(p.orderStatus==='CANCELLED'?'CANCELLED':p.orderStatus==='SHIPPED'?'SHIPPED':p.orderStatus==='COMPLETED'?'COMPLETED':p.paymentStatus==='PAID'?'PAID':'NOTE');
@@ -148,7 +167,10 @@ export class Orders {
     else if(target==='LATE_PAYMENT'){if(state!=='CANCELLED'||o.refund)fail('INVALID_STATUS','僅可補登已取消且未登記收款的訂單');if(!p.confirmReceived||!Number.isSafeInteger(p.lateAmount)||p.lateAmount<1||p.lateAmount>1000000||!short(p.lateNote))fail('CONFIRM_REQUIRED','請先核對實際收款，填寫金額與識別說明');o.stockState=this.consumes(o)?'SOLD':'RELEASED';o.latePayment={amount:p.lateAmount,note:short(p.lateNote),confirmedAt:new Date(this.now()).toISOString()};o.paymentStatus='PAID';o.refund={status:'PENDING',amount:p.lateAmount,note:'取消後店家確認已收款，待人工安排退款或另行處理'};}
     else if(target==='REFUND'){if(state!=='CANCELLED'||!o.refund)fail('INVALID_STATUS','僅可記錄已收款取消訂單的退款');if(!['PENDING','REFUNDED'].includes(p.refundStatus))fail('INVALID_FIELD','請選擇退款狀態');if(o.refund.status==='REFUNDED'&&(p.refundStatus!=='REFUNDED'||p.refundAmount<o.refund.amount))fail('INVALID_STATUS','已完成的退款不可改回待處理');const received=o.latePayment?.amount||o.total;if(!Number.isSafeInteger(p.refundAmount)||p.refundAmount<1||p.refundAmount>received||!short(p.refundNote))fail('INVALID_FIELD','請填正確退款金額及人工處理說明');o.refund={status:p.refundStatus,amount:p.refundAmount,note:short(p.refundNote),updatedAt:new Date(this.now()).toISOString()};if(p.restockConfirmed&&o.stockState!=='RELEASED'){if(p.refundStatus!=='REFUNDED'||p.refundAmount!==received)fail('CONFIRM_REQUIRED','全額退款完成並確認商品已退回可售後才可釋回庫存');o.stockState='RELEASED';o.restockedAt=new Date(this.now()).toISOString();}}
     else if(!['NOTE','CANCELLED'].includes(target))fail('INVALID_STATUS','無效訂單狀態');
-    if(p.notes!==undefined)o.adminNote=short(p.notes,2000);this.write(o);this.audit(o,'ADMIN_'+target,{reason:short(p.reason),note:short(p.notes,2000),refund:o.refund||null,stockState:o.stockState});if(action==='adminUpdate')this.sql.exec('INSERT INTO admin_changes VALUES (?,?,?)',p.requestId,o.orderId,signature);return o;});await this.schedule();return this.public(result);
+    if(p.notes!==undefined)o.adminNote=short(p.notes,2000);this.write(o);this.audit(o,'ADMIN_'+target,{reason:short(p.reason),note:short(p.notes,2000),refund:o.refund||null,stockState:o.stockState});if(action==='adminUpdate')this.sql.exec('INSERT INTO admin_changes VALUES (?,?,?)',p.requestId,o.orderId,signature);
+    const next=core.status(o),event={PAID:'paid',SHIPPED:'shipped',CANCELLED:'cancelled'}[next];
+    if(next!==state&&event)this.notifyBuyer(o,event);
+    return o;});await this.schedule();return this.public(result);
   }
   if(!validToken(p.accessToken)||typeof p.orderId!=='string')fail('INVALID_ACCESS','訂單驗證失敗');const row=this.rows('SELECT * FROM orders WHERE id=?',p.orderId)[0];if(!row||!await this.authorized(row,p.accessToken))fail('INVALID_ACCESS','訂單驗證失敗');
   this.ctx.storage.transactionSync(()=>this.expire());const order=JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',p.orderId)[0].data);
@@ -161,7 +183,7 @@ export class Orders {
    const r={...report,amount:p.amount,createdAt:new Date(this.now()).toISOString()};this.sql.exec('INSERT INTO reports VALUES (?,?,?,?)',p.reportRequestId,p.orderId,signature,JSON.stringify(r));o.paymentStatus='PAYMENT_REPORTED';o.paymentReportedAt=r.createdAt;o.stockState='RESERVED';this.write(o);this.audit(o,'PAYMENT_REPORTED');this.enqueue(o.orderId+'-report',reportEmail(o,r,this.env));return o;});await this.schedule();return this.public(updated);
  }
  async alarm(){this.ctx.storage.transactionSync(()=>this.expire());for(const row of this.rows("SELECT * FROM outbox WHERE state='PENDING' AND next_at<=?",this.now())){if(row.attempts>=8||this.now()-row.created_at>23*3600000){this.sql.exec("UPDATE outbox SET state='FAILED' WHERE id=?",row.id);continue;}this.sql.exec('UPDATE outbox SET attempts=attempts+1,next_at=? WHERE id=?',this.now()+600000,row.id);try{await sendEmail(JSON.parse(row.data),row.id,this.env);this.sql.exec("UPDATE outbox SET state='SENT' WHERE id=?",row.id);}catch{console.error('Email delivery retry',row.id);}}this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();}
- async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...([...memberActions,...reviewAdminActions,'getStock','quoteOrder','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
+ async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...([...memberActions,...reviewAdminActions,'getStock','stockSync','quoteOrder','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
 }
 export default {async scheduled(event,env,ctx){const stub=env.ORDERS.get(env.ORDERS.idFromName(env.ORDER_OBJECT_NAME||'iad-orders-production'));ctx.waitUntil(stub.fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({action:'sweep'})})));},async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get('Origin'),allowed=(env.ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()),admin=url.pathname.startsWith('/admin');
@@ -171,7 +193,11 @@ export default {async scheduled(event,env,ctx){const stub=env.ORDERS.get(env.ORD
  const internal=p=>stub().fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({...p,ip,legacyStorefront:origin==='https://iadshop.github.io'})}));
  if(req.method==='OPTIONS')return new Response(null,{status:allowed.includes(origin)?204:403,headers:cors});
  if(admin&&req.method==='GET'){const authenticated=await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);const nonce=crypto.randomUUID();return new Response(adminPage(authenticated,nonce),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; img-src https: data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`}});}
- if(url.pathname==='/stock'&&req.method==='GET'){const r=await internal({action:'getStock'});return new Response(r.body,{status:r.status,headers:{...cors,'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}});}
+ if(url.pathname==='/stock'&&req.method==='GET'){
+  const authorized=env.STOCK_SYNC_TOKEN&&req.headers.get('Authorization')===`Bearer ${env.STOCK_SYNC_TOKEN}`;
+  if(req.headers.has('Authorization')&&!authorized)return new Response('Unauthorized',{status:401,headers:{'Cache-Control':'no-store'}});
+  const r=await internal({action:authorized?'stockSync':'getStock'});return new Response(r.body,{status:r.status,headers:{...cors,'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}});
+ }
  if(req.method!=='POST')return new Response('IAD SHOP ORDERS',{headers:{'Cache-Control':'no-store'}});
  if(url.pathname==='/admin/logout'){if(origin!==url.origin)return new Response('Forbidden',{status:403});return Response.json({ok:true},{headers:{'Set-Cookie':'iad_admin=; Path=/admin; Secure; HttpOnly; SameSite=Strict; Max-Age=0','Cache-Control':'no-store'}});}
  if(Number(req.headers.get('Content-Length'))>65536)return new Response('Too large',{status:413,headers:cors});let p;try{const raw=await req.text();if(raw.length>65536)throw Error();p=JSON.parse(raw);}catch{return Response.json({ok:false,code:'INVALID_REQUEST',message:'格式錯誤'},{status:400,headers:cors});}
