@@ -1,6 +1,6 @@
 {
   "source": "商品資訊",
-  "count": 21,
+  "count": 22,
   "missingNumbers": [
     "007",
     "008",
@@ -11,6 +11,7 @@
       "number": "001",
       "name": "STUSSY WORLD TOUR  CREWNECK",
       "brand": "STÜSSY",
+      "productType": "tops",
       "source": "商品資訊/001 STUSSY 重磅 大學衛衣 世界巡迴系列 WORLD TOUR CREW",
       "sourceFiles": [
         "商品資訊.txt"
@@ -41,13 +42,13 @@
       ],
       "warnings": [
         "部分規格庫存未提供，該規格停用購買"
-      ],
-      "productType": "tops"
+      ]
     },
     {
       "number": "002",
       "name": "STÜSSY BASIC SKULLCAP",
       "brand": "STÜSSY",
+      "productType": "headwear",
       "source": "商品資訊/002 STUSSY 冷帽 經典款",
       "sourceFiles": [
         "商品資訊.txt"
@@ -96,13 +97,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "003",
       "name": "STÜSSY BASIC CUFF BEANIE",
       "brand": "STÜSSY",
+      "productType": "headwear",
       "source": "商品資訊/003 STUSSY 毛帽 經典 反摺",
       "sourceFiles": [
         "商品資訊.txt"
@@ -151,13 +152,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "004",
       "name": "STUSSY LEOPARD SKULLCAP",
       "brand": "STÜSSY",
+      "productType": "headwear",
       "source": "商品資訊/004 STUSSY LEOPARD SKULLCAP 豹紋毛帽",
       "sourceFiles": [
         "商品資訊.txt"
@@ -189,13 +190,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "005",
       "name": "STÜSSY BRUSHED OVAL STOCK SKULLCAP",
       "brand": "STÜSSY",
+      "productType": "headwear",
       "source": "商品資訊/005 STUSSY BRUSHED OVAL STOCK SKULLCAP",
       "sourceFiles": [
         "商品資訊.txt"
@@ -227,13 +228,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "006",
       "name": "STUSSY 2Tone Nylon Boonie Hat OG",
       "brand": "STÜSSY",
+      "productType": "headwear",
       "source": "商品資訊/006 STUSSY 2Tone Nylon Boonie Hat OG",
       "sourceFiles": [
         "商品資訊.txt"
@@ -265,13 +266,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "009",
       "name": "SUPREME Reflective Patch Boonie OG",
       "brand": "SUPREME",
+      "productType": "headwear",
       "source": "商品資訊/009 SUPREME Reflective Patch Boonie OG",
       "sourceFiles": [
         "商品資訊.txt"
@@ -303,13 +304,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "headwear"
+      "warnings": []
     },
     {
       "number": "010",
       "name": "YSLMonogram Saint Laurent",
       "brand": "SAINT LAURENT",
+      "productType": "accessories",
       "source": "商品資訊/010 YSL 三折皮包",
       "sourceFiles": [
         "商品.txt"
@@ -337,13 +338,13 @@
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序",
         "部分規格庫存未提供，該規格停用購買"
-      ],
-      "productType": "accessories"
+      ]
     },
     {
       "number": "012",
       "name": "Nike Dunk High Kentucky",
       "brand": "NIKE",
+      "productType": "footwear",
       "source": "商品資訊/012 NIKE",
       "sourceFiles": [
         "新文字文件.txt"
@@ -376,13 +377,13 @@
       ],
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
-      ],
-      "productType": "footwear"
+      ]
     },
     {
       "number": "013",
       "name": "BUBBLE ZIP HOOD",
       "brand": "",
+      "productType": "outerwear",
       "source": "商品資訊/013 BUBBLE ZIP HOOD",
       "sourceFiles": [
         "商品資訊.txt"
@@ -424,13 +425,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "outerwear"
+      "warnings": []
     },
     {
       "number": "014",
       "name": "ZIP-UP KNIT VEST",
       "brand": "",
+      "productType": "tops",
       "source": "商品資訊/014 ZIP-UP KNIT VEST",
       "sourceFiles": [
         "新文字文件.txt"
@@ -468,13 +469,13 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "015",
       "name": "BOXY RETRO SHIRT",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/015 BOXY RETRO SHIRT",
       "sourceFiles": [
         "新文字文件.txt"
@@ -537,13 +538,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "016",
       "name": "WASHED CAMO LS",
       "brand": "",
+      "productType": "tops",
       "source": "商品資訊/016 WASHED CAMO LS",
       "sourceFiles": [
         "商品資訊.txt"
@@ -578,13 +579,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "017",
       "name": "CHICANO BOXY SHIRT",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/017 CHICANO BOXY SHIRT",
       "sourceFiles": [
         "新文字文件.txt"
@@ -634,13 +635,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "018",
       "name": "NOT TODAY RAGLAN LS",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/018 NOT TODAY RAGLAN LS",
       "sourceFiles": [
         "新文字文件.txt"
@@ -741,13 +742,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "019",
       "name": "BOXY WORK SHIRT",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/019 BOXY WORK SHIRT",
       "sourceFiles": [
         "新文字文件.txt"
@@ -810,13 +811,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "020",
       "name": "WAFFLE KNIT",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/020 WAFFLE KNIT",
       "sourceFiles": [
         "新文字文件.txt"
@@ -921,13 +922,13 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
     },
     {
       "number": "021",
       "name": "BOXY HALF-ZIP HOODIE",
       "brand": "IAD SHOP",
+      "productType": "tops",
       "source": "商品資訊/021 BOXY HALF-ZIP HOODIE",
       "sourceFiles": [
         "新文字文件.txt"
@@ -984,8 +985,116 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": [],
-      "productType": "tops"
+      "warnings": []
+    },
+    {
+      "number": "022",
+      "name": "003 BASIC TEE",
+      "brand": "SELECT",
+      "productType": "tops",
+      "source": "商品資訊/022 WM003 BASIC TEE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg",
+      "price": 309,
+      "salePrice": 269,
+      "colors": [
+        "黑",
+        "白",
+        "灰",
+        "咖"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "黑",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "M",
+          "quantity": 2,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "L",
+          "quantity": 2,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 50
+        }
+      ],
+      "supplyMode": "STOCK_AND_ORDER",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
     },
     {
       "number": "901",

@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "a90dccfbca7c45332511";
+export const CATALOG_VERSION = "5b414b46f986e62b7e15";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -920,6 +920,113 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/fc09cff2cb57a79892f147a1318f7bd9.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-022",
+    "number": "022",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "003 BASIC TEE",
+    "price": 309,
+    "salePrice": 269,
+    "colors": [
+      "黑",
+      "白",
+      "灰",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "黑",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "黑",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 50
+      },
+      {
+        "color": "白",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "白",
+        "size": "M",
+        "quantity": 0,
+        "onOrder": 50
+      },
+      {
+        "color": "白",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 50
+      },
+      {
+        "color": "灰",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "灰",
+        "size": "M",
+        "quantity": 2,
+        "onOrder": 50
+      },
+      {
+        "color": "灰",
+        "size": "L",
+        "quantity": 2,
+        "onOrder": 50
+      },
+      {
+        "color": "咖",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "咖",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 50
+      },
+      {
+        "color": "咖",
+        "size": "L",
+        "quantity": 1,
+        "onOrder": 50
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/1.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03-1.JPG",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03-2.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/05.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg"
   },
   {
     "kind": "lucky-bag",

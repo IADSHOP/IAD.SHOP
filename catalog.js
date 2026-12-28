@@ -1516,6 +1516,149 @@ window.CATALOG = {
       "productType": "tops"
     },
     {
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "tops",
+      "id": "iad-022",
+      "number": "022",
+      "sort": 22,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "003 BASIC TEE",
+      "nameZh": "WM003 BASIC TEE",
+      "nameEn": "003 BASIC TEE",
+      "price": 309,
+      "salePrice": 269,
+      "referencePrice": null,
+      "discountPercent": 13,
+      "colors": [
+        "黑",
+        "白",
+        "灰",
+        "咖"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "黑",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "M",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "白",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "M",
+          "quantity": 2,
+          "onOrder": 50
+        },
+        {
+          "color": "灰",
+          "size": "L",
+          "quantity": 2,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 50
+        },
+        {
+          "color": "咖",
+          "size": "L",
+          "quantity": 1,
+          "onOrder": 50
+        }
+      ],
+      "stockCount": 11,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "/衣櫃裡必備的基礎款!/\n經典圓領版型\n微短版 衣長不會過短\n適合不喜歡露太多腰的\n若隱若現最性感❤️\n\n純棉面料120g\n舒適不悶熱!\n灰色為雪花灰\n咖啡為淺水洗\n\n材質純棉有延展性\nS號平量49\n手動拉伸可以到55以上\n依照肩寬/胸圍不同\n數據會有變動\n合身不緊繃",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "",
+      "tryOn": "",
+      "sizeGuideImages": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/S.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/S1.jpg"
+      ],
+      "notes": "熱賣基礎款 年銷破3000件",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/1.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03-1.JPG",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03-2.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/05.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/022 WM003 BASIC TEE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
       "number": "901",
       "name": "IAD LUCKY BAG",
       "brand": "IAD",
