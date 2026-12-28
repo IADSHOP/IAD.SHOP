@@ -18,6 +18,46 @@ function setup({price=299,quantity=1}={}){
 async function withMail(fn){const old=globalThis.fetch;globalThis.fetch=async()=>Response.json({ok:true});try{return await fn();}finally{globalThis.fetch=old;}}
 const report=(s,p,o)=>({orderId:o.orderId,accessToken:p.accessToken,reportRequestId:crypto.randomUUID(),reference:'12345',amount:o.total,paidAt:new Date(s.now()).toISOString(),note:'TEST 沒有實際付款'});
 const admin=(orderId,target,extra={})=>({orderId,target,requestId:crypto.randomUUID(),...extra});
+test('explicit supply choices reserve, pay and release independently with protected editing',async()=>{
+ const s=setup({price:599,quantity:2}),p=s.payload();
+ const save={productId:'TEST-001',revision:0,supplyMode:'STOCK_AND_ORDER',inventory:[{color:'黑色',size:'F',onOrder:3}]};
+ const call=(action,payload,authorized=false)=>worker.fetch(new Request('https://iadshop.github.io/admin/api',{
+  method:'POST',headers:authorized?{Authorization:'Bearer '+s.env.ADMIN_TOKEN}:{},body:JSON.stringify({action,...payload})
+ }),s.env);
+ assert.equal((await call('adminSaveSupply',save)).status,401);
+ assert.equal((await call('adminSaveSupply',save,true)).status,200);
+ assert.equal((await call('adminSaveSupply',save,true)).status,400);
+ p.items[0].fulfillmentType='IN_STOCK';
+ p.items.push({...p.items[0],quantity:2,fulfillmentType:'ON_ORDER'});
+ p.expectedTotal=1797;p.expectedFulfillment=['IN_STOCK','ON_ORDER'];
+ const order=await s.service.perform('createOrder',p);
+ assert.equal((await s.service.perform('createOrder',p)).orderId,order.orderId);
+ await assert.rejects(s.service.perform('createOrder',{...p,items:[{...p.items[0],fulfillmentType:'ON_ORDER'},p.items[1]]}),{code:'IDEMPOTENCY_CONFLICT'});
+ const stock=async()=>(await s.service.perform('stockSync')).products[0].inventory[0];
+ assert.deepEqual(await stock(),{color:'黑色',size:'F',quantity:1,onOrder:1,reserved:{physical:1,onOrder:2,preOrder:0}});
+ const mail=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);
+ assert.match(mail.text,/現貨/);assert.match(mail.text,/預訂/);
+ await s.service.perform('adminUpdate',admin(order.orderId,'PAID'));
+ assert.deepEqual(await stock(),{color:'黑色',size:'F',quantity:1,onOrder:1,reserved:{physical:0,onOrder:0,preOrder:0}});
+ const pending=s.payload();pending.items[0].fulfillmentType='ON_ORDER';pending.expectedTotal=669;
+ await s.service.perform('createOrder',pending);
+ assert.equal((await stock()).onOrder,0);
+ s.advance(6*HOUR+1);
+ assert.equal((await stock()).onOrder,1);
+ assert.equal((await stock()).quantity,1);
+ const toPre={...save,revision:1,supplyMode:'PREORDER',inventory:[{color:'黑色',size:'F',preOrder:4}]};
+ assert.equal((await call('adminSaveSupply',toPre,true)).status,200);
+ assert.equal((await stock()).quantity,0);assert.equal((await stock()).onOrder,undefined);assert.equal((await stock()).preOrder,4);
+ const list=await s.service.perform('adminSupplyList');
+ assert.equal(list.products[0].inventory[0].quantity,2);
+ assert.throws(()=>core.quote([p.items[0]],s.service.stock(),'STORE'),{code:'OUT_OF_STOCK'});
+ const pre=s.payload();pre.items[0].fulfillmentType='PRE_ORDER';pre.expectedTotal=669;
+ const preorder=await s.service.perform('createOrder',pre);assert.equal(preorder.items[0].fulfillmentType,'PRE_ORDER');
+ await s.service.perform('adminUpdate',admin(preorder.orderId,'CANCELLED',{reason:'隔離測試',confirmUnpaid:true}));
+ assert.equal((await stock()).preOrder,4);
+ const exported=await s.service.perform('adminExport');assert.equal(exported.backup.tables.supply_overrides.length,1);
+ const html=adminPage(true,'test');new vm.Script(html.split('<script nonce="test">')[1].split('</script>')[0]);
+});
 test('298 / 299 / 300 shipping is identical in quote, saved order and notification',async()=>{
  for(const price of [298,299,300])for(const method of ['STORE','HOME']){const s=setup({price}),p=s.payload();p.delivery=method==='STORE'?p.delivery:{method:'HOME',receiverName:'TEST',receiverPhone:'0912345678',postalCode:'100',address:'TEST 非實際配送地址'};p.expectedTotal=price+(method==='HOME'?150:price<299?70:0);const q=core.quote(p.items,s.products,method),o=await s.service.perform('createOrder',p);assert.equal(q.total,p.expectedTotal);assert.equal(o.total,p.expectedTotal);const email=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);assert.ok(email.text.includes('付款截止時間'));assert.ok(email.text.includes('訂單狀態：待付款'));}
 });

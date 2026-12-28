@@ -22,6 +22,7 @@ export class Orders {
   for(const q of ['CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY,value INTEGER NOT NULL)','INSERT OR IGNORE INTO counter VALUES (1,87)','CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY,request_id TEXT UNIQUE NOT NULL,request_hash TEXT NOT NULL,token_hash TEXT NOT NULL,data TEXT NOT NULL)','CREATE TABLE IF NOT EXISTS reports (request_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,signature TEXT NOT NULL,data TEXT NOT NULL)',"CREATE TABLE IF NOT EXISTS outbox (id TEXT PRIMARY KEY,data TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'PENDING',attempts INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL,next_at INTEGER NOT NULL DEFAULT 0)",'CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL,time INTEGER NOT NULL)','CREATE INDEX IF NOT EXISTS rate_ip ON rate(ip)','CREATE TABLE IF NOT EXISTS access_tokens (token_hash TEXT PRIMARY KEY,order_id TEXT NOT NULL,expires_at INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS audit_events (id INTEGER PRIMARY KEY AUTOINCREMENT,order_id TEXT NOT NULL,event TEXT NOT NULL,data TEXT NOT NULL,time INTEGER NOT NULL)','CREATE TABLE IF NOT EXISTS admin_changes (request_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,signature TEXT NOT NULL)'])this.sql.exec(q);
   initializeCustomers(this);
   initMembers(this);
+  this.sql.exec('CREATE TABLE IF NOT EXISTS supply_overrides (product_id TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL)');
   if(!this.rows('PRAGMA table_info(outbox)').some(v=>v.name==='next_at'))this.sql.exec('ALTER TABLE outbox ADD COLUMN next_at INTEGER NOT NULL DEFAULT 0');
  }
  rows(q,...args){return this.sql.exec(q,...args).toArray();}
@@ -41,15 +42,34 @@ export class Orders {
  }
  expire(){const now=this.now();for(const o of this.all()){if(core.status(o)==='PENDING'&&now>=this.expiry(o)){o.orderStatus='CANCELLED';o.stockState='RELEASED';o.cancelledAt=new Date(now).toISOString();o.cancellationReason='超過六小時未完成付款回報，系統自動取消';o.cancellationCode='PAYMENT_EXPIRED';this.write(o);this.audit(o,'AUTO_EXPIRED');this.notifyBuyer(o,'cancelled');}}}
  public(o){return {...(this.env.PREVIEW_MODE==='true'?{isPreview:true}:{}),orderId:o.orderId,createdAt:o.createdAt,expiresAt:new Date(this.expiry(o)).toISOString(),serverNow:this.now(),items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,paymentMethod:o.paymentMethod,paymentStatus:o.paymentStatus,orderStatus:o.orderStatus,status:core.status(o),deliveryMethod:o.delivery?.method,trackingNumber:o.trackingNumber||'',cancellationReason:o.cancellationReason||'',paymentReportedAt:o.paymentReportedAt||null};}
- stock(){
+ stockConfiguration(){
+  const overrides=new Map(this.rows('SELECT * FROM supply_overrides').map(row=>[row.product_id,row]));
+  return this.products.map(p=>{
+   const row=overrides.get(p.id);
+   if(!row||p.kind==='lucky-bag'||p.stockMode==='manual')return p;
+   const {supplyMode,inventory}=JSON.parse(row.data);
+   const edits=new Map(inventory.map(v=>[JSON.stringify([v.color,v.size]),v]));
+   const variants=p.colors.flatMap(color=>p.sizes.map(size=>{
+    const original=p.inventory.find(v=>v.color===color&&v.size===size);
+    const edit=edits.get(JSON.stringify([color,size]));
+    return edit?{...original,...edit}:original;
+   })).filter(Boolean);
+   return {...p,supplyMode,inventory:variants};
+  });
+ }
+ stock(configured=this.stockConfiguration()){
   const reserved=new Map();
   for(const order of this.all().filter(o=>this.consumes(o)))for(const i of order.items){
    const key=JSON.stringify([i.productId,i.season,i.color,i.size,i.fulfillmentType||'IN_STOCK']);
    reserved.set(key,(reserved.get(key)||0)+i.quantity);
   }
-  return this.products.map(p=>({...p,inventory:(p.inventory||[]).map(v=>{
-   const left=(quantity,type)=>Math.max(0,quantity-(reserved.get(JSON.stringify([p.id,p.season,v.color,v.size,type]))||0));
-   return {...v,quantity:left(v.quantity,'IN_STOCK'),...(v.onOrder!==undefined?{onOrder:left(v.onOrder,'ON_ORDER')}:{}),...(v.preOrder!==undefined?{preOrder:left(v.preOrder,'PRE_ORDER')}:{})};
+  return configured.map(p=>({...p,supplyMode:core.supplyMode(p),inventory:(p.inventory||[]).map(v=>{
+   const allowed=core.supplyOptions(p);
+   const left=(quantity,type)=>allowed.length&&!allowed.includes(type)?0:Math.max(0,quantity-(reserved.get(JSON.stringify([p.id,p.season,v.color,v.size,type]))||0));
+   const {onOrder,preOrder,...variant}=v;
+   return {...variant,quantity:left(v.quantity,'IN_STOCK'),
+    ...(onOrder!==undefined&&(!allowed.length||allowed.includes('ON_ORDER'))?{onOrder:left(onOrder,'ON_ORDER')}:{}),
+    ...(preOrder!==undefined&&(!allowed.length||allowed.includes('PRE_ORDER'))?{preOrder:left(preOrder,'PRE_ORDER')}:{})};
   })}));
  }
  enqueue(id,message){if(this.env.PREVIEW_MODE==='true')return;this.sql.exec('INSERT OR IGNORE INTO outbox (id,data,created_at,next_at) VALUES (?,?,?,?)',id,JSON.stringify(message),this.now(),this.now()+1000);}
@@ -71,12 +91,47 @@ export class Orders {
   const customerResult=customerAction(this,action,p);if(customerResult!==undefined)return customerResult;
   if(action==='adminLoginAttempt'){this.limit('admin-login:'+ip,5,900000);return {accepted:!!p.success};}
   if(action==='sweep'){this.ctx.storage.transactionSync(()=>this.expire());retentionSweep(this);cleanMembers(this);await this.schedule();return {scheduled:true};}
+  if(action==='adminSupplyList'){
+   const configured=this.stockConfiguration(),available=this.stock(configured);
+   const revisions=new Map(this.rows('SELECT product_id, revision FROM supply_overrides').map(row=>[row.product_id,row.revision]));
+   return {products:configured.map((product,index)=>({
+    id:product.id,name:product.name,colors:product.colors,sizes:product.sizes,inventory:product.inventory,
+    available:available[index].inventory,supplyMode:core.supplyMode(product),revision:revisions.get(product.id)||0,
+    editable:product.purchasable&&!!core.supplyMode(product)
+   }))};
+  }
+  if(action==='adminSaveSupply')return this.ctx.storage.transactionSync(()=>{
+   const product=this.products.find(product=>product.id===p.productId);
+   if(!product||!core.supplyMode(product)||!product.purchasable||!Object.hasOwn(core.supplyModes,p.supplyMode))fail('INVALID_OPTION','此商品無法變更供貨類型');
+   const current=this.rows('SELECT * FROM supply_overrides WHERE product_id=?',p.productId)[0];
+   const revision=current?.revision||0;
+   if(p.revision!==revision)fail('STOCK_CHANGED','其他操作已更新設定，請重新載入後再儲存');
+   if(!Array.isArray(p.inventory)||p.inventory.length>product.colors.length*product.sizes.length)fail('INVALID_OPTION','規格庫存無效');
+   const edits=new Map((current?JSON.parse(current.data).inventory:[]).map(v=>[JSON.stringify([v.color,v.size]),v]));
+   const updated=new Set();
+   for(const v of p.inventory){
+    if(!v||!product.colors.includes(v.color)||!product.sizes.includes(v.size))fail('INVALID_OPTION','規格庫存無效');
+    const key=JSON.stringify([v.color,v.size]);
+    if(updated.has(key))fail('INVALID_OPTION','規格庫存重複');
+    updated.add(key);
+    const row={...edits.get(key),color:v.color,size:v.size};
+    for(const field of Object.values(core.fulfillmentFields)){
+     if(v[field]===undefined)continue;
+     if(!Number.isSafeInteger(v[field])||v[field]<0||v[field]>999999)fail('INVALID_QUANTITY','庫存請填 0 至 999999 的整數');
+     row[field]=v[field];
+    }
+    if(row.quantity===undefined&&!product.inventory.some(base=>base.color===v.color&&base.size===v.size))row.quantity=0;
+    edits.set(key,row);
+   }
+   this.sql.exec('INSERT INTO supply_overrides VALUES (?,?,?) ON CONFLICT(product_id) DO UPDATE SET revision=excluded.revision,data=excluded.data',p.productId,revision+1,JSON.stringify({supplyMode:p.supplyMode,inventory:[...edits.values()]}));
+   return {revision:revision+1};
+  });
   if(action==='getStock'){
    this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();
    return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),
    retired:[{number:'011',name:'Carhartt WIP Script Bucket Hat'}],products:this.stock().map(p=>({
     id:p.id,number:p.number,season:p.season,name:p.name,brand:p.brand,price:p.price,salePrice:p.salePrice,
-    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,
+    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,supplyMode:core.supplyMode(p),
     inventoryKnown:p.stockMode!=='manual'&&p.inventory.length>0,
     purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.inventory.some(v=>core.availableUnits(p,v.color,v.size)>0)
    }))};
@@ -116,8 +171,11 @@ export class Orders {
    if(prior){const o=JSON.parse(prior.data);
     const itemIdentity=v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences&&Object.keys(v.preferences).length?{preferences:v.preferences}:{})});
     const items=o.items.map(itemIdentity),incoming=Array.isArray(p.items)?p.items.map(itemIdentity):null;
+    const sameSupply=incoming?.length===items.length&&p.items.every((v,i)=>o.explicitSupply
+     ?(v.fulfillmentType??null)===o.explicitSupply[i]
+     :v.fulfillmentType===undefined||v.fulfillmentType===o.items[i].fulfillmentType);
     const canonical={items:o.items,subtotal:o.subtotal,shippingFee:o.shippingFee,total:o.total,contact:core.contact(p.contact),delivery:core.delivery(p.delivery),paymentMethod:p.paymentMethod,buyerNote:short(p.buyerNote),...(o.contextVersion===2?{contextVersion:2,attribution:globalThis.IADAttribution.sanitize(p.attribution),privacy:{version:globalThis.IAD_PRIVACY.version,marketingConsent:p.marketingConsent===true}}:{})};
-    if(prior.token_hash!==await digest(p.accessToken)||JSON.stringify(items)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await digest(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return this.public(JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',o.orderId)[0].data));}
+    if(!sameSupply||prior.token_hash!==await digest(p.accessToken)||JSON.stringify(items)!==JSON.stringify(incoming)||p.expectedTotal!==o.total||prior.request_hash!==await digest(JSON.stringify(canonical)))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();return this.public(JSON.parse(this.rows('SELECT data FROM orders WHERE id=?',o.orderId)[0].data));}
    const isLegacy=p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION&&p.catalogVersion===this.env.LEGACY_CATALOG_VERSION;
    if(p.catalogVersion!==this.catalogVersion&&!isLegacy)fail('CATALOG_CHANGED','商品資料已更新，請重新整理');
    const legacyThreshold=Number(this.env.LEGACY_FREE_SHIPPING_THRESHOLD);
@@ -128,12 +186,13 @@ export class Orders {
    // The submitted total can match only one set of resulting order amounts. Hash it
    // before the transaction, then recalculate stock and eligibility under the lock.
    const upper=core.settings.shipping.repeatStoreThreshold;
-   const initial=core.quote(p.items,this.products,p.delivery?.method,legacyShipping??upper);
+   const initial=core.quote(p.items,this.stockConfiguration(),p.delivery?.method,legacyShipping??upper);
    const threshold=legacyShipping??(p.expectedTotal===initial.total?upper:core.settings.shipping.firstStoreThreshold);
    const available=this.ctx.storage.transactionSync(()=>{this.expire();return this.stock();});
+   const explicitSupply=p.items.map(v=>v.fulfillmentType??null);
    const validated=core.validateOrder(p,available,threshold);
    const [signature,tokenHash]=await Promise.all([digest(JSON.stringify(validated)),digest(p.accessToken)]);
-   const order=this.ctx.storage.transactionSync(()=>{this.expire();const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash)fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
+   const order=this.ctx.storage.transactionSync(()=>{this.expire();const old=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];if(old){if(old.request_hash!==signature||old.token_hash!==tokenHash||JSON.stringify(JSON.parse(old.data).explicitSupply??explicitSupply)!==JSON.stringify(explicitSupply))fail('IDEMPOTENCY_CONFLICT','原訂單識別或內容不一致');return JSON.parse(old.data);}
     const current=core.quote(p.items,this.stock(),validated.delivery.method,legacyShipping??this.shippingThreshold(phone,identity));
     if(current.total!==validated.total)fail('PRICE_CHANGED','配送金額已更新，請重新確認後送單');
     const fulfillment=current.items.map(v=>v.fulfillmentType||null);
@@ -142,7 +201,7 @@ export class Orders {
      fail('FULFILLMENT_CHANGED','商品出貨狀態已更新，請重新確認後送單');
     this.limit('order:'+ip,10,3600000);this.sql.exec('UPDATE counter SET value=value+1 WHERE id=1');const sequence=this.rows('SELECT value FROM counter WHERE id=1')[0].value,now=this.now();
     const firstShippingClaim=!legacyShipping&&validated.delivery.method==='STORE'&&current.shippingFee===0&&current.subtotal<upper;
-    const o={...validated,...(firstShippingClaim?{firstShippingClaim}:{}),...(identity?{shippingIdentity:identity.identityHash}:{}),orderId:orderNumber(sequence,new Date(now)),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+TTL).toISOString(),paymentStatus:'PENDING',orderStatus:'NEW',stockState:'RESERVED'};
+    const o={...validated,explicitSupply,...(firstShippingClaim?{firstShippingClaim}:{}),...(identity?{shippingIdentity:identity.identityHash}:{}),orderId:orderNumber(sequence,new Date(now)),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+TTL).toISOString(),paymentStatus:'PENDING',orderStatus:'NEW',stockState:'RESERVED'};
     const emails=newOrderEmails(o,p.accessToken,this.env);
     if(this.env.BUYER_EMAIL_ENABLED==='true'&&o.contact.email)o.buyerPrivateLink=emails[1].button.url;
     this.sql.exec('INSERT INTO orders VALUES (?,?,?,?,?)',o.orderId,p.requestId,signature,tokenHash,JSON.stringify(o));syncCustomer(this,o);this.audit(o,'CREATED');this.enqueue(o.orderId+'-new-0',emails[0]);if(o.buyerPrivateLink)this.enqueue(o.orderId+'-new-1',emails[1]);return o;});await this.schedule();return this.public(order);
@@ -183,7 +242,7 @@ export class Orders {
    const r={...report,amount:p.amount,createdAt:new Date(this.now()).toISOString()};this.sql.exec('INSERT INTO reports VALUES (?,?,?,?)',p.reportRequestId,p.orderId,signature,JSON.stringify(r));o.paymentStatus='PAYMENT_REPORTED';o.paymentReportedAt=r.createdAt;o.stockState='RESERVED';this.write(o);this.audit(o,'PAYMENT_REPORTED');this.enqueue(o.orderId+'-report',reportEmail(o,r,this.env));return o;});await this.schedule();return this.public(updated);
  }
  async alarm(){this.ctx.storage.transactionSync(()=>this.expire());for(const row of this.rows("SELECT * FROM outbox WHERE state='PENDING' AND next_at<=?",this.now())){if(row.attempts>=8||this.now()-row.created_at>23*3600000){this.sql.exec("UPDATE outbox SET state='FAILED' WHERE id=?",row.id);continue;}this.sql.exec('UPDATE outbox SET attempts=attempts+1,next_at=? WHERE id=?',this.now()+600000,row.id);try{await sendEmail(JSON.parse(row.data),row.id,this.env);this.sql.exec("UPDATE outbox SET state='SENT' WHERE id=?",row.id);}catch{console.error('Email delivery retry',row.id);}}this.ctx.storage.transactionSync(()=>this.expire());await this.schedule();}
- async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...([...memberActions,...reviewAdminActions,'getStock','stockSync','quoteOrder','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
+ async fetch(req){try{const p=await req.json(),result=await this.perform(p.action,p,p.ip);return Response.json({ok:true,...([...memberActions,...reviewAdminActions,'getStock','stockSync','adminSupplyList','adminSaveSupply','quoteOrder','lookupOrder','adminList','adminEmails','adminRetryEmail','adminLoginAttempt','adminCustomers','adminAttribution','adminExport'].includes(p.action)?result:{order:result})});}catch(e){return Response.json({ok:false,code:e.code||'SERVER_ERROR',message:e.code?e.message:'訂單服務暫時無法使用，請重試原訂單。'},{status:e.code?400:503});}}
 }
 export default {async scheduled(event,env,ctx){const stub=env.ORDERS.get(env.ORDERS.idFromName(env.ORDER_OBJECT_NAME||'iad-orders-production'));ctx.waitUntil(stub.fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({action:'sweep'})})));},async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get('Origin'),allowed=(env.ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()),admin=url.pathname.startsWith('/admin');
@@ -217,7 +276,7 @@ export default {async scheduled(event,env,ctx){const stub=env.ORDERS.get(env.ORD
  if(url.pathname==='/admin/login'){
   if(origin!==url.origin)return new Response('Forbidden',{status:403});const success=await passwordMatches(p.password,env.ADMIN_TOKEN),limited=await internal({action:'adminLoginAttempt',success});if(!limited.ok)return limited;if(!success)return Response.json({ok:false,message:'登入資料不正確'},{status:401});return Response.json({ok:true},{headers:{'Set-Cookie':sessionCookie(await issueSession(env.ADMIN_TOKEN)),'Cache-Control':'no-store'}});
  }
- if(admin){const bearer=env.ADMIN_TOKEN&&req.headers.get('Authorization')===`Bearer ${env.ADMIN_TOKEN}`,cookie=origin===url.origin&&await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);if(!bearer&&!cookie)return new Response('Unauthorized',{status:401});if(![...reviewAdminActions,'getStock','adminList','adminUpdate','adminStatus','adminEmails','adminRetryEmail','adminCustomers','adminAttribution','adminExport'].includes(p.action))return new Response('Invalid action',{status:400});}
+ if(admin){const bearer=env.ADMIN_TOKEN&&req.headers.get('Authorization')===`Bearer ${env.ADMIN_TOKEN}`,cookie=origin===url.origin&&await sessionValid(req.headers.get('Cookie'),env.ADMIN_TOKEN);if(!bearer&&!cookie)return new Response('Unauthorized',{status:401});if(![...reviewAdminActions,'getStock','adminSupplyList','adminSaveSupply','adminList','adminUpdate','adminStatus','adminEmails','adminRetryEmail','adminCustomers','adminAttribution','adminExport'].includes(p.action))return new Response('Invalid action',{status:400});}
  else{if(url.pathname!=='/orders'||!allowed.includes(origin))return new Response('Forbidden',{status:403,headers:cors});if(!['createOrder','quoteOrder','getOrder','lookupOrder','reportPayment','getStock','stopMarketing'].includes(p.action))return new Response('Invalid action',{status:400,headers:cors});if(p.action==='createOrder'&&env.PREVIEW_MODE!=='true'&&!(env.MAIL_RELAY_URL&&env.MAIL_RELAY_SECRET)&&!(env.RESEND_API_KEY&&env.EMAIL_FROM))return Response.json({ok:false,code:'NOT_CONFIGURED',message:'尚未開放線上收單'},{status:503,headers:cors});}
  const result=await internal({...p,session:origin===url.origin?readMemberCookie(req.headers.get('Cookie')):undefined});return new Response(result.body,{status:result.status,headers:{...cors,'Content-Type':'application/json','X-Content-Type-Options':'nosniff'}});
 }};

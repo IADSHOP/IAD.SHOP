@@ -1,4 +1,5 @@
 import '../shop-settings.js';
+const supplyLabel=item=>({IN_STOCK:'現貨',ON_ORDER:'預訂',PRE_ORDER:'預購'}[item.fulfillmentType]||'');
 import '../order-core.js';
 export const labels={BANK_TRANSFER:'銀行匯款',CASH_DEPOSIT:'無卡存款',LINE_PAY:'LINE Pay 線上付款',STORE:'店到店',HOME:'宅配',SEVEN_ELEVEN:'7-ELEVEN',FAMILYMART:'全家'};
 const money=n=>'NT$'+Number(n).toLocaleString('en-US');
@@ -10,14 +11,14 @@ export function reportLink(env,order,token){const url=new URL(env.STOREFRONT_URL
 export function buyerStatusEmail(o,event,env){
  const title={paid:'付款確認',shipped:'商品已出貨',cancelled:'訂單取消'}[event];
  const d=o.delivery;
- const items=o.items.map(i=>[i.productName,i.color,i.size,'× '+i.quantity].filter(Boolean).join('　')).join('\n');
+ const items=o.items.map(i=>[i.productName,i.color,i.size,supplyLabel(i),'× '+i.quantity].filter(Boolean).join('　')).join('\n');
  const delivery=d.method==='STORE'?[labels[d.storeType],d.storeName,d.storeCode].join(' '):[d.postalCode,d.address].join(' ');
  const details=[`訂單編號：${o.orderId}`,`商品明細\n${items}`,`訂單總額：${money(o.total)}`,`付款狀態：${o.paymentStatus==='PAID'?'已收款':o.paymentStatus==='FAILED'?'付款失敗':'未確認收款'}`,`配送：${labels[d.method]} ${delivery}`,o.trackingNumber&&`物流單號：${o.trackingNumber}`,event==='cancelled'&&o.cancellationReason&&`取消原因：${o.cancellationReason}`,event==='cancelled'&&o.refund?.status==='PENDING'&&'退款待店家處理。',`私人訂單連結（請勿轉傳）\n${o.buyerPrivateLink}`].filter(Boolean);
  return {to:o.contact.email,subject:`IAD SHOP｜${title}｜${o.orderId}`,text:details.join('\n\n'),button:{label:'查看訂單',url:o.buyerPrivateLink}};
 }
 export function newOrderEmails(order,token,env){
  const o=order,link=reportLink(env,o,token),d=o.delivery;
- const items=o.items.map(p=>`${p.productName}\n商品編號 ${p.productNumber||p.productId}\n${p.preferences?'選品偏好 '+Object.entries(p.preferences).map(([k,v])=>k+': '+v).join(' / ')+'\n':''}顏色 ${p.color||'—'} / 尺寸 ${p.size||'—'} / 數量 ${p.quantity}\n單價 ${money(p.unitPrice)} / 小計 ${money(p.subtotal)}`).join('\n\n');
+ const items=o.items.map(p=>`${p.productName}\n商品編號 ${p.productNumber||p.productId}\n${p.preferences?'選品偏好 '+Object.entries(p.preferences).map(([k,v])=>k+': '+v).join(' / ')+'\n':''}顏色 ${p.color||'—'} / 尺寸 ${p.size||'—'} / 數量 ${p.quantity}${supplyLabel(p)?' / '+supplyLabel(p):''}\n單價 ${money(p.unitPrice)} / 小計 ${money(p.subtotal)}`).join('\n\n');
  const address=d.method==='STORE'?`${labels[d.storeType]} ${d.storeName} / 門市代碼 ${d.storeCode}`:`${d.postalCode} ${d.address}`;
  const created=new Date(o.createdAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
  const text=`IAD SHOP\n訂單編號：${o.orderId}\n建立時間：${created}（台灣時間）\n付款截止時間：${new Date(o.expiresAt||Date.parse(o.createdAt)+OrderCore.settings.paymentWindowHours*3600000).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}\n付款方式：${labels[o.paymentMethod]}\n訂單狀態：${OrderCore.statusLabels[OrderCore.status(o)]}\n\n購買人：${o.contact.name}\n手機：${o.contact.phone}\nEmail：${o.contact.email}\n\n配送方式：${labels[d.method]}\n收件人：${d.receiverName}\n收件電話：${d.receiverPhone}\n配送資訊：${address}\n\n${items}\n\n商品總額：${money(o.subtotal)}\n運費：${money(o.shippingFee)}\n折扣：${money(0)}\n訂單總額：${money(o.total)}\n備註：${o.buyerNote||'—'}\n\nIAD SHOP 採先付款後出貨，完成付款並確認款項後才會安排出貨。`;

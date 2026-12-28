@@ -7,6 +7,18 @@ import {buildCatalog,normalizeOptions,catalogAudit,SOURCE_FOLDER,retiredProductN
 import '../collection-config.js';
 import {luckyBagOffers} from '../server/lucky-bag-offers.mjs';
 const catalog=()=>JSON.parse(fs.readFileSync('catalog.js','utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,''));
+test('TXT supply declaration accepts shortcuts and separates physical counts and per-SKU quotas',async()=>{
+ const {parseSupplyText}=await import('./build-catalog.mjs');
+ const text='商品類型：現貨+預定\n顏色：黑／白／灰／咖\n尺寸：S／M／L\n現貨：\n黑120\n白020\n灰111\n咖001\n預訂：全色全尺寸，每 SKU 50件\n預購：全色全尺寸，每 SKU 30件';
+ const inventory=[],warnings=[];
+ assert.equal(parseSupplyText(text,['黑','白','灰','咖'],['S','M','L'],inventory,warnings),'STOCK_AND_ORDER');
+ assert.equal(inventory.length,12);assert.deepEqual(warnings,[]);
+ assert.deepEqual(inventory.slice(0,3).map(v=>v.quantity),[1,2,0]);
+ assert.ok(inventory.every(v=>v.onOrder===50&&v.preOrder===undefined));
+ const pre=[];
+ assert.equal(parseSupplyText('商品類型：預購商品\n預購：黑 S*2',['黑'],['S','M'],pre,[]),'PREORDER');
+ assert.deepEqual(pre,[{color:'黑',size:'S',quantity:0,preOrder:2}]);
+});
 test('ALL reflects real numbered folders, source assets and incomplete data',()=>{
  const c=catalog(),dirs=fs.readdirSync(SOURCE_FOLDER).filter(f=>/^\d{3,}\s/.test(f)).filter(f=>!retiredProductNumbers.includes(String(parseInt(f)).padStart(3,'0'))).sort((a,b)=>parseInt(a)-parseInt(b));
  assert.deepEqual(Object.keys(c),['all']);assert.deepEqual(c.all.filter(p=>p.stockMode!=='manual').map(p=>p.sort),dirs.map(d=>parseInt(d)));

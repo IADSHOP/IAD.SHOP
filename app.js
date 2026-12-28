@@ -273,18 +273,39 @@ let modalRevision=0;
 function openModal(content,mode='info'){modalRevision++;const modal=$('#modal');modal.dataset.mode=mode;$('#modal-content').innerHTML=content;placeModal();if(!modal.open)modal.showModal();$('#modal-content').scrollTop=0;}
 function productStatus(p){
  if(p.stockMode==='manual'||!p.inventory.length)return '';
- const states=new Set(p.inventory.map(v=>OrderCore.fulfillment(p,v.color,v.size)?.type));
+ const states=new Set(Object.keys(OrderCore.fulfillmentTypes).filter(type=>p.inventory.some(v=>OrderCore.fulfillment(p,v.color,v.size,type))));
  return Object.keys(OrderCore.fulfillmentTypes).filter(v=>states.has(v)).map(v=>OrderCore.fulfillmentTypes[v].label.split('｜')[0]).join(' / ')||'SOLD OUT';
 }
 function chosenStatus(p,s){
  if(p.stockMode==='manual'||!s.color||!s.size)return '';
- const v=OrderCore.fulfillment(p,s.color,s.size);
+ const v=OrderCore.fulfillment(p,s.color,s.size,s.fulfillmentType);
  return v?v.label+' · '+v.eta:'此規格已售完或待確認';
 }
 function refreshChosen(p,s){document.querySelectorAll('[data-sku-status]').forEach(el=>el.textContent=chosenStatus(p,s));}
-function optionAvailable(p,field,value){return p.inventory.some(v=>v[field]===value&&OrderCore.availableUnits(p,v.color,v.size)>0);}
-function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
-function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p=current();const facts=[['DESCRIPTION',p.description],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
+function syncSelection(p,s,priority='color'){
+ if(p.stockMode==='manual')return;
+ const modes=OrderCore.supplyOptions(p);
+ if(!modes.length)delete s.fulfillmentType;
+ else if(!modes.includes(s.fulfillmentType))s.fulfillmentType=modes.find(mode=>p.inventory.some(v=>OrderCore.availableUnits(p,v.color,v.size,mode)))||modes[0];
+ const variants=p.inventory.filter(v=>OrderCore.availableUnits(p,v.color,v.size,s.fulfillmentType)>0);
+ const other=priority==='color'?'size':'color';
+ if(s[priority]&&!variants.some(v=>v[priority]===s[priority]))s[priority]='';
+ if(s[other]&&!variants.some(v=>(!s[priority]||v[priority]===s[priority])&&v[other]===s[other]))s[other]='';
+ for(const [field,values] of [['color',p.colors],['size',p.sizes]]){
+  if(values.length===1&&variants.some(v=>v[field]===values[0]))s[field]=values[0];
+ }
+ s.qty=Math.min(s.qty||1,Math.max(1,OrderCore.availableUnits(p,s.color,s.size,s.fulfillmentType)));
+}
+function supplyMarkup(p,s){
+ const modes=OrderCore.supplyOptions(p);
+ if(!modes.length)return '';
+ return `<section class="info-options" data-supply-options><div class="option-buttons" role="group" aria-label="供貨方式">${modes.map(type=>`<button type="button" class="choice" data-supply="${type}" aria-pressed="${s.fulfillmentType===type}">${OrderCore.fulfillmentTypes[type].label.split('｜')[1]}</button>`).join('')}</div></section>`;
+}
+function optionAvailable(p,s,field,value){
+ return p.inventory.some(v=>v[field]===value&&(field!=='size'||!s.color||v.color===s.color)&&OrderCore.availableUnits(p,v.color,v.size,s.fulfillmentType)>0);
+}
+function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,s,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
+function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p=current();syncSelection(p,selection());const facts=[['DESCRIPTION',p.description],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
  const fixed=IAD_SHOP_INFO;
  facts.push([fixed.shippingHeading,fixed.shippingNotice+"\n\n"+Object.values(OrderCore.fulfillmentTypes).map(v=>v.label.split("｜")[1]+"商品｜"+v.eta).join("\n")+"\n\n出貨時間皆自付款完成後起算，不含例假日及國定假日。"]);
  facts.push(p.kind==='lucky-bag'?['福袋購物須知',fixed.luckyBagNotice]:[fixed.productHeading,fixed.productNotice]);
@@ -292,8 +313,30 @@ function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p
  window.IADMemberUI?.productFeedback(p.id,$('#modal-content .info-editorial'));
 }
 function preferenceMarkup(p,s){const options=Object.entries(p.preferenceOptions||{});if(p.kind!=="lucky-bag"||!options.length)return "";return options.map(([key,values])=>`<label class="preference-field">${key==="colorTone"?"色系偏好":"版型偏好"}<select data-preference="${esc(key)}">${values.map(v=>`<option ${s.preferences?.[key]===v?"selected":""}>${esc(v)}</option>`).join("")}</select></label>`).join("")+'<p class="selection-note">色系與版型為選品偏好，不保證每件商品完全符合。</p>';}
-function optionOverlay(intent){purchaseIntent=intent;const p=current(),s=selection();s.qty=s.qty||1;openModal(`<div class="info-editorial option-editorial"><h2 id="modal-title">SELECT OPTION</h2><p class="option-product">${esc(p.name)} · ${money(p.salePrice||p.price)}</p>${optionsMarkup()}<p class="stock-note" data-sku-status>${esc(chosenStatus(p,s))}</p>${preferenceMarkup(p,s)}<section class="info-options"><h3>QUANTITY / 數量</h3><div class="option-quantity"><button data-option-qty="-1" aria-label="減少數量">−</button><span id="option-quantity">${s.qty}</span><button data-option-qty="1" aria-label="增加數量">+</button></div></section><button class="overlay-action" data-confirm>${intent==='buy'?'立即購買 →':'加入購物袋 →'}</button><p class="selection-note" role="status"></p></div>`,'options');}
-function select(field,value){const p=current(),s=selection();s[field]=value;s.qty=1;const other=field==='color'?'size':'color';if(s.color&&s.size&&!OrderCore.availableUnits(p,s.color,s.size))s[other]='';document.querySelectorAll('[data-color],[data-size]').forEach(b=>{const field=b.hasAttribute('data-color')?'color':'size',value=b.dataset[field],active=s[field]===value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);b.disabled=!optionAvailable(p,field,value);});refreshChosen(p,s);if($('#option-quantity'))$('#option-quantity').textContent='1';}
+function optionOverlay(intent){purchaseIntent=intent;const p=current(),s=selection();syncSelection(p,s);openModal(`<div class="info-editorial option-editorial"><h2 id="modal-title">SELECT OPTION</h2><p class="option-product">${esc(p.name)} · ${money(p.salePrice||p.price)}</p><div data-supply-host>${supplyMarkup(p,s)}</div>${optionsMarkup()}${preferenceMarkup(p,s)}<section class="info-options"><h3>QUANTITY / 數量</h3><div class="option-quantity"><button data-option-qty="-1" aria-label="減少數量">−</button><span id="option-quantity">${s.qty}</span><button data-option-qty="1" aria-label="增加數量">+</button></div></section><button class="overlay-action" data-confirm>${intent==='buy'?'立即購買 →':'加入購物袋 →'}</button><p class="selection-note" role="status"></p></div>`,'options');updateOptionControls(p,s);}
+function updateOptionControls(p,s){
+ const host=$('#modal-content');
+ host.querySelectorAll('[data-color],[data-size],[data-supply]').forEach(b=>{
+  const field=b.hasAttribute('data-color')?'color':b.hasAttribute('data-size')?'size':'fulfillmentType';
+  const value=field==='fulfillmentType'?b.dataset.supply:b.dataset[field],active=s[field]===value;
+  b.classList.toggle('selected',active);
+  b.setAttribute('aria-pressed',active);
+  if(field!=='fulfillmentType')b.disabled=!optionAvailable(p,s,field,value);
+ });
+ refreshChosen(p,s);
+ const qty=host.querySelector('#option-quantity');
+ if(!qty)return;
+ const stock=OrderCore.availableUnits(p,s.color,s.size,s.fulfillmentType);
+ qty.textContent=String(s.qty||1);
+ host.querySelector('[data-option-qty="-1"]').disabled=(s.qty||1)<=1;
+ host.querySelector('[data-option-qty="1"]').disabled=(s.qty||1)>=stock;
+ host.querySelector('[data-confirm]').disabled=!stock;
+}
+function select(field,value){
+ const p=current(),s=selection();s[field]=value;
+ syncSelection(p,s,field==='size'?'size':'color');
+ updateOptionControls(p,s);
+}
 let submittingPurchase=false;
 let purchaseRequest=0;
 async function add(intent,confirmed=false){
@@ -302,8 +345,8 @@ async function add(intent,confirmed=false){
  if(confirmed&&(!modal.open||modal.dataset.mode!=='options'||purchaseIntent!==intent))return;
  const request=++purchaseRequest,revision=modalRevision,routeRun=run;
  const stillCurrent=()=>request===purchaseRequest&&revision===modalRevision&&routeRun===run&&view==='browse'&&!switching&&current()===p&&modal.open===confirmed;
- const {color,size,qty=1}=selectionBefore;
- const oldOffer=OrderCore.fulfillment(p,color,size)?.type;
+ const {color,size,qty=1,fulfillmentType}=selectionBefore;
+ const oldOffer=OrderCore.fulfillment(p,color,size,fulfillmentType)?.type;
  if(confirmed)submittingPurchase=true;
  try{
   await window.IADCommerce.refreshStock();
@@ -312,15 +355,16 @@ async function add(intent,confirmed=false){
    if(!p.purchasable){notify(p.availability==='sold-out'?'此商品已售完':'商品資料尚待確認，暫不開放購買');return;}
    optionOverlay(intent);return;
   }
-  if(color!==selectionBefore.color||size!==selectionBefore.size||qty!==(selectionBefore.qty||1))return;
+  if(color!==selectionBefore.color||size!==selectionBefore.size||qty!==(selectionBefore.qty||1)||fulfillmentType!==selectionBefore.fulfillmentType)return;
   if((p.colors.length&&!color)||(p.sizes.length&&!size))throw Error('請先選擇顏色與尺寸');
-  const offer=OrderCore.fulfillment(p,color,size);
+  const offer=OrderCore.fulfillment(p,color,size,fulfillmentType);
   if(oldOffer!==offer?.type)throw Error('此規格出貨狀態已更新，請確認顯示的交期後再操作。');
   const preferences=p.kind==='lucky-bag'?Object.fromEntries([...modal.querySelectorAll('[data-preference]')].map(el=>[el.dataset.preference,el.value])):null;
-  const itemKey=['all',p.id,color,size].join('|'),found=bag.find(v=>v.key===itemKey);
-  if((found?.qty||0)+qty>OrderCore.availableUnits(p,color,size))throw Error('此規格可購庫存不足，請調整數量');
+  const itemKey=JSON.stringify(['all',p.id,color,size,offer?.type]);
+  const found=bag.find(v=>v.season==='all'&&v.id===p.id&&v.color===color&&v.size===size&&(v.fulfillmentType||oldOffer)===offer?.type);
+  if((found?.qty||0)+qty>OrderCore.availableUnits(p,color,size,fulfillmentType))throw Error('此規格可購庫存不足，請調整數量');
   if(found){
-   if(found.fulfillmentType&&found.fulfillmentType!==offer?.type)throw Error('此規格出貨狀態已更新，請先移除原購物袋品項。');
+   if(offer)found.fulfillmentType=offer.type;
    if(preferences&&Object.keys(preferences).some(k=>preferences[k]!==found.preferences?.[k]))throw Error('同一規格的選品偏好不同，請先調整購物袋中的品項。');
    found.qty+=qty;
   }else{
@@ -331,12 +375,25 @@ async function add(intent,confirmed=false){
   else notify('已加入購物袋');
  }catch(e){
   if(!stillCurrent())return;
+  if(confirmed){syncSelection(p,selectionBefore);updateOptionControls(p,selectionBefore);}
   const note=modal.querySelector('.selection-note[role="status"]');
   if(note)note.textContent=e.message;else notify(e.message);
  }finally{if(confirmed)submittingPurchase=false;}
  function stillOnProduct(){return request===purchaseRequest&&revision===modalRevision&&routeRun===run&&view==='browse'&&!switching&&current()===p&&!modal.open;}
 }
-function refreshAvailability(){if(view!=='browse')return;const p=current();document.querySelectorAll('[data-add],[data-buy]').forEach(b=>b.disabled=!p.purchasable);if($('#modal').open&&['options','info'].includes($('#modal').dataset.mode)){const s=selection();refreshChosen(p,s);document.querySelectorAll('[data-color],[data-size]').forEach(b=>{const field=b.hasAttribute('data-color')?'color':'size';b.disabled=!optionAvailable(p,field,b.dataset[field],s);});}}
+function refreshAvailability(){
+ if(view!=='browse')return;
+ const p=current(),modal=$('#modal');
+ document.querySelectorAll('[data-add],[data-buy]').forEach(b=>b.disabled=!p.purchasable);
+ if(modal.open&&['options','info'].includes(modal.dataset.mode)&&!submittingPurchase){
+  const s=selection();
+  syncSelection(p,s);
+  const group=modal.querySelector('[data-supply-host]');
+  const modes=OrderCore.supplyOptions(p).join(',');
+  if(group&&[...group.querySelectorAll('[data-supply]')].map(b=>b.dataset.supply).join(',')!==modes)group.innerHTML=supplyMarkup(p,s);
+  updateOptionControls(p,s);
+ }
+}
 
 function showBag(){window.IADCommerce.showBag();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -348,10 +405,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
  if(b.hasAttribute('data-info'))info();
  if(b.hasAttribute('data-photo'))changePhoto(Number(b.dataset.photo));
+ if(b.hasAttribute('data-supply'))select('fulfillmentType',b.dataset.supply);
  if(b.hasAttribute('data-color'))select('color',b.dataset.color);
  if(b.hasAttribute('data-size'))select('size',b.dataset.size);
  if(b.hasAttribute('data-add'))add('add');if(b.hasAttribute('data-buy'))add('buy');
- if(b.hasAttribute('data-confirm')&&purchaseIntent)add(purchaseIntent,true);if(b.hasAttribute('data-option-qty')){const s=selection(),p=current(),stock=OrderCore.availableUnits(p,s.color,s.size),next=Math.max(1,(s.qty||1)+Number(b.dataset.optionQty));if(next<=Math.max(1,stock)){s.qty=next;$('#option-quantity').textContent=String(next);}}
+ if(b.hasAttribute('data-confirm')&&purchaseIntent)add(purchaseIntent,true);if(b.hasAttribute('data-option-qty')){const s=selection(),p=current(),stock=OrderCore.availableUnits(p,s.color,s.size,s.fulfillmentType),next=Math.max(1,(s.qty||1)+Number(b.dataset.optionQty));if(next<=Math.max(1,stock)){s.qty=next;updateOptionControls(p,s);}}
  if(b.hasAttribute('data-bag'))showBag();
  if(b.hasAttribute('data-remove')){bag.splice(Number(b.dataset.remove),1);updateBag();showBag();}
  if(b.hasAttribute('data-qty')){const item=bag[Number(b.dataset.qty)];item.qty=Math.max(1,item.qty+Number(b.dataset.delta));updateBag();showBag();}

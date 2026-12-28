@@ -36,13 +36,13 @@ function syncIadStock() {
       const no=String(p.number||p.id);
       const available=p.inventoryKnown?p.inventory.reduce((n,v)=>n+v.quantity,0):'';
       const onOrder=p.inventory.reduce((n,v)=>n+(v.onOrder||0),0),preOrder=p.inventory.reduce((n,v)=>n+(v.preOrder||0),0);
-      const status=p.stockMode==='manual'?'店家人工安排':!p.inventoryKnown?'庫存待確認':p.purchasable?[available>0?'現貨':'',onOrder>0?'預定':'',preOrder>0?'預購':''].filter(Boolean).join(' / '):available===0?'售罄':'暫停販售';
+      const status=p.stockMode==='manual'?'店家人工安排':!p.inventoryKnown?'庫存待確認':p.purchasable?[available>0?'現貨':'',onOrder>0?'預訂':'',preOrder>0?'預購':''].filter(Boolean).join(' / '):available===0?'售罄':'暫停販售';
       const reserved=p.inventory.reduce((n,v)=>[n[0]+(v.reserved?.physical||0),n[1]+(v.reserved?.onOrder||0),n[2]+(v.reserved?.preOrder||0)],[0,0,0]);
       stock.push([no,p.name,p.brand||'',p.salePrice||p.price||'',available,status,time,p.category||'',onOrder,preOrder,...reserved]);
       if (status==='售罄') sold.push([no,p.name,status,time]);
       for (const color of p.colors||[]) for (const size of p.sizes||[]) {
         const variant=p.inventory.find(v=>v.color===color&&v.size===size);
-        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':variant.quantity>0?'現貨':variant.onOrder>0?'預定':variant.preOrder>0?'預購':'售罄',time,variant?.onOrder!==undefined?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined?'是':'否',variant?.preOrder??'',variant?.reserved?.physical??'',variant?.reserved?.onOrder??'',variant?.reserved?.preOrder??'']);
+        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':[variant.quantity>0?'現貨':'',variant.onOrder>0?'預訂':'',variant.preOrder>0?'預購':''].filter(Boolean).join(' / ')||'售罄',time,variant?.onOrder!==undefined&&(!p.supplyMode||p.supplyMode==='STOCK_AND_ORDER')?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined&&(!p.supplyMode||p.supplyMode==='PREORDER')?'是':'否',variant?.preOrder??'',variant?.reserved?.physical??'',variant?.reserved?.onOrder??'',variant?.reserved?.preOrder??'']);
       }
     }
     for (const p of data.retired||[]) sold.push([String(p.number),p.name,'已售出／下架',time]);
