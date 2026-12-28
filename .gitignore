@@ -12,6 +12,7 @@ _site/
 # Source notes remain local; deploy only generated catalog and referenced images.
 商品資訊/**/*.txt
 商品資訊/**/product.json
+**/封存/
 官網重要資訊/
 
 # Staged QR bridge is published only after acceptance.

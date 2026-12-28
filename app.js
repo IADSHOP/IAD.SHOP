@@ -268,7 +268,10 @@ function bindWheel(el){
  },{passive:false});
 }
 
-function placeModal(){const r=$('#screen').getBoundingClientRect();Object.assign($('#modal').style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});}
+function placeModal(){
+ const r=$('#screen').getBoundingClientRect(),position={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};
+ for(const dialog of [$('#modal'),$('#size-guide')])Object.assign(dialog.style,position);
+}
 let modalRevision=0;
 function openModal(content,mode='info'){modalRevision++;const modal=$('#modal');modal.dataset.mode=mode;$('#modal-content').innerHTML=content;placeModal();if(!modal.open)modal.showModal();$('#modal-content').scrollTop=0;}
 function productStatus(p){
@@ -276,12 +279,6 @@ function productStatus(p){
  const states=new Set(Object.keys(OrderCore.fulfillmentTypes).filter(type=>p.inventory.some(v=>OrderCore.fulfillment(p,v.color,v.size,type))));
  return Object.keys(OrderCore.fulfillmentTypes).filter(v=>states.has(v)).map(v=>OrderCore.fulfillmentTypes[v].label.split('｜')[0]).join(' / ')||'SOLD OUT';
 }
-function chosenStatus(p,s){
- if(p.stockMode==='manual'||!s.color||!s.size)return '';
- const v=OrderCore.fulfillment(p,s.color,s.size,s.fulfillmentType);
- return v?v.label+' · '+v.eta:'此規格已售完或待確認';
-}
-function refreshChosen(p,s){document.querySelectorAll('[data-sku-status]').forEach(el=>el.textContent=chosenStatus(p,s));}
 function syncSelection(p,s,priority='color'){
  if(p.stockMode==='manual')return;
  const modes=OrderCore.supplyOptions(p);
@@ -304,16 +301,42 @@ function supplyMarkup(p,s){
 function optionAvailable(p,s,field,value){
  return p.inventory.some(v=>v[field]===value&&(field!=='size'||!s.color||v.color===s.color)&&OrderCore.availableUnits(p,v.color,v.size,s.fulfillmentType)>0);
 }
-function optionsMarkup(requiredOnly=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items])=>requiredOnly?items.length>1:items.length).map(([label,items,field])=>`<section class="info-options"><h3>${label}</h3><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,s,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
-function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p=current();syncSelection(p,selection());const facts=[['DESCRIPTION',p.description],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['SIZE GUIDE',p.sizeGuide||p.sizeInfo],['FIT',p.fit],['FIT REPORT',p.fitReport||p.tryOn],['MATERIAL',p.material],['DELIVERY',p.delivery||p.shipping]].filter(([,v])=>v);
+function optionsMarkup(guide=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items,field])=>items.length||guide&&field==='size').map(([label,items,field])=>`<section class="info-options"><div class="option-heading"><h3>${label}</h3>${guide&&field==='size'?'<button type="button" class="guide-link" data-size-guide>ⓘ SIZE GUIDE</button>':''}</div><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,s,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
+function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p=current();syncSelection(p,selection());const facts=[['DESCRIPTION',p.description],['MATERIAL',p.material],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['FIT',p.fit],['DELIVERY',p.delivery||p.shipping],['NOTES',p.notes]].filter(([,v])=>v);
  const fixed=IAD_SHOP_INFO;
  facts.push([fixed.shippingHeading,fixed.shippingNotice+"\n\n"+Object.values(OrderCore.fulfillmentTypes).map(v=>v.label.split("｜")[1]+"商品｜"+v.eta).join("\n")+"\n\n出貨時間皆自付款完成後起算，不含例假日及國定假日。"]);
  facts.push(p.kind==='lucky-bag'?['福袋購物須知',fixed.luckyBagNotice]:[fixed.productHeading,fixed.productNotice]);
- openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(p.name)}</h2><div class="info-price">${productPrices(p)}</div>${optionsMarkup()}<p class="stock-note" data-sku-status>${esc(chosenStatus(p,selection()))}</p>${!p.purchasable?'<p class="stock-note">商品資料尚待確認，暫不開放購買。</p>':''}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);
+ openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(p.name)}</h2><div class="info-price">${productPrices(p)}</div>${purchaseMarkup(p,selection(),guideSections(p).length>0)}<div class="info-actions"><button class="overlay-action" data-info-purchase="add">加入購物袋</button><button class="overlay-action" data-info-purchase="buy">立即購買 →</button></div><p class="selection-note" role="status"></p>${!p.purchasable?'<p class="stock-note">商品資料尚待確認，暫不開放購買。</p>':''}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);
+ updateOptionControls(p,selection());
  window.IADMemberUI?.productFeedback(p.id,$('#modal-content .info-editorial'));
 }
 function preferenceMarkup(p,s){const options=Object.entries(p.preferenceOptions||{});if(p.kind!=="lucky-bag"||!options.length)return "";return options.map(([key,values])=>`<label class="preference-field">${key==="colorTone"?"色系偏好":"版型偏好"}<select data-preference="${esc(key)}">${values.map(v=>`<option ${s.preferences?.[key]===v?"selected":""}>${esc(v)}</option>`).join("")}</select></label>`).join("")+'<p class="selection-note">色系與版型為選品偏好，不保證每件商品完全符合。</p>';}
-function optionOverlay(intent){purchaseIntent=intent;const p=current(),s=selection();syncSelection(p,s);openModal(`<div class="info-editorial option-editorial"><h2 id="modal-title">SELECT OPTION</h2><p class="option-product">${esc(p.name)} · ${money(p.salePrice||p.price)}</p><div data-supply-host>${supplyMarkup(p,s)}</div>${optionsMarkup()}${preferenceMarkup(p,s)}<section class="info-options"><h3>QUANTITY / 數量</h3><div class="option-quantity"><button data-option-qty="-1" aria-label="減少數量">−</button><span id="option-quantity">${s.qty}</span><button data-option-qty="1" aria-label="增加數量">+</button></div></section><button class="overlay-action" data-confirm>${intent==='buy'?'立即購買 →':'加入購物袋 →'}</button><p class="selection-note" role="status"></p></div>`,'options');updateOptionControls(p,s);}
+function guideSections(p){
+ return [
+  {label:'SIZE CHART｜尺寸表',text:p.sizeGuide||p.sizeInfo,images:p.sizeGuideImages||[]},
+  {label:'FIT REPORT｜實穿報告',text:p.fitReport||p.tryOn,images:p.fitReportImages||[]}
+ ].filter(section=>section.text||section.images.length);
+}
+function openSizeGuide(){
+ const guide=$('#size-guide'),body=$('#size-guide-content');
+ body.innerHTML='<h2 id="size-guide-title">SIZE GUIDE</h2>'+guideSections(current()).map(section=>`<section class="info-section"><h3>${section.label}</h3>${section.text?`<p>${esc(section.text)}</p>`:''}${section.images.map((image,index)=>`<div class="guide-image"><button type="button" data-guide-zoom aria-pressed="false" aria-label="放大${section.label}圖片 ${index+1}"><img src="${esc(image)}" alt="${section.label} ${index+1}"></button></div>`).join('')}</section>`).join('');
+ placeModal();
+ guide.showModal();
+ body.scrollTop=0;
+}
+function quantityMarkup(){
+ return '<section class="info-options"><h3>QUANTITY / 數量</h3><div class="option-quantity"><button data-option-qty="-1" aria-label="減少數量">−</button><span id="option-quantity"></span><button data-option-qty="1" aria-label="增加數量">+</button></div></section>';
+}
+function purchaseMarkup(p,s,guide=false){
+ return `<div data-supply-host>${supplyMarkup(p,s)}</div>${optionsMarkup(guide)}${preferenceMarkup(p,s)}${quantityMarkup()}`;
+}
+function optionOverlay(intent){
+ purchaseIntent=intent;
+ const p=current(),s=selection();
+ syncSelection(p,s);
+ openModal(`<div class="info-editorial option-editorial"><h2 id="modal-title">SELECT OPTION</h2><p class="option-product">${esc(p.name)} · ${money(p.salePrice||p.price)}</p>${purchaseMarkup(p,s)}<button class="overlay-action" data-confirm>${intent==='buy'?'立即購買 →':'加入購物袋 →'}</button><p class="selection-note" role="status"></p></div>`,'options');
+ updateOptionControls(p,s);
+}
 function updateOptionControls(p,s){
  const host=$('#modal-content');
  host.querySelectorAll('[data-color],[data-size],[data-supply]').forEach(b=>{
@@ -323,14 +346,13 @@ function updateOptionControls(p,s){
   b.setAttribute('aria-pressed',active);
   if(field!=='fulfillmentType')b.disabled=!optionAvailable(p,s,field,value);
  });
- refreshChosen(p,s);
  const qty=host.querySelector('#option-quantity');
  if(!qty)return;
  const stock=OrderCore.availableUnits(p,s.color,s.size,s.fulfillmentType);
  qty.textContent=String(s.qty||1);
  host.querySelector('[data-option-qty="-1"]').disabled=(s.qty||1)<=1;
  host.querySelector('[data-option-qty="1"]').disabled=(s.qty||1)>=stock;
- host.querySelector('[data-confirm]').disabled=!stock;
+ host.querySelectorAll('[data-confirm],[data-info-purchase]').forEach(b=>b.disabled=!stock);
 }
 function select(field,value){
  const p=current(),s=selection();s[field]=value;
@@ -342,7 +364,7 @@ let purchaseRequest=0;
 async function add(intent,confirmed=false){
  if(view!=='browse'||switching||submittingPurchase)return;
  const modal=$('#modal'),p=current(),selectionBefore=selection();
- if(confirmed&&(!modal.open||modal.dataset.mode!=='options'||purchaseIntent!==intent))return;
+ if(confirmed&&(!modal.open||!(modal.dataset.mode==='info'||modal.dataset.mode==='options'&&purchaseIntent===intent)))return;
  const request=++purchaseRequest,revision=modalRevision,routeRun=run;
  const stillCurrent=()=>request===purchaseRequest&&revision===modalRevision&&routeRun===run&&view==='browse'&&!switching&&current()===p&&modal.open===confirmed;
  const {color,size,qty=1,fulfillmentType}=selectionBefore;
@@ -370,7 +392,11 @@ async function add(intent,confirmed=false){
   }else{
    bag.push({...(preferences?{preferences}:{}),fulfillmentType:offer?.type,key:itemKey,id:p.id,season:'all',name:p.name,color,size,qty,price:Number(p.salePrice||p.price),image:productImage(p)});
   }
-  updateBag();purchaseIntent=null;modal.close();
+  updateBag();purchaseIntent=null;
+  if(intent==='add'&&modal.dataset.mode==='info'){
+   modal.querySelector('.selection-note[role="status"]').textContent='已加入購物袋';return;
+  }
+  modal.close();
   if(intent==='buy')void window.IADCommerce.startCheckout(stillOnProduct);
   else notify('已加入購物袋');
  }catch(e){
@@ -404,6 +430,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.hasAttribute('data-jump')){index=Number(b.dataset.jump);go(route());}
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
  if(b.hasAttribute('data-info'))info();
+ if(b.hasAttribute('data-size-guide'))openSizeGuide();
+ if(b.hasAttribute('data-guide-zoom'))b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+ if(b.hasAttribute('data-info-purchase'))add(b.dataset.infoPurchase,true);
  if(b.hasAttribute('data-photo'))changePhoto(Number(b.dataset.photo));
  if(b.hasAttribute('data-supply'))select('fulfillmentType',b.dataset.supply);
  if(b.hasAttribute('data-color'))select('color',b.dataset.color);
@@ -430,7 +459,9 @@ document.addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}
  if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowDown'?1:-1);}
 });
-$('#modal').addEventListener('close',()=>{if(!$('#modal').open)purchaseIntent=null;});
+$('#modal').addEventListener('close',()=>{if(!$('#modal').open){purchaseIntent=null;if($('#size-guide').open)$('#size-guide').close();}});
+$('#size-guide').addEventListener('close',()=>$('#modal [data-size-guide]')?.focus({preventScroll:true}));
+$('#modal').addEventListener('change',e=>{if(e.target.matches('[data-preference]')){const s=selection();(s.preferences??={})[e.target.dataset.preference]=e.target.value;}});
 window.addEventListener('resize',()=>{if($('#modal').open)placeModal();if(view==='browse')fitProductImage();placeUtility();});
 window.visualViewport?.addEventListener('resize',()=>{if($('#modal').open)placeModal();});
 window.addEventListener('popstate',applyRoute);window.addEventListener('hashchange',applyRoute);

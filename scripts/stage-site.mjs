@@ -16,8 +16,8 @@ if(menuImage&&!menuImage.startsWith('https://')){
  if(!/^assets\/menu\/[a-z0-9 _-]+\.(png|jpe?g|webp|avif)$/i.test(file))throw Error('Campaign image must be a supported file in assets/menu/ or an HTTPS URL');
  files.add(file);
 }
-for(const p of context.window.CATALOG.all)for(const file of [...p.images,p.coverImage,p.cutoutImage].filter(Boolean))files.add(decodeURIComponent(file).replace(/^\.\//,''));
-for(const file of files){const source=path.resolve(root,file);if(!source.startsWith(root+path.sep))throw Error('Invalid public asset');const dest=path.join(target,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(source,dest);}
+for(const p of context.window.CATALOG.all)for(const file of [...p.images,p.coverImage,p.cutoutImage,...(p.sizeGuideImages||[]),...(p.fitReportImages||[])].filter(Boolean))files.add(decodeURIComponent(file).replace(/^\.\//,''));
+for(const file of files){if(file.split(/[/\\]/).includes('封存'))throw Error('Archived asset cannot be deployed');const original=path.resolve(root,file);const source=fs.existsSync(original)?original:path.resolve(process.env.IAD_PENDING_ASSETS||root,file.replace(/^商品資訊\//,""));if(!source.startsWith(root+path.sep))throw Error('Invalid public asset');const actual=fs.realpathSync(source);if(!actual.startsWith(root+path.sep)||actual.split(path.sep).includes('封存'))throw Error('Archived or external asset cannot be deployed');const dest=path.join(target,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(source,dest);}
 console.log('Pages staged:',files.size,'public files; original videos, source notes, secrets and server excluded.');
 
 if(process.argv.includes('--storefront'))fs.appendFileSync(path.join(target,'checkout-config.js'),`\nwindow.IAD_CHECKOUT_CONFIG=Object.freeze({...window.IAD_CHECKOUT_CONFIG,orderApiUrl:location.origin+'/orders'});\n`);

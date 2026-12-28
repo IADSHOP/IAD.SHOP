@@ -50,6 +50,7 @@ const server=http.createServer(async(req,res)=>{try{
  }
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
  const relative=url==='/'||/^\/(collections|menu|my-iad|order-tracking|shopping-info|reviews)(?:\/|$)/.test(url)?'index.html':url.replace(/^\//,'');
+ if(relative.split(/[/\\]/).includes('封存')){res.writeHead(404).end();return;}
  const file=path.resolve(siteRoot,relative),asset=/^(商品資訊|首頁影片|assets)[/\\]/.test(relative)&&/\.(jpe?g|png|webp|avif|mp4|svg)$/i.test(relative);
  if(!file.startsWith(siteRoot+path.sep)||(!publicFiles.has(relative)&&!asset)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  const size=fs.statSync(file).size;let start=0,end=size-1,status=200;

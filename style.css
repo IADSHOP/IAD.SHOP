@@ -132,3 +132,20 @@ body[data-view=browse] .site-utility{background:var(--paper);padding:0 5px}body[
 .type-navigation a[aria-current]{font-weight:700}
 .type-navigation a[aria-current] span::after{content:" ✓"}
 .type-navigation small{font-size:10px;color:var(--muted);letter-spacing:0;white-space:nowrap}
+dialog[data-mode=info],#size-guide{background:#f6f5ef;color:#30362d;backdrop-filter:none}
+dialog[data-mode=info] .close,#size-guide .close{color:#30362d}
+dialog[data-mode=info] .choice.selected{border-bottom-color:#30362d}
+.info-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.info-actions .overlay-action{min-height:44px;background:#30362d;color:#fff}
+.info-actions .overlay-action:first-child{background:transparent;color:inherit;border:1px solid #30362d}
+.info-actions button:disabled,.option-quantity button:disabled{opacity:.4}
+.option-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.option-heading h3{margin:0}
+.guide-link{min-height:44px;font-size:10px;letter-spacing:.08em;padding:0 2px}
+#size-guide::backdrop{background:#30362d22}
+#size-guide-content{height:100%;overflow:auto;overscroll-behavior:contain;padding:65px 24px max(30px,env(safe-area-inset-bottom))}
+#size-guide-content h2{font-size:24px;font-weight:500;margin:0 0 30px}
+.guide-image{overflow:auto;margin:12px 0}
+.guide-image button{display:block;width:100%;cursor:zoom-in;text-align:left}
+.guide-image button[aria-pressed=true]{width:max(100%, min(200%, 1100px));cursor:zoom-out}
+.guide-image img{display:block;width:100%;height:auto}
