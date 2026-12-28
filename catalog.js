@@ -68,7 +68,8 @@ window.CATALOG = {
       "missingOptional": [
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "id": "iad-002",
@@ -153,7 +154,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-003",
@@ -239,7 +241,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-004",
@@ -303,7 +306,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-005",
@@ -366,7 +370,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-006",
@@ -431,7 +436,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-009",
@@ -496,7 +502,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "headwear"
     },
     {
       "id": "iad-010",
@@ -567,7 +574,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "accessories"
     },
     {
       "id": "iad-012",
@@ -633,7 +641,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "footwear"
     },
     {
       "category": "外套",
@@ -710,7 +719,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "outerwear"
     },
     {
       "category": "背心",
@@ -783,7 +793,8 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "短袖襯衫",
@@ -880,7 +891,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "長袖上衣",
@@ -948,7 +960,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "短袖襯衫",
@@ -1031,7 +1044,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "長袖上衣",
@@ -1167,7 +1181,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "短袖襯衫",
@@ -1265,7 +1280,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "針織上衣",
@@ -1404,7 +1420,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "category": "連帽上衣",
@@ -1495,7 +1512,8 @@ window.CATALOG = {
         "材質",
         "版型",
         "備貨／配送說明"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "number": "901",

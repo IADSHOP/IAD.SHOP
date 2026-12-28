@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {luckyBagOffers,makeManualLuckyBag} from '../server/lucky-bag-offers.mjs';
+import '../collection-config.js';
 export const SOURCE_FOLDER='商品資訊';
 export function normalizeOptions(value){
  const values=Array.isArray(value)?value:[String(value??'')];
@@ -23,10 +24,11 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false,onlyNum
   const notes=entries.filter(f=>/\.txt$/i.test(f)).sort(natural);
   let raw=notes.map(f=>fs.readFileSync(path.join(base,f),'utf8').replace(/^\uFEFF/,'').replace(/\r/g,'')).join('\n\n');
   const meta=entries.includes('product.json')?JSON.parse(fs.readFileSync(path.join(base,'product.json'),'utf8').replace(/^\uFEFF/,'')):{};
+  const explicitType=raw.match(/^\s*(?:商品大分類|商品分類|大分類|分類)\s*[：:]\s*(\S[^\n]*)/m)?.[1]?.trim();
   if(meta.normalizedText)raw=meta.normalizedText;
   const lines=raw.split('\n').map(s=>s.trim());
   const line=key=>{const v=lines.find(s=>s.startsWith(key)&&/^[：:\s$]/.test(s.slice(key.length)));return v?v.slice(key.length).replace(/^[：:\s]+/,'').trim():'';};
-  const heading=/^(商品名稱|中文名稱|英文名稱|品牌|顏色|尺寸|尺寸表|試穿報告|簡介|商品描述|材質|版型|出貨資訊|備貨資訊|庫存|內容補充)(?:[：:]|$|\s)/;
+  const heading=/^(商品名稱|中文名稱|英文名稱|商品大分類|商品分類|大分類|分類|品牌|顏色|尺寸|尺寸表|試穿報告|簡介|商品描述|材質|版型|出貨資訊|備貨資訊|庫存|內容補充)(?:[：:]|$|\s)/;
   const section=key=>{const start=lines.findIndex(s=>new RegExp('^'+key+'[：:]?$').test(s));if(start<0)return '';let end=start+1;while(end<lines.length&&!heading.test(lines[end]))end++;return lines.slice(start+1,end).join('\n').trim();};
   const price=keys=>{for(const key of keys){const value=line(key);if(!value||/美金|美元|USD|日[圓元]|JPY/i.test(value))continue;const match=value.match(/(?:NT\$?|\$)?\s*([\d,]+)(?:\s*元)?/);if(match){const n=Number(match[1].replaceAll(',',''));if(Number.isSafeInteger(n)&&n>0)return n;}}return null;};
   const name=line('商品名稱')||meta.name||lines.find(s=>s&&s!=='商品')||d.name.replace(/^\d+\s*/,''),nameZh=line('中文名稱')||d.name.replace(/^\d+\s*/,''),nameEn=line('英文名稱')||name;
@@ -80,7 +82,9 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false,onlyNum
    if(reservedOffer&&(salePrice||originalPrice)!==reservedOffer.price)missingRequired.push('確認福袋售價');
   }
   const purchasable=!missingRequired.length&&inventory.some(v=>v.quantity>0||v.onOrder>0||v.preOrder>0);
-  return {...(luckyBag?{kind:'lucky-bag',pieceCount:Number.isSafeInteger(meta.pieceCount)&&meta.pieceCount>0?meta.pieceCount:null,preferenceOptions:meta.preferenceOptions||{}}:{}),...(meta.category?{category:meta.category}:{}),id:reservedOffer?.slug||'iad-'+number,number,sort,season:'all',brand,name,nameZh,nameEn,price:originalPrice,salePrice,referencePrice,discountPercent:originalPrice&&salePrice&&salePrice<originalPrice?Math.round((1-salePrice/originalPrice)*100):null,colors,sizes,inventory,stockCount:inventory.length?inventory.reduce((n,v)=>n+v.quantity,0):null,unknownVariants,purchasable,missingRequired,warnings,description,material,fit,delivery,sizeGuide,sizeInfo:sizeGuide,fitReport,tryOn:fitReport,condition:lines.includes('全新品')?'全新品':'',images:files.map(asset),coverImage:files.length?asset(meta.coverImage||files[0]):null,cutoutImage:meta.cutoutImage?asset(meta.cutoutImage):null,source:[SOURCE_FOLDER,d.name].join('/'),sourceFiles:notes,legacyIds:[...new Set([...(aliases[sort]||[]),...(meta.id?[meta.id]:[])])],missingOptional:[!description&&'商品介紹',!material&&'材質',!sizeGuide&&'尺寸表',!fit&&'版型',!fitReport&&'試穿資訊',!delivery&&'備貨／配送說明'].filter(Boolean)};
+  const productType=globalThis.IAD_COLLECTIONS.resolveProductType({kind:meta.kind,category:meta.category,name,nameZh,nameEn,description},explicitType||line('商品大分類')||line('商品分類')||line('大分類')||line('分類'));
+  if(!luckyBag&&!productType)warnings.push('商品大分類待確認');
+  return {...(luckyBag?{kind:'lucky-bag',pieceCount:Number.isSafeInteger(meta.pieceCount)&&meta.pieceCount>0?meta.pieceCount:null,preferenceOptions:meta.preferenceOptions||{}}:{}),...(meta.category?{category:meta.category}:{}),...(!luckyBag?{productType}:{}),id:reservedOffer?.slug||'iad-'+number,number,sort,season:'all',brand,name,nameZh,nameEn,price:originalPrice,salePrice,referencePrice,discountPercent:originalPrice&&salePrice&&salePrice<originalPrice?Math.round((1-salePrice/originalPrice)*100):null,colors,sizes,inventory,stockCount:inventory.length?inventory.reduce((n,v)=>n+v.quantity,0):null,unknownVariants,purchasable,missingRequired,warnings,description,material,fit,delivery,sizeGuide,sizeInfo:sizeGuide,fitReport,tryOn:fitReport,condition:lines.includes('全新品')?'全新品':'',images:files.map(asset),coverImage:files.length?asset(meta.coverImage||files[0]):null,cutoutImage:meta.cutoutImage?asset(meta.cutoutImage):null,source:[SOURCE_FOLDER,d.name].join('/'),sourceFiles:notes,legacyIds:[...new Set([...(aliases[sort]||[]),...(meta.id?[meta.id]:[])])],missingOptional:[!description&&'商品介紹',!material&&'材質',!sizeGuide&&'尺寸表',!fit&&'版型',!fitReport&&'試穿資訊',!delivery&&'備貨／配送說明'].filter(Boolean)};
  });
  const launchBags=includeLaunchBags?luckyBagOffers.filter(offer=>!used.has(Number(offer.number))).map(makeManualLuckyBag):[];
  return {all:[...products,...launchBags].sort((a,b)=>a.sort-b.sort)};
@@ -89,7 +93,7 @@ export function catalogAudit(catalog){
  const sourceProducts=catalog.all.filter(p=>p.source);
  const missingNumbers=Array.from({length:Math.max(0,...sourceProducts.filter(p=>!luckyBagOffers.some(offer=>offer.number===p.number)).map(p=>p.sort))},(_,i)=>i+1)
   .filter(n=>!sourceProducts.some(p=>p.sort===n)).map(n=>String(n).padStart(3,'0'));
- return {source:SOURCE_FOLDER,count:catalog.all.length,missingNumbers,products:catalog.all.map(p=>({number:p.number,name:p.name,brand:p.brand,source:p.source,sourceFiles:p.sourceFiles,images:p.images.length,coverImage:p.coverImage,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,purchasable:p.purchasable,missingRequired:p.missingRequired,missingOptional:p.missingOptional,warnings:p.warnings}))};
+ return {source:SOURCE_FOLDER,count:catalog.all.length,missingNumbers,products:catalog.all.map(p=>({number:p.number,name:p.name,brand:p.brand,productType:p.productType,source:p.source,sourceFiles:p.sourceFiles,images:p.images.length,coverImage:p.coverImage,price:p.price,salePrice:p.salePrice,colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,purchasable:p.purchasable,missingRequired:p.missingRequired,missingOptional:p.missingOptional,warnings:p.warnings}))};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const catalog=buildCatalog(process.cwd(),{includeLaunchBags:true});fs.writeFileSync('catalog.js','window.CATALOG = '+JSON.stringify(catalog,null,2)+';\n');fs.writeFileSync('catalog-audit.json',JSON.stringify(catalogAudit(catalog),null,2)+'\n');console.log('ALL catalog:',catalog.all.length,'products; purchase-ready:',catalog.all.filter(p=>p.purchasable).length);

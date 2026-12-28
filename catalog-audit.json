@@ -41,7 +41,8 @@
       ],
       "warnings": [
         "部分規格庫存未提供，該規格停用購買"
-      ]
+      ],
+      "productType": "tops"
     },
     {
       "number": "002",
@@ -95,7 +96,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "003",
@@ -149,7 +151,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "004",
@@ -186,7 +189,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "005",
@@ -223,7 +227,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "006",
@@ -260,7 +265,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "009",
@@ -297,7 +303,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "headwear"
     },
     {
       "number": "010",
@@ -330,7 +337,8 @@
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序",
         "部分規格庫存未提供，該規格停用購買"
-      ]
+      ],
+      "productType": "accessories"
     },
     {
       "number": "012",
@@ -368,7 +376,8 @@
       ],
       "warnings": [
         "圖片檔名未統一編號，目前依既有 metadata 或檔名自然順序；請確認主圖與順序"
-      ]
+      ],
+      "productType": "footwear"
     },
     {
       "number": "013",
@@ -415,7 +424,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "outerwear"
     },
     {
       "number": "014",
@@ -458,7 +468,8 @@
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "015",
@@ -526,7 +537,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "016",
@@ -566,7 +578,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "017",
@@ -621,7 +634,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "018",
@@ -727,7 +741,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "019",
@@ -795,7 +810,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "020",
@@ -905,7 +921,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "021",
@@ -967,7 +984,8 @@
         "版型",
         "備貨／配送說明"
       ],
-      "warnings": []
+      "warnings": [],
+      "productType": "tops"
     },
     {
       "number": "901",
