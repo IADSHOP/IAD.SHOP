@@ -20,7 +20,7 @@ globalThis.IAD_COLLECTIONS = (()=>{
  const assignments={}; // Example after owner approval: 'iad-013':['year-end-sale']
  const menu={
   // Optional campaign artwork may use a hosted HTTPS URL or a file in assets/menu/.
-  campaign:{label:'YEAR-END SALE',subtitle:'年末福袋',background:'#c3c8ac',image:'',href:'collections/year-end-sale/'},
+  campaign:{label:'YEAR-END SALE',subtitle:'年末福袋',background:'#c3c8ac',image:'',href:'collections/year-end-sale/grid/'},
   categories:['all','stussy','iad-originals','selected-goods'],
   services:[
    {slug:'my-iad',label:'MY IAD',subtitle:'會員中心'},

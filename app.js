@@ -131,7 +131,7 @@ function render(){
 function emptyCollection(){return '<div class="empty-collection"><h2>目前沒有可選商品</h2><button data-collection="all" class="text-action">瀏覽全部商品 →</button></div>';}
 function applyRoute(){toggleTypeNavigation(false);run++;switching=false;photoSettlesAt=0;photoTransition?.cancel();wheelGesture.lastEvent=-Infinity;purchaseIntent=null;if($('#modal').open)$('#modal').close();$('#toast').classList.remove('show');const parts=location.hash.slice(1).split('/'),path=location.pathname.slice(basePath.length).split('/').filter(Boolean);let id='',grid=false,legacy=false;
  if(['all','summer','winter',...collections.definitions.map(d=>d.slug)].includes(parts[0])){collection=['summer','winter'].includes(parts[0])?'all':parts[0];try{id=decodeURIComponent(parts[1]||'');}catch{}grid=parts[2]==='grid';legacy=true;}
- else if(path[0]==='collections'&&collections.definitions.some(d=>d.slug===path[1])){collection=path[1];try{id=decodeURIComponent(path[3]||'');}catch{}grid=path[4]==='grid'||path[2]==='grid'||!id&&(collection==='year-end-sale'||collections.typeNavigation.some(d=>d.slug===collection&&d.slug!=='all'));}
+ else if(path[0]==='collections'&&collections.definitions.some(d=>d.slug===path[1])){collection=path[1];try{id=decodeURIComponent(path[3]||'');}catch{}grid=path[4]==='grid'||path[2]==='grid'||!id;}
  else if(path[0]==='menu'){view='home';showGate();queueMicrotask(showMenu);return;}
  else if(['my-iad','order-tracking','shopping-info','reviews'].includes(path[0])){view='home';showGate();(window.IADCommerce?document.dispatchEvent(new CustomEvent('iad:service',{detail:path[0]})):window.addEventListener('iad:commerce-ready',()=>document.dispatchEvent(new CustomEvent('iad:service',{detail:path[0]})),{once:true}));return;}
  else{view='home';showGate();return;}
@@ -155,7 +155,7 @@ function showMenu(){
  const campaignLink=`<a class="menu-campaign" href="${esc(destination.href)}" ${destination.origin===location.origin?'data-menu-route':''} style="--campaign-background:${background}">${campaignImage}<span class="menu-campaign-copy">${bilingual(campaign.label,campaign.subtitle)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>`;
  const categoryLinks=categories.map(slug=>{
   const category=collections.definitions.find(item=>item.slug===slug);
-  return `<a href="${basePath}collections/${slug}/" data-menu-route>${bilingual(category.label,slug==='all'?'所有商品':'')}</a>`;
+  return `<a href="${basePath}collections/${slug}/grid/" data-menu-route>${bilingual(category.label,slug==='all'?'所有商品':'')}</a>`;
  }).join('');
  const serviceLinks=services.filter(item=>!item.hidden).map(item=>`<a href="${basePath}${item.slug}/" data-menu-route>${bilingual(item.label,item.subtitle)}</a>`).join('');
  openModal(`<nav class="menu-panel" aria-labelledby="modal-title"><h2 id="modal-title">MENU</h2>${campaignLink}<div class="menu-group">${categoryLinks}</div><div class="menu-group menu-services">${serviceLinks}</div><a class="menu-home" href="${basePath}" data-menu-route>返回首頁</a></nav>`,'menu');
@@ -473,9 +473,9 @@ function showSearch(saved={query:'',scroll:0}){
 }
 function showBag(){window.IADCommerce.showBag();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.hasAttribute('data-explore')){collection=collections.defaultCollection;index=0;go(basePath+'collections/'+collection+'/');}
+ if(b.hasAttribute('data-explore')){collection=collections.defaultCollection;index=0;go(route());}
  if(b.hasAttribute('data-back'))go(basePath);
- if(b.hasAttribute('data-menu'))showMenu();if(b.hasAttribute('data-collection'))go(basePath+'collections/'+b.dataset.collection+'/');
+ if(b.hasAttribute('data-menu'))showMenu();if(b.hasAttribute('data-collection'))go(basePath+'collections/'+b.dataset.collection+'/grid/');
  if(b.hasAttribute('data-overview'))toggleTypeNavigation(typeNavigation.hidden);
  if(b.hasAttribute('data-jump')){index=Number(b.dataset.jump);go(route());}
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
