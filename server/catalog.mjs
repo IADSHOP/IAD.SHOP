@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "657122e5436c62165efe";
+export const CATALOG_VERSION = "68868e6b4bcece40ed10";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1225,61 +1225,291 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
-    "stockMode": "manual",
-    "id": "iad-lucky-bag-599",
-    "number": "901",
+    "stockMode": "bag-quota",
+    "id": "lucky-bag-2027-lv01",
+    "number": "904",
     "brand": "IAD",
     "season": "all",
-    "name": "IAD LUCKY BAG",
-    "price": 599,
+    "name": "2027 LUCKY BAG — LV.01",
+    "price": 699,
     "salePrice": null,
     "colors": [],
-    "sizes": [],
-    "inventory": [],
-    "purchasable": true,
-    "images": [
-      "./assets/menu/lucky-bag.svg"
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "F"
     ],
-    "coverImage": "./assets/menu/lucky-bag.svg"
+    "inventory": [
+      {
+        "color": "",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XXL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "F",
+        "quantity": 0
+      }
+    ],
+    "purchasable": false,
+    "images": [
+      "./assets/menu/lucky-bag-2027-01.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag-2027-01.svg"
   },
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
-    "stockMode": "manual",
-    "id": "iad-lucky-bag-888",
-    "number": "902",
+    "stockMode": "bag-quota",
+    "id": "lucky-bag-2027-lv02",
+    "number": "905",
     "brand": "IAD",
     "season": "all",
-    "name": "IAD LUCKY BAG",
-    "price": 888,
+    "name": "2027 LUCKY BAG — LV.02",
+    "price": 1888,
     "salePrice": null,
     "colors": [],
-    "sizes": [],
-    "inventory": [],
-    "purchasable": true,
-    "images": [
-      "./assets/menu/lucky-bag.svg"
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "F"
     ],
-    "coverImage": "./assets/menu/lucky-bag.svg"
+    "inventory": [
+      {
+        "color": "",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XXL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "F",
+        "quantity": 0
+      }
+    ],
+    "purchasable": false,
+    "images": [
+      "./assets/menu/lucky-bag-2027-02.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag-2027-02.svg"
   },
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
-    "stockMode": "manual",
-    "id": "stussy-lucky-bag-8888",
-    "number": "903",
-    "brand": "STÜSSY",
+    "stockMode": "bag-quota",
+    "id": "lucky-bag-2027-lv03",
+    "number": "906",
+    "brand": "IAD",
     "season": "all",
-    "name": "STÜSSY LUCKY BAG",
-    "price": 8888,
+    "name": "2027 LUCKY BAG — LV.03",
+    "price": 2980,
     "salePrice": null,
     "colors": [],
-    "sizes": [],
-    "inventory": [],
-    "purchasable": true,
-    "images": [
-      "./assets/menu/lucky-bag.svg"
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "F"
     ],
-    "coverImage": "./assets/menu/lucky-bag.svg"
+    "inventory": [
+      {
+        "color": "",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XXL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "F",
+        "quantity": 0
+      }
+    ],
+    "purchasable": false,
+    "images": [
+      "./assets/menu/lucky-bag-2027-03.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag-2027-03.svg"
+  },
+  {
+    "kind": "lucky-bag",
+    "preferenceOptions": {},
+    "stockMode": "bag-quota",
+    "id": "lucky-bag-2027-lv04",
+    "number": "907",
+    "brand": "IAD",
+    "season": "all",
+    "name": "2027 LUCKY BAG — LV.04",
+    "price": 6880,
+    "salePrice": null,
+    "colors": [],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XXL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "F",
+        "quantity": 0
+      }
+    ],
+    "purchasable": false,
+    "images": [
+      "./assets/menu/lucky-bag-2027-04.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag-2027-04.svg"
+  },
+  {
+    "kind": "lucky-bag",
+    "preferenceOptions": {},
+    "stockMode": "bag-quota",
+    "id": "lucky-bag-2027-lv05",
+    "number": "908",
+    "brand": "IAD",
+    "season": "all",
+    "name": "2027 LUCKY BAG — LV.05",
+    "price": 10000,
+    "salePrice": null,
+    "colors": [],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "",
+        "size": "S",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "M",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "L",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "XXL",
+        "quantity": 0
+      },
+      {
+        "color": "",
+        "size": "F",
+        "quantity": 0
+      }
+    ],
+    "purchasable": false,
+    "images": [
+      "./assets/menu/lucky-bag-2027-05.svg"
+    ],
+    "coverImage": "./assets/menu/lucky-bag-2027-05.svg"
   }
 ];

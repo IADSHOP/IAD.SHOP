@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import worker,{Orders} from '../server/worker.mjs';
 import siteWorker from '../server/site-worker.mjs';
 import {CATALOG_VERSION,PRODUCTS} from '../server/catalog.mjs';
-import {luckyBagOffers} from '../server/lucky-bag-offers.mjs';
+import {make2027Bags} from '../server/lucky-bag-offers.mjs';
 import {PREVIEW_BAGS,PREVIEW_CATALOG_VERSION} from '../server/preview-catalog.mjs';
 import '../collection-config.js';
 import vm from 'node:vm';
@@ -12,33 +12,18 @@ import fs from 'node:fs';
 const core=globalThis.OrderCore;
 function setup(){let time=Date.UTC(2026,11,25),alarm;const db=new DatabaseSync(':memory:'),ctx={storage:{sql:{exec(q,...args){const p=db.prepare(q);if(/^\s*(SELECT|PRAGMA)/i.test(q))return{toArray:()=>p.all(...args)};p.run(...args);return{toArray:()=>[]};}},transactionSync(f){db.exec('BEGIN');try{const r=f();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},async setAlarm(t){alarm=t;},async getAlarm(){return alarm;},async deleteAlarm(){alarm=null;}}};const products=[{id:'TEST-LUCKY',number:'099',season:'all',name:'TEST LUCKY BAG',kind:'lucky-bag',preferenceOptions:{colorTone:['深色系','無偏好'],fit:['寬鬆','無偏好']},price:599,colors:['隨機選品'],sizes:['L'],images:['./test.jpg'],inventory:[{color:'隨機選品',size:'L',quantity:5}],purchasable:true}],env={ADMIN_TOKEN:'TEST-PRIVATE-ADMIN-KEY',PREVIEW_MODE:'true',ORDER_OBJECT_NAME:'TEST-ISOLATED',ALLOWED_ORIGINS:'https://preview.example',STOREFRONT_URL:'https://preview.example/',ADMIN_EMAIL:'iad.og.2022@gmail.com',LINE_PAY_ENABLED:'true',BANK_NAME:'TEST',BANK_CODE:'000',BANK_HOLDER:'TEST',BANK_ACCOUNT:'000'};const service=new Orders(ctx,env,products,()=>time);env.ORDERS={idFromName:v=>{assert.equal(v,'TEST-ISOLATED');return v;},get:()=>({fetch:r=>service.fetch(r)})};const payload=()=>({requestId:crypto.randomUUID(),accessToken:'a'.repeat(64),catalogVersion:CATALOG_VERSION,items:[{productId:'TEST-LUCKY',season:'all',color:'隨機選品',size:'L',quantity:1,preferences:{colorTone:'深色系',fit:'寬鬆'}}],contact:{name:'TEST CUSTOMER',phone:'0912345678',email:'test@example.invalid'},delivery:{method:'STORE',receiverName:'TEST CUSTOMER',receiverPhone:'0912345678',storeType:'SEVEN_ELEVEN',storeName:'TEST',storeCode:'000000'},paymentMethod:'BANK_TRANSFER',buyerNote:'TEST isolated',expectedTotal:599,contextVersion:2,attribution:{utm_source:'instagram',utm_campaign:'TEST-YEAR-END',landingPath:'/collections/year-end-sale/',category:'year-end-sale',token:'NEVER-STORE'},marketingConsent:false});return {db,ctx,env,service,payload,advance:ms=>time+=ms};}
 const admin=(id,target,more={})=>({orderId:id,target,requestId:crypto.randomUUID(),...more});
-test('production accepts the three approved offers with manual stock, while test variants stay isolated',async()=>{
- const preview=setup(),production=setup();
- const testingService=new Orders(preview.ctx,preview.env);
+test('production lists only the five 2027 bags and keeps them closed without quotas',async()=>{
+ const production=setup();
  const liveService=new Orders(production.ctx,{...production.env,PREVIEW_MODE:'false'});
- const prepared=await testingService.perform('getStock');
  const live=await liveService.perform('getStock');
- assert.equal(prepared.catalogVersion,PREVIEW_CATALOG_VERSION);
  assert.equal(live.catalogVersion,CATALOG_VERSION);
- assert.deepEqual(PRODUCTS.filter(p=>IAD_COLLECTIONS.includes('year-end-sale',p)).map(p=>p.id),luckyBagOffers.map(o=>o.slug));
- for(const bag of PREVIEW_BAGS){
-  assert.ok(prepared.products.some(p=>p.id===bag.id&&p.purchasable&&p.inventory.length));
-  assert.ok(live.products.some(p=>p.id===bag.id&&p.purchasable&&p.stockMode==='manual'&&!p.inventory.length));
-  const request=production.payload();
-  request.items=[{productId:bag.id,season:'all',color:bag.colors[0],size:bag.sizes[0],quantity:1}];
-  request.expectedTotal=bag.price;
-  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'INVALID_OPTION'});
-  request.items=[{productId:bag.id,season:'all',quantity:5}];
-  await assert.rejects(()=>liveService.perform('createOrder',request),{code:'PRICE_CHANGED'});
-  request.expectedTotal=5*bag.price;
-  const order=await liveService.perform('createOrder',request);
-  const repeated=await liveService.perform('createOrder',request);
-  assert.equal(order.orderId,repeated.orderId);
-  assert.equal(order.total,request.expectedTotal);
-  assert.equal(order.shippingFee,0);
-  assert.equal(order.items[0].quantity,5);
-  assert.ok((await liveService.perform('getStock')).products.find(p=>p.id===bag.id).purchasable);
+ assert.deepEqual(PRODUCTS.filter(p=>IAD_COLLECTIONS.includes('year-end-sale',p)).map(p=>p.id),make2027Bags().map(p=>p.id));
+ for(const bag of make2027Bags()){
+  const product=live.products.find(p=>p.id===bag.id);
+  assert.equal(product.purchasable,false);
+  assert.ok(product.inventory.every(v=>v.quantity===0));
  }
+ for(const bag of PREVIEW_BAGS)assert.ok(!live.products.some(p=>p.id===bag.id));
 });
 test('Email verification, private order claim, lifetime spend and moderated verified review',async()=>{
  const s=setup(),origin='https://preview.example';

@@ -59,6 +59,29 @@ test('explicit supply choices reserve, pay and release independently with protec
  const exported=await s.service.perform('adminExport');assert.equal(exported.backup.tables.supply_overrides.length,1);
  const html=adminPage(true,'test');new vm.Script(html.split('<script nonce="test">')[1].split('</script>')[0]);
 });
+test('2027 bags require shipping, enforce shared size quota and retain fit details',async()=>{
+ const s=setup(),{make2027Bags}=await import('../server/lucky-bag-offers.mjs');
+ const bags=make2027Bags(),bag=bags[0];s.products.push(...bags);
+ assert.deepEqual(bags.map(p=>[p.price,p.guaranteedValue,p.minimumStussy]),[[699,1000,0],[1888,4000,1],[2980,7000,2],[6880,15000,4],[10000,30000,8]]);
+ const line={productId:bag.id,season:'all',size:'M',color:'',quantity:1,preferences:{style:'中性',height:'170',weight:'65',bottomSize:'W30',remarks:'深色'}};
+ const edit={productId:bag.id,inventory:[{color:'',size:'M',quantity:2},{color:'',size:'F',quantity:1}]};
+ await s.service.perform('adminSaveSupply',{...edit,revision:0});
+ assert.throws(()=>core.quote([line],s.service.stock(),'STORE'),{code:'UNAVAILABLE_PRODUCT'});
+ await s.service.perform('adminSaveSupply',{...edit,revision:1,shippingWindow:'隔離測試出貨'});
+ const other={...line,preferences:{...line.preferences,style:'男性'}};
+ assert.throws(()=>core.quote([{...line,quantity:2},other],s.service.stock(),'STORE'),{code:'OUT_OF_STOCK'});
+ assert.throws(()=>core.quote([{...line,preferences:{style:'中性'}}],s.service.stock(),'STORE'));
+ const f=core.quote([{...line,size:'F'}],s.service.stock(),'STORE');
+ assert.deepEqual(f.items[0].preferences,{style:'中性',remarks:'深色'});
+ const p=s.payload();p.items=[line,other];p.expectedTotal=1398;
+ const order=await s.service.perform('createOrder',p);assert.equal(order.items[0].preferences.height,'170 cm');
+ assert.equal(order.items[0].shippingEstimate,'隔離測試出貨');assert.equal(order.items[1].preferences.style,'男性');
+ assert.equal((await s.service.perform('createOrder',p)).orderId,order.orderId);
+ assert.equal(s.service.stock().find(p=>p.id===bag.id).inventory.find(v=>v.size==='M').quantity,0);
+ await s.service.perform('adminUpdate',admin(order.orderId,'CANCELLED',{reason:'隔離測試',confirmUnpaid:true}));
+ assert.equal(s.service.stock().find(p=>p.id===bag.id).inventory.find(v=>v.size==='M').quantity,2);
+ assert.ok(!(await s.service.perform('stockSync')).products.some(p=>p.id===bag.id));
+});
 test('298 / 299 / 300 shipping is identical in quote, saved order and notification',async()=>{
  for(const price of [298,299,300])for(const method of ['STORE','HOME']){const s=setup({price}),p=s.payload();p.delivery=method==='STORE'?p.delivery:{method:'HOME',receiverName:'TEST',receiverPhone:'0912345678',postalCode:'100',address:'TEST 非實際配送地址'};p.expectedTotal=price+(method==='HOME'?150:price<299?70:0);const q=core.quote(p.items,s.products,method),o=await s.service.perform('createOrder',p);assert.equal(q.total,p.expectedTotal);assert.equal(o.total,p.expectedTotal);const email=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);assert.ok(email.text.includes('付款截止時間'));assert.ok(email.text.includes('訂單狀態：待付款'));}
 });

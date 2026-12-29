@@ -46,15 +46,15 @@ export class Orders {
   const overrides=new Map(this.rows('SELECT * FROM supply_overrides').map(row=>[row.product_id,row]));
   return this.products.map(p=>{
    const row=overrides.get(p.id);
-   if(!row||p.kind==='lucky-bag'||p.stockMode==='manual')return p;
-   const {supplyMode,inventory,searchTags}=JSON.parse(row.data);
+   if(!row||p.stockMode==='manual'||p.kind==='lucky-bag'&&p.stockMode!=='bag-quota')return p;
+   const {supplyMode,inventory,searchTags,shippingWindow}=JSON.parse(row.data);
    const edits=new Map(inventory.map(v=>[JSON.stringify([v.color,v.size]),v]));
-   const variants=p.colors.flatMap(color=>p.sizes.map(size=>{
+   const variants=(p.stockMode==='bag-quota'?['']:p.colors).flatMap(color=>p.sizes.map(size=>{
     const original=p.inventory.find(v=>v.color===color&&v.size===size);
     const edit=edits.get(JSON.stringify([color,size]));
     return edit?{...original,...edit}:original;
    })).filter(Boolean);
-   return {...p,supplyMode,inventory:variants,searchTags};
+   return {...p,supplyMode,inventory:variants,searchTags,...(p.stockMode==='bag-quota'?{shippingWindow,purchasable:!!shippingWindow}:{})};
   });
  }
  stock(configured=this.stockConfiguration()){
@@ -97,25 +97,26 @@ export class Orders {
    return {products:configured.map((product,index)=>({
     id:product.id,name:product.name,colors:product.colors,sizes:product.sizes,inventory:product.inventory,
     available:available[index].inventory,searchTags:product.searchTags,supplyMode:core.supplyMode(product),revision:revisions.get(product.id)||0,
-    editable:product.purchasable&&!!core.supplyMode(product)
+    stockMode:product.stockMode,shippingWindow:product.shippingWindow,editable:product.stockMode==='bag-quota'||product.purchasable&&!!core.supplyMode(product)
    }))};
   }
   if(action==='adminSaveSupply')return this.ctx.storage.transactionSync(()=>{
    const product=this.products.find(product=>product.id===p.productId);
-   if(!product||!core.supplyMode(product)||!product.purchasable||!Object.hasOwn(core.supplyModes,p.supplyMode))fail('INVALID_OPTION','此商品無法變更供貨類型');
+   const bag=product?.stockMode==='bag-quota',colors=bag?['']:product?.colors;
+   if(!product||!bag&&(!core.supplyMode(product)||!product.purchasable||!Object.hasOwn(core.supplyModes,p.supplyMode)))fail('INVALID_OPTION','此商品無法變更供貨類型');
    const current=this.rows('SELECT * FROM supply_overrides WHERE product_id=?',p.productId)[0];
    const revision=current?.revision||0;
    if(p.revision!==revision)fail('STOCK_CHANGED','其他操作已更新設定，請重新載入後再儲存');
-   if(!Array.isArray(p.inventory)||p.inventory.length>product.colors.length*product.sizes.length)fail('INVALID_OPTION','規格庫存無效');
+   if(!Array.isArray(p.inventory)||p.inventory.length>colors.length*product.sizes.length)fail('INVALID_OPTION','規格庫存無效');
    const edits=new Map((current?JSON.parse(current.data).inventory:[]).map(v=>[JSON.stringify([v.color,v.size]),v]));
    const updated=new Set();
    for(const v of p.inventory){
-    if(!v||!product.colors.includes(v.color)||!product.sizes.includes(v.size))fail('INVALID_OPTION','規格庫存無效');
+    if(!v||!colors.includes(v.color)||!product.sizes.includes(v.size))fail('INVALID_OPTION','規格庫存無效');
     const key=JSON.stringify([v.color,v.size]);
     if(updated.has(key))fail('INVALID_OPTION','規格庫存重複');
     updated.add(key);
     const row={...edits.get(key),color:v.color,size:v.size};
-    for(const field of Object.values(core.fulfillmentFields)){
+    for(const field of bag?['quantity']:Object.values(core.fulfillmentFields)){
      if(v[field]===undefined)continue;
      if(!Number.isSafeInteger(v[field])||v[field]<0||v[field]>999999)fail('INVALID_QUANTITY','庫存請填 0 至 999999 的整數');
      row[field]=v[field];
@@ -125,7 +126,7 @@ export class Orders {
    }
    const searchTags=p.searchTags===undefined?JSON.parse(current?.data||'{}').searchTags:p.searchTags;
    if(searchTags!==undefined&&(!Array.isArray(searchTags)||searchTags.length>60||searchTags.some(tag=>typeof tag!=='string'||!tag.trim()||tag.length>80)))fail('INVALID_OPTION','搜尋標籤最多 60 個，每個最多 80 字');
-   this.sql.exec('INSERT INTO supply_overrides VALUES (?,?,?) ON CONFLICT(product_id) DO UPDATE SET revision=excluded.revision,data=excluded.data',p.productId,revision+1,JSON.stringify({supplyMode:p.supplyMode,inventory:[...edits.values()],searchTags}));
+   this.sql.exec('INSERT INTO supply_overrides VALUES (?,?,?) ON CONFLICT(product_id) DO UPDATE SET revision=excluded.revision,data=excluded.data',p.productId,revision+1,JSON.stringify({supplyMode:bag?null:p.supplyMode,inventory:[...edits.values()],searchTags,...(bag?{shippingWindow:short(p.shippingWindow,120)}:{})}));
    return {revision:revision+1};
   });
   if(action==='getStock'){
@@ -133,7 +134,7 @@ export class Orders {
    return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),
    retired:[{number:'011',name:'Carhartt WIP Script Bucket Hat'}],products:this.stock().map(p=>({
     id:p.id,number:p.number,season:p.season,name:p.name,brand:p.brand,price:p.price,salePrice:p.salePrice,
-    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,searchTags:p.searchTags,supplyMode:core.supplyMode(p),
+    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,shippingWindow:p.shippingWindow,category:p.category,searchTags:p.searchTags,supplyMode:core.supplyMode(p),
     inventoryKnown:p.stockMode!=='manual'&&p.inventory.length>0,
     purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.inventory.some(v=>core.availableUnits(p,v.color,v.size)>0)
    }))};
@@ -145,6 +146,8 @@ export class Orders {
     const key=JSON.stringify([item.productId,item.color,item.size,item.fulfillmentType||'IN_STOCK']);
     reserved.set(key,(reserved.get(key)||0)+item.quantity);
    }
+   // The existing stock sheet counts quantity as physical units. Bag quotas stay in admin.
+   snapshot.products=snapshot.products.filter(p=>p.stockMode!=='bag-quota');
    for(const p of snapshot.products)for(const v of p.inventory){
     const count=type=>reserved.get(JSON.stringify([p.id,v.color,v.size,type]))||0;
     v.reserved={physical:count('IN_STOCK'),onOrder:count('ON_ORDER'),preOrder:count('PRE_ORDER')};
@@ -172,7 +175,7 @@ export class Orders {
    const prior=this.rows('SELECT * FROM orders WHERE request_id=?',p.requestId)[0];
    if(prior){const o=JSON.parse(prior.data);
     const itemIdentity=v=>({productId:v.productId,season:v.season,color:v.color||'',size:v.size||'',quantity:v.quantity,...(v.preferences&&Object.keys(v.preferences).length?{preferences:v.preferences}:{})});
-    const items=o.items.map(itemIdentity),incoming=Array.isArray(p.items)?p.items.map(itemIdentity):null;
+    const items=o.items.map(itemIdentity),incoming=Array.isArray(p.items)?p.items.map(v=>itemIdentity(v.productId?.startsWith('lucky-bag-2027-')?{...v,preferences:core.bagPreferences(v.size,v.preferences)}:v)):null;
     const sameSupply=incoming?.length===items.length&&p.items.every((v,i)=>o.explicitSupply
      ?(v.fulfillmentType??null)===o.explicitSupply[i]
      :v.fulfillmentType===undefined||v.fulfillmentType===o.items[i].fulfillmentType);

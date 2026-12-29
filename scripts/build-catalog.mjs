@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {luckyBagOffers,makeManualLuckyBag} from '../server/lucky-bag-offers.mjs';
+import {luckyBagOffers,make2027Bags} from '../server/lucky-bag-offers.mjs';
 import '../collection-config.js';
 import '../search.js';
 export const SOURCE_FOLDER='商品資訊';
@@ -175,7 +175,7 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false,onlyNum
   const searchTags=[...globalThis.IADSearch.words(content('搜尋標籤')),...globalThis.IADSearch.automaticTags({name,nameEn,nameZh,category:meta.category,description})];
   return {...(code?{code}:{}),...(searchTags.length?{searchTags:[...new Set(searchTags)]}:{}),...(supplyMode?{supplyMode}:{}),...(luckyBag?{kind:'lucky-bag',pieceCount:Number.isSafeInteger(meta.pieceCount)&&meta.pieceCount>0?meta.pieceCount:null,preferenceOptions:meta.preferenceOptions||{}}:{}),...(meta.category?{category:meta.category}:{}),...(!luckyBag?{productType}:{}),id:reservedOffer?.slug||'iad-'+number,number,sort,season:'all',brand,name,nameZh,nameEn,price:originalPrice,salePrice,referencePrice,discountPercent:originalPrice&&salePrice&&salePrice<originalPrice?Math.round((1-salePrice/originalPrice)*100):null,colors,sizes,inventory,stockCount:inventory.length?inventory.reduce((n,v)=>n+v.quantity,0):null,unknownVariants,purchasable,missingRequired,warnings,description,material,fit,delivery,sizeGuide,sizeInfo:sizeGuide,fitReport,tryOn:fitReport,...(chart.images.length?{sizeGuideImages:chart.images.map(asset)}:{}),...(report.images.length?{fitReportImages:report.images.map(asset)}:{}),...(remarks?{notes:remarks}:{}),condition:lines.includes('全新品')?'全新品':'',images:files.map(asset),coverImage:files.length?asset(newPhotos?files.find(f=>/^01\./i.test(f)):files.includes(meta.coverImage)?meta.coverImage:files[0]):null,cutoutImage:found.includes(meta.cutoutImage)?asset(meta.cutoutImage):null,source:[SOURCE_FOLDER,d.name].join('/'),sourceFiles:notes,legacyIds:[...new Set([...(aliases[sort]||[]),...(meta.id?[meta.id]:[])])],missingOptional:[!description&&'商品介紹',!material&&'材質',!sizeGuide&&!chart.images.length&&'尺寸表',!fit&&'版型',!fitReport&&!report.images.length&&'試穿資訊',!delivery&&'備貨／配送說明'].filter(Boolean)};
  });
- const launchBags=includeLaunchBags?luckyBagOffers.filter(offer=>!used.has(Number(offer.number))).map(makeManualLuckyBag):[];
+ const launchBags=includeLaunchBags?make2027Bags().filter(offer=>!used.has(Number(offer.number))):[];
  return {all:[...products,...launchBags].sort((a,b)=>a.sort-b.sort)};
 }
 export function catalogAudit(catalog){

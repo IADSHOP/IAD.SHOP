@@ -84,9 +84,24 @@ globalThis.OrderCore = (() => {
     const received=order.latePayment?.amount??order.total;
     return Math.max(0,received-(order.refund?.status==='REFUNDED'?order.refund.amount:0));
   }
+  function bagPreferences(size,raw={}){
+    if(!raw||!['女性','中性','男性'].includes(raw.style))fail('INVALID_OPTION','請選擇風格偏好');
+    const result={style:raw.style};
+    if(size!=='F'){
+      for(const [key,label,unit] of [['height','身高','cm'],['weight','體重','kg']]){
+        const value=text(raw[key],label,12);
+        const number=value.replace(new RegExp(' '+unit+'$'),'');
+        if(!/^\d{1,3}(?:\.\d)?$/.test(number)||Number(number)<=0)fail('INVALID_OPTION',label+'請輸入有效數字');
+        result[key]=Number(number)+' '+unit;
+      }
+      const bottom=text(raw.bottomSize,'褲款尺寸',30,false);if(bottom)result.bottomSize=bottom;
+    }
+    const remarks=text(raw.remarks,'福袋備註',300,false);if(remarks)result.remarks=remarks;
+    return result;
+  }
   function quote(rawItems, products, method, freeThreshold) {
     if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > 50) fail('INVALID_ITEMS','購物袋需有 1–50 項商品');
-    const seen = new Set();
+    const seen = new Set(),used = new Map();
     const items = rawItems.map(item => {
       const p = products.find(p => p.id === item.productId && p.season === item.season);
       if (!p) fail('UNKNOWN_PRODUCT','商品已不存在，請重新加入購物袋');
@@ -100,13 +115,18 @@ globalThis.OrderCore = (() => {
       if(requested!==undefined&&(!Object.hasOwn(fulfillmentFields,requested)||p.stockMode==='manual'))fail('INVALID_OPTION','供貨方式無效');
       if (quantity > availableUnits(p,color,size,requested)) fail('OUT_OF_STOCK',`${p.name} 此供貨方式的規格庫存不足或尚待確認`);
       const offer=p.stockMode==='manual'?null:fulfillment(p,color,size,requested);
-      const key = JSON.stringify([p.season,p.id,color,size,offer?.type]);
+      const preferences=p.stockMode==='bag-quota'?bagPreferences(size,item.preferences):{};
+      const sku = JSON.stringify([p.season,p.id,color,size,offer?.type]);
+      const key = p.stockMode==='bag-quota'?JSON.stringify([sku,preferences]):sku;
+      const allocated=(used.get(sku)||0)+quantity;
+      if(allocated>availableUnits(p,color,size,requested))fail('OUT_OF_STOCK',p.name+' 此尺寸額度不足');
+      used.set(sku,allocated);
       if (seen.has(key)) fail('DUPLICATE_ITEM','重複商品規格，請整理購物袋後重試');
       seen.add(key);
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
-      const preferences={};if(p.kind==='lucky-bag'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
-      return {...(Object.keys(preferences).length?{preferences}:{}),...(offer?{fulfillmentType:offer.type,shippingEstimate:offer.eta}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      if(p.kind==='lucky-bag'&&p.stockMode!=='bag-quota'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
+      return {...(Object.keys(preferences).length?{preferences}:{}),...(offer?{fulfillmentType:offer.type,shippingEstimate:p.stockMode==='bag-quota'?p.shippingWindow:offer.eta}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method,freeThreshold), total = subtotal + shippingFee;
@@ -131,6 +151,6 @@ globalThis.OrderCore = (() => {
     if (paidAt && !Number.isFinite(Date.parse(paidAt))) fail('INVALID_TIME','付款時間格式不正確');
     return {reference, paidAt, note};
   }
-  return {contact, delivery, shipping, netSpend, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, fulfillment, fulfillmentTypes, fulfillmentFields, supplyModes, supplyMode, supplyOptions, settings, status, statusLabels, phone};
+  return {contact, delivery, shipping, netSpend, quote, validateOrder, paymentReport, paymentMethods, deliveryMethods, availableUnits, bagPreferences, fulfillment, fulfillmentTypes, fulfillmentFields, supplyModes, supplyMode, supplyOptions, settings, status, statusLabels, phone};
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.OrderCore;

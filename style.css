@@ -168,3 +168,4 @@ body[data-collection] .site-utility [data-search]{display:none}
 @media(max-width:360px){.phone-nav{padding-inline:10px}.phone-nav .nav-actions{gap:0!important}.phone-nav .nav-actions button{min-width:36px;padding-inline:2px}}
 .search-empty{font-size:12px;padding:16px 4px}
 .search-more{align-self:flex-end;min-height:44px;font-size:12px;text-decoration:underline}
+.preference-field input{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px;background:#fff;color:#30362d;border:1px solid #30362d55;font:inherit}
