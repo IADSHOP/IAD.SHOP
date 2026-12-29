@@ -167,3 +167,4 @@ body[data-collection] .site-utility [data-search]{display:none}
 .site-utility [data-search]{color:#fff;min-height:44px}
 @media(max-width:360px){.phone-nav{padding-inline:10px}.phone-nav .nav-actions{gap:0!important}.phone-nav .nav-actions button{min-width:36px;padding-inline:2px}}
 .search-empty{font-size:12px;padding:16px 4px}
+.search-more{align-self:flex-end;min-height:44px;font-size:12px;text-decoration:underline}

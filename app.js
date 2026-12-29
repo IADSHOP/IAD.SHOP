@@ -425,27 +425,50 @@ function showSearch(saved={query:'',scroll:0}){
  const modal=$('#modal');
  openModal('<h2 id="modal-title" class="search-title">SEARCH｜搜尋商品</h2><div class="search-bar"><input id="product-query" type="search" autocomplete="off" aria-labelledby="modal-title" maxlength="160" placeholder="SEARCH｜搜尋商品"><button type="button" data-search-clear>清除</button></div><div class="search-results"></div>','search');
  const input=$('#product-query'),results=modal.querySelector('.search-results');
+ const more=document.createElement('button');
+ more.type='button';more.className='search-more';more.textContent='查看全部結果';
+ results.before(more);
+ const eligible=value=>{const text=value.normalize('NFKC');return /\p{Script=Han}/u.test(text)||(text.match(/[a-z0-9]/gi)||[]).length>=2;};
+ let full=saved.full===true,timer,composing=false,lastQuery;
  input.value=saved.query;
  let find=IADSearch.create(catalog.all.filter(p=>!retiredIds.has(p.id)),collections);
  function renderResults(scroll=0){
-  const products=find(input.value);
-  results.innerHTML=products.length?`<div class="collection-grid">${products.map(p=>`<a class="grid-item" data-search-result href="${basePath}collections/all/products/${encodeURIComponent(p.id)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small><span class="grid-status">${esc(p.purchasable?productStatus(p):p.missingRequired?.length?'資料確認中':'已售完')}</span></a>`).join('')}</div>`:input.value.trim()?'<p class="search-empty" role="status">NO RESULTS｜找不到符合的商品</p>':'';
+  if(!modal.open||!input.isConnected)return;
+  lastQuery=input.value;
+  const ready=eligible(lastQuery);
+  const matches=ready?find(lastQuery):[];
+  const products=full?matches:matches.slice(0,6);
+  more.hidden=full||!matches.length;
+  results.innerHTML=products.length?`<div class="collection-grid">${products.map(p=>`<a class="grid-item" data-search-result href="${basePath}collections/all/products/${encodeURIComponent(p.id)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small><span class="grid-status">${esc(p.purchasable?productStatus(p):p.missingRequired?.length?'資料確認中':'已售完')}</span></a>`).join('')}</div>`:ready?'<p class="search-empty" role="status">NO RESULTS｜找不到符合的商品</p>':'';
   results.scrollTop=scroll;
  }
- input.addEventListener('input',()=>renderResults());
- modal.querySelector('[data-search-clear]').addEventListener('click',()=>{input.value='';renderResults();input.focus();});
+ function schedule(){
+  clearTimeout(timer);lastQuery=undefined;full=false;more.hidden=true;results.replaceChildren();
+  if(composing)return;
+  if(eligible(input.value))timer=setTimeout(renderResults,300);
+ }
+ function showAll(){
+  if(composing||!eligible(input.value))return;
+  clearTimeout(timer);full=true;renderResults();input.blur();
+ }
+ input.addEventListener('compositionstart',()=>{composing=true;schedule();});
+ input.addEventListener('compositionend',()=>{composing=false;schedule();});
+ input.addEventListener('input',schedule);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();showAll();}});
+ more.addEventListener('click',showAll);
+ modal.querySelector('[data-search-clear]').addEventListener('click',()=>{input.value='';schedule();input.focus();});
  results.addEventListener('click',e=>{
   const link=e.target.closest('[data-search-result]');
   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
-  history.replaceState({...history.state,productSearch:{query:input.value,scroll:results.scrollTop}},'');
+  history.replaceState({...history.state,productSearch:{query:input.value,scroll:results.scrollTop,full}},'');
   go(link.href);
  });
  renderResults(saved.scroll);input.focus({preventScroll:true});
  window.IADCommerce?.refreshStock()?.then(()=>{
   if(!modal.open||!input.isConnected)return;
   find=IADSearch.create(catalog.all.filter(p=>!retiredIds.has(p.id)),collections);
-  renderResults(results.scrollTop);
+  if(!composing&&lastQuery===input.value)renderResults(results.scrollTop);
  }).catch(()=>{});
 }
 function showBag(){window.IADCommerce.showBag();}
