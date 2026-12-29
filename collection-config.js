@@ -51,7 +51,7 @@ globalThis.IAD_COLLECTIONS = (()=>{
  function includes(slug,p){
   const d=definitions.find(v=>v.slug===slug);
   if(!d)return false;
-  if(d.all)return true;
+  if(d.all||p.id==='lucky-bag-2027')return true;
   if(d.kind)return p.kind===d.kind;
   if(d.pattern)return (p.productType??resolveProductType(p))===slug;
   if(assignments[p.id]?.includes(slug))return true;

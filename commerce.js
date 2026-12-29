@@ -1,6 +1,6 @@
 /* Existing storefront / BAG, two-step checkout, order lookup and manual payment reports. */
 (()=>{
- const shop=window.IADShopBridge,core=OrderCore,api=window.IADOrderAPI,config=window.IAD_CHECKOUT_CONFIG,settings=core.settings,$=s=>document.querySelector(s),esc=shop.esc,money=shop.money,products=shop.catalog.all;
+ const shop=window.IADShopBridge,core=OrderCore,api=window.IADOrderAPI,config=window.IAD_CHECKOUT_CONFIG,settings=core.settings,$=s=>document.querySelector(s),esc=shop.esc,money=shop.money,products=shop.orderProducts;
  const labels={BANK_TRANSFER:'銀行轉帳',CASH_DEPOSIT:'無卡存款',LINE_PAY:'LINE Pay 線上付款',STORE:'超商店到店',HOME:'宅配',SEVEN_ELEVEN:'7-ELEVEN',FAMILYMART:'FamilyMart'};
  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
  const store=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};

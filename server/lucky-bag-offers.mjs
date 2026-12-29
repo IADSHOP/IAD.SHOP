@@ -19,6 +19,12 @@ export function make2027Bags(){
  });
 }
 
+export function makeUnifiedBag(tiers=make2027Bags()){
+ const first=tiers[0];
+ return {...first,id:'lucky-bag-2027',name:'2027 LUCKY BAG',sort:0,tiers,
+  legacyIds:[...tiers.map(tier=>tier.id),...tiers.flatMap(tier=>tier.legacyIds)]};
+}
+
 export function makeManualLuckyBag({slug,...offer}) {
  const image='./assets/menu/lucky-bag.svg';
  return {
