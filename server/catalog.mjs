@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "5718ab29bfd8028795df";
+export const CATALOG_VERSION = "657122e5436c62165efe";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1170,6 +1170,57 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/11.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-026",
+    "number": "026",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "AIM Beanie",
+    "price": 290,
+    "salePrice": 259,
+    "colors": [
+      "灰",
+      "黑",
+      "咖"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "灰",
+        "size": "F",
+        "quantity": 3,
+        "onOrder": 9
+      },
+      {
+        "color": "黑",
+        "size": "F",
+        "quantity": 3,
+        "onOrder": 9
+      },
+      {
+        "color": "咖",
+        "size": "F",
+        "quantity": 2,
+        "onOrder": 9
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/07.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/08.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/09.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg"
   },
   {
     "kind": "lucky-bag",

@@ -1902,6 +1902,92 @@ window.CATALOG = {
       ]
     },
     {
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "headwear",
+      "id": "iad-026",
+      "number": "026",
+      "sort": 26,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "AIM Beanie",
+      "nameZh": "毛帽 AIM 羊毛捲邊",
+      "nameEn": "AIM Beanie",
+      "price": 290,
+      "salePrice": 259,
+      "referencePrice": null,
+      "discountPercent": 11,
+      "colors": [
+        "灰",
+        "黑",
+        "咖"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "灰",
+          "size": "F",
+          "quantity": 3,
+          "onOrder": 9
+        },
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 3,
+          "onOrder": 9
+        },
+        {
+          "color": "咖",
+          "size": "F",
+          "quantity": 2,
+          "onOrder": 9
+        }
+      ],
+      "stockCount": 8,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "超韓冷帽 比較淺\n捲邊很好看\n材質沒那麼厚重\n春天出太陽也可以戴",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "",
+      "tryOn": "",
+      "sizeGuideImages": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/S1.jpg"
+      ],
+      "notes": "熱賣基礎款 年銷破3000件",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/09.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/026 毛帽 AIM 羊毛捲邊",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
       "number": "901",
       "name": "IAD LUCKY BAG",
       "brand": "IAD",

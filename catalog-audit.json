@@ -1,6 +1,6 @@
 {
   "source": "商品資訊",
-  "count": 25,
+  "count": 26,
   "missingNumbers": [
     "007",
     "008",
@@ -1237,6 +1237,58 @@
         },
         {
           "color": "藍",
+          "size": "F",
+          "quantity": 2,
+          "onOrder": 9
+        }
+      ],
+      "supplyMode": "STOCK_AND_ORDER",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "026",
+      "name": "AIM Beanie",
+      "brand": "SELECT",
+      "productType": "headwear",
+      "source": "商品資訊/026 毛帽 AIM 羊毛捲邊",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 9,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg",
+      "price": 290,
+      "salePrice": 259,
+      "colors": [
+        "灰",
+        "黑",
+        "咖"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "灰",
+          "size": "F",
+          "quantity": 3,
+          "onOrder": 9
+        },
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 3,
+          "onOrder": 9
+        },
+        {
+          "color": "咖",
           "size": "F",
           "quantity": 2,
           "onOrder": 9
