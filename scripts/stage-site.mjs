@@ -8,7 +8,7 @@ if(fs.existsSync(target))fs.rmSync(target,{recursive:true});fs.mkdirSync(target)
 const context={window:{}};vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
 const preview=process.argv.includes('--preview');
 if(preview)context.window.CATALOG.all=[...context.window.CATALOG.all.filter(p=>!PREVIEW_BAGS.some(bag=>bag.id===p.id)),...PREVIEW_BAGS];
-const files=new Set(['index.html','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','shop-info.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','.nojekyll','首頁影片/summer-web.mp4','首頁影片/winter-web.mp4','首頁影片/summer-poster.jpg','首頁影片/winter-poster.jpg','assets/payment/line-pay.jpg']);
+const files=new Set(['index.html','search.js','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','shop-info.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','.nojekyll','首頁影片/summer-web.mp4','首頁影片/winter-web.mp4','首頁影片/summer-poster.jpg','首頁影片/winter-poster.jpg','assets/payment/line-pay.jpg']);
 vm.runInNewContext(fs.readFileSync('collection-config.js','utf8'),context);
 const menuImage=context.IAD_COLLECTIONS.menu.campaign.image;
 if(menuImage&&!menuImage.startsWith('https://')){

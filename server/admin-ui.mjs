@@ -23,7 +23,7 @@ function showSupply(){
   const available=product.available.find(v=>v.color===color&&v.size===size);
   return '<tr><th scope="row">'+esc(color+' / '+size)+'</th>'+Object.entries(stockFields).map(([field,label])=>'<td><input type="number" min="0" max="999999" inputmode="numeric" aria-label="'+esc(color+' '+size+' '+label)+'" data-stock-field="'+field+'" value="'+(configured?.[field]??'')+'"><small>可售 '+(available?.[field]??0)+'</small></td>').join('')+'</tr>';
  }));
- $('#stock-editor').innerHTML='<form id="supply-form"><label><span>商品類型</span><select name="supplyMode">'+Object.entries(supplyLabels).map(([key,label])=>'<option value="'+key+'" '+(product.supplyMode===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><p>設定額度包含已被訂單占用的數量。下方另列目前可售數量。設定其他供貨類型後，原欄位數值仍保留。</p><div class="grid"><label><span>批次填入全色全尺寸</span><input name="bulkQuantity" type="number" min="0" max="999999" inputmode="numeric"></label><label><span>供貨方式</span><select name="bulkField"><option value="onOrder">預訂</option><option value="preOrder">預購</option></select></label><button type="button" id="stock-fill">填入表格</button></div><div class="scroll"><table><thead><tr><th>規格</th><th>現貨</th><th>預訂</th><th>預購</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><button type="submit">儲存供貨設定</button></form>';
+ $('#stock-editor').innerHTML='<form id="supply-form"><label><span>商品類型</span><select name="supplyMode">'+Object.entries(supplyLabels).map(([key,label])=>'<option value="'+key+'" '+(product.supplyMode===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label><span>搜尋標籤（空格、逗號或換行分隔）</span><textarea name="searchTags" rows="2" maxlength="4800">'+esc((product.searchTags||[]).join('、'))+'</textarea></label><p>設定額度包含已被訂單占用的數量。下方另列目前可售數量。設定其他供貨類型後，原欄位數值仍保留。</p><div class="grid"><label><span>批次填入全色全尺寸</span><input name="bulkQuantity" type="number" min="0" max="999999" inputmode="numeric"></label><label><span>供貨方式</span><select name="bulkField"><option value="onOrder">預訂</option><option value="preOrder">預購</option></select></label><button type="button" id="stock-fill">填入表格</button></div><div class="scroll"><table><thead><tr><th>規格</th><th>現貨</th><th>預訂</th><th>預購</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><button type="submit">儲存供貨設定</button></form>';
 }
 async function saveSupply(form){
  const product=supplyProducts.find(p=>p.id===$('#stock-product').value);
@@ -34,7 +34,7 @@ async function saveSupply(form){
    inventory[index][input.dataset.stockField]=Number(input.value);
   }
  });
- await call('adminSaveSupply',{productId:product.id,supplyMode:form.elements.supplyMode.value,inventory:inventory.filter(v=>Object.keys(v).length>2),revision:product.revision});
+ await call('adminSaveSupply',{productId:product.id,supplyMode:form.elements.supplyMode.value,inventory:inventory.filter(v=>Object.keys(v).length>2),revision:product.revision,searchTags:[...new Set(form.elements.searchTags.value.split(/[、，,\\s]+/).filter(Boolean))]});
  await loadSupply(product.id);
  $('#stock-editor').prepend(Object.assign(document.createElement('p'),{role:'status',textContent:'已儲存供貨設定。'}));
 }

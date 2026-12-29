@@ -47,14 +47,14 @@ export class Orders {
   return this.products.map(p=>{
    const row=overrides.get(p.id);
    if(!row||p.kind==='lucky-bag'||p.stockMode==='manual')return p;
-   const {supplyMode,inventory}=JSON.parse(row.data);
+   const {supplyMode,inventory,searchTags}=JSON.parse(row.data);
    const edits=new Map(inventory.map(v=>[JSON.stringify([v.color,v.size]),v]));
    const variants=p.colors.flatMap(color=>p.sizes.map(size=>{
     const original=p.inventory.find(v=>v.color===color&&v.size===size);
     const edit=edits.get(JSON.stringify([color,size]));
     return edit?{...original,...edit}:original;
    })).filter(Boolean);
-   return {...p,supplyMode,inventory:variants};
+   return {...p,supplyMode,inventory:variants,searchTags};
   });
  }
  stock(configured=this.stockConfiguration()){
@@ -96,7 +96,7 @@ export class Orders {
    const revisions=new Map(this.rows('SELECT product_id, revision FROM supply_overrides').map(row=>[row.product_id,row.revision]));
    return {products:configured.map((product,index)=>({
     id:product.id,name:product.name,colors:product.colors,sizes:product.sizes,inventory:product.inventory,
-    available:available[index].inventory,supplyMode:core.supplyMode(product),revision:revisions.get(product.id)||0,
+    available:available[index].inventory,searchTags:product.searchTags,supplyMode:core.supplyMode(product),revision:revisions.get(product.id)||0,
     editable:product.purchasable&&!!core.supplyMode(product)
    }))};
   }
@@ -123,7 +123,9 @@ export class Orders {
     if(row.quantity===undefined&&!product.inventory.some(base=>base.color===v.color&&base.size===v.size))row.quantity=0;
     edits.set(key,row);
    }
-   this.sql.exec('INSERT INTO supply_overrides VALUES (?,?,?) ON CONFLICT(product_id) DO UPDATE SET revision=excluded.revision,data=excluded.data',p.productId,revision+1,JSON.stringify({supplyMode:p.supplyMode,inventory:[...edits.values()]}));
+   const searchTags=p.searchTags===undefined?JSON.parse(current?.data||'{}').searchTags:p.searchTags;
+   if(searchTags!==undefined&&(!Array.isArray(searchTags)||searchTags.length>60||searchTags.some(tag=>typeof tag!=='string'||!tag.trim()||tag.length>80)))fail('INVALID_OPTION','搜尋標籤最多 60 個，每個最多 80 字');
+   this.sql.exec('INSERT INTO supply_overrides VALUES (?,?,?) ON CONFLICT(product_id) DO UPDATE SET revision=excluded.revision,data=excluded.data',p.productId,revision+1,JSON.stringify({supplyMode:p.supplyMode,inventory:[...edits.values()],searchTags}));
    return {revision:revision+1};
   });
   if(action==='getStock'){
@@ -131,7 +133,7 @@ export class Orders {
    return {catalogVersion:p.legacyStorefront&&this.env.LEGACY_CATALOG_VERSION||this.catalogVersion,serverNow:this.now(),
    retired:[{number:'011',name:'Carhartt WIP Script Bucket Hat'}],products:this.stock().map(p=>({
     id:p.id,number:p.number,season:p.season,name:p.name,brand:p.brand,price:p.price,salePrice:p.salePrice,
-    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,supplyMode:core.supplyMode(p),
+    colors:p.colors,sizes:p.sizes,inventory:p.inventory,stockMode:p.stockMode,category:p.category,searchTags:p.searchTags,supplyMode:core.supplyMode(p),
     inventoryKnown:p.stockMode!=='manual'&&p.inventory.length>0,
     purchasable:p.stockMode==='manual'?core.availableUnits(p,'','')>0:p.inventory.some(v=>core.availableUnits(p,v.color,v.size)>0)
    }))};

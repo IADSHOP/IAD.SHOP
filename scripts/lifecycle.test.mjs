@@ -20,7 +20,7 @@ const report=(s,p,o)=>({orderId:o.orderId,accessToken:p.accessToken,reportReques
 const admin=(orderId,target,extra={})=>({orderId,target,requestId:crypto.randomUUID(),...extra});
 test('explicit supply choices reserve, pay and release independently with protected editing',async()=>{
  const s=setup({price:599,quantity:2}),p=s.payload();
- const save={productId:'TEST-001',revision:0,supplyMode:'STOCK_AND_ORDER',inventory:[{color:'黑色',size:'F',onOrder:3}]};
+ const save={productId:'TEST-001',revision:0,supplyMode:'STOCK_AND_ORDER',searchTags:['測試搜尋'],inventory:[{color:'黑色',size:'F',onOrder:3}]};
  const call=(action,payload,authorized=false)=>worker.fetch(new Request('https://iadshop.github.io/admin/api',{
   method:'POST',headers:authorized?{Authorization:'Bearer '+s.env.ADMIN_TOKEN}:{},body:JSON.stringify({action,...payload})
  }),s.env);
@@ -33,6 +33,7 @@ test('explicit supply choices reserve, pay and release independently with protec
  const order=await s.service.perform('createOrder',p);
  assert.equal((await s.service.perform('createOrder',p)).orderId,order.orderId);
  await assert.rejects(s.service.perform('createOrder',{...p,items:[{...p.items[0],fulfillmentType:'ON_ORDER'},p.items[1]]}),{code:'IDEMPOTENCY_CONFLICT'});
+ assert.deepEqual((await s.service.perform('getStock')).products[0].searchTags,['測試搜尋']);
  const stock=async()=>(await s.service.perform('stockSync')).products[0].inventory[0];
  assert.deepEqual(await stock(),{color:'黑色',size:'F',quantity:1,onOrder:1,reserved:{physical:1,onOrder:2,preOrder:0}});
  const mail=JSON.parse(s.db.prepare('SELECT data FROM outbox').get().data);

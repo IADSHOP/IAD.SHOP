@@ -23,7 +23,7 @@ if(stagedPreview)Object.assign(previewEnv,{
 });
 const orders=new Orders(ctx,previewEnv);previewEnv.ORDERS={idFromName:v=>v,get:()=>({fetch:req=>orders.fetch(req)})};
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.mp4':'video/mp4','.svg':'image/svg+xml'};
-const publicFiles=new Set(['index.html','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','shop-info.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','catalog-audit.json']);
+const publicFiles=new Set(['index.html','search.js','style.css','app.js','member-ui.js','catalog.js','commerce.js','commerce.css','checkout-config.js','shop-settings.js','shop-info.js','collection-config.js','attribution.js','privacy-config.js','order-core.js','order-api.js','order-catalog-version.js','catalog-audit.json']);
 const server=http.createServer(async(req,res)=>{try{
  const url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
  if(stagedPreview&&url==='/__fixture/mail'&&req.method==='POST'){

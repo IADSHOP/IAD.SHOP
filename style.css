@@ -149,3 +149,21 @@ dialog[data-mode=info] .choice.selected{border-bottom-color:#30362d}
 .guide-image button{display:block;width:100%;cursor:zoom-in;text-align:left}
 .guide-image button[aria-pressed=true]{width:max(100%, min(200%, 1100px));cursor:zoom-out}
 .guide-image img{display:block;width:100%;height:auto}
+.nav-start{display:flex;align-items:center;min-width:0}
+.search-trigger{display:inline-grid;place-items:center;min-width:40px;min-height:44px}
+.phone-nav .search-trigger{padding:0}
+.search-trigger svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6}
+dialog[data-mode=search]{background:#f6f5ef;color:#30362d;backdrop-filter:none}
+dialog[data-mode=search] .close{color:inherit}
+dialog[data-mode=search] #modal-content{display:flex;flex-direction:column;padding:58px 16px 12px;overflow:hidden}
+.search-bar{display:flex;gap:6px;align-items:center;margin-bottom:12px;border-bottom:1px solid #30362d55}
+.search-bar input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;color:inherit;background:transparent;border:0}
+.search-bar button{min-width:44px;min-height:44px}
+.search-results{min-height:0;overflow:auto;overscroll-behavior:contain}
+body .search-results .collection-grid{padding:0;margin:0}
+.search-title{font-size:16px;font-weight:500;margin:0 0 8px}
+.search-results a{color:inherit;text-decoration:none}
+body[data-collection] .site-utility [data-search]{display:none}
+.site-utility [data-search]{color:#fff;min-height:44px}
+@media(max-width:360px){.phone-nav{padding-inline:10px}.phone-nav .nav-actions{gap:0!important}.phone-nav .nav-actions button{min-width:36px;padding-inline:2px}}
+.search-empty{font-size:12px;padding:16px 4px}

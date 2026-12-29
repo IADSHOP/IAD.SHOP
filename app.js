@@ -269,7 +269,7 @@ function bindWheel(el){
 }
 
 function placeModal(){
- const r=$('#screen').getBoundingClientRect(),position={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};
+ const r=$('#screen').getBoundingClientRect(),position={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:Math.min(r.height,$('#modal').dataset.mode==='search'&&window.visualViewport?Math.max(140,window.visualViewport.height-r.top+window.visualViewport.offsetTop):r.height)+'px'};
  for(const dialog of [$('#modal'),$('#size-guide')])Object.assign(dialog.style,position);
 }
 let modalRevision=0;
@@ -421,6 +421,33 @@ function refreshAvailability(){
  }
 }
 
+function showSearch(saved={query:'',scroll:0}){
+ const modal=$('#modal');
+ openModal('<h2 id="modal-title" class="search-title">SEARCH｜搜尋商品</h2><div class="search-bar"><input id="product-query" type="search" autocomplete="off" aria-labelledby="modal-title" maxlength="160" placeholder="SEARCH｜搜尋商品"><button type="button" data-search-clear>清除</button></div><div class="search-results"></div>','search');
+ const input=$('#product-query'),results=modal.querySelector('.search-results');
+ input.value=saved.query;
+ let find=IADSearch.create(catalog.all.filter(p=>!retiredIds.has(p.id)),collections);
+ function renderResults(scroll=0){
+  const products=find(input.value);
+  results.innerHTML=products.length?`<div class="collection-grid">${products.map(p=>`<a class="grid-item" data-search-result href="${basePath}collections/all/products/${encodeURIComponent(p.id)}"><div class="grid-cover"><img src="${esc(p.coverImage||p.images[0])}" alt="" loading="lazy"></div><span class="grid-name">${esc(p.name)}</span><small>${productPrices(p)}</small><span class="grid-status">${esc(p.purchasable?productStatus(p):p.missingRequired?.length?'資料確認中':'已售完')}</span></a>`).join('')}</div>`:input.value.trim()?'<p class="search-empty" role="status">NO RESULTS｜找不到符合的商品</p>':'';
+  results.scrollTop=scroll;
+ }
+ input.addEventListener('input',()=>renderResults());
+ modal.querySelector('[data-search-clear]').addEventListener('click',()=>{input.value='';renderResults();input.focus();});
+ results.addEventListener('click',e=>{
+  const link=e.target.closest('[data-search-result]');
+  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  history.replaceState({...history.state,productSearch:{query:input.value,scroll:results.scrollTop}},'');
+  go(link.href);
+ });
+ renderResults(saved.scroll);input.focus({preventScroll:true});
+ window.IADCommerce?.refreshStock()?.then(()=>{
+  if(!modal.open||!input.isConnected)return;
+  find=IADSearch.create(catalog.all.filter(p=>!retiredIds.has(p.id)),collections);
+  renderResults(results.scrollTop);
+ }).catch(()=>{});
+}
 function showBag(){window.IADCommerce.showBag();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.hasAttribute('data-explore')){collection=collections.defaultCollection;index=0;go(basePath+'collections/'+collection+'/');}
@@ -429,6 +456,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.hasAttribute('data-overview'))toggleTypeNavigation(typeNavigation.hidden);
  if(b.hasAttribute('data-jump')){index=Number(b.dataset.jump);go(route());}
  if(b.hasAttribute('data-step'))step(Number(b.dataset.step));
+ if(b.hasAttribute('data-search'))showSearch();
  if(b.hasAttribute('data-info'))info();
  if(b.hasAttribute('data-size-guide'))openSizeGuide();
  if(b.hasAttribute('data-guide-zoom'))b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
@@ -459,12 +487,12 @@ document.addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}
  if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowDown'?1:-1);}
 });
-$('#modal').addEventListener('close',()=>{if(!$('#modal').open){purchaseIntent=null;if($('#size-guide').open)$('#size-guide').close();}});
+$('#modal').addEventListener('close',()=>{if(!$('#modal').open){if(history.state?.productSearch&&$('#modal').dataset.mode==='search'){const {productSearch,...state}=history.state;history.replaceState(state,'');}purchaseIntent=null;if($('#size-guide').open)$('#size-guide').close();}});
 $('#size-guide').addEventListener('close',()=>$('#modal [data-size-guide]')?.focus({preventScroll:true}));
 $('#modal').addEventListener('change',e=>{if(e.target.matches('[data-preference]')){const s=selection();(s.preferences??={})[e.target.dataset.preference]=e.target.value;}});
 window.addEventListener('resize',()=>{if($('#modal').open)placeModal();if(view==='browse')fitProductImage();placeUtility();});
 window.visualViewport?.addEventListener('resize',()=>{if($('#modal').open)placeModal();});
-window.addEventListener('popstate',applyRoute);window.addEventListener('hashchange',applyRoute);
+window.addEventListener('popstate',()=>{applyRoute();if(history.state?.productSearch)showSearch(history.state.productSearch);});window.addEventListener('hashchange',applyRoute);
 applyRoute();updateBag();
 
 window.IADShopBridge = {catalog, esc, money, go, basePath, notify, openModal, refreshAvailability, getBag:()=>bag.map(item=>({...item})), setBag:items=>{bag=items;updateBag();}};

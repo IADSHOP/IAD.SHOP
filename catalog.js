@@ -69,7 +69,17 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "大學t",
+        "大學衛衣",
+        "衛衣",
+        "crewneck",
+        "sweatshirt",
+        "寬鬆",
+        "oversized",
+        "loose fit"
+      ]
     },
     {
       "id": "iad-002",
@@ -155,7 +165,14 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "productType": "headwear"
+      "productType": "headwear",
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap"
+      ]
     },
     {
       "id": "iad-003",
@@ -242,7 +259,14 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "productType": "headwear"
+      "productType": "headwear",
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap"
+      ]
     },
     {
       "id": "iad-004",
@@ -307,7 +331,14 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "productType": "headwear"
+      "productType": "headwear",
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap"
+      ]
     },
     {
       "id": "iad-005",
@@ -371,7 +402,14 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "productType": "headwear"
+      "productType": "headwear",
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap"
+      ]
     },
     {
       "id": "iad-006",
@@ -720,7 +758,23 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "outerwear"
+      "productType": "outerwear",
+      "searchTags": [
+        "連帽",
+        "帽t",
+        "連帽衛衣",
+        "連帽上衣",
+        "hoodie",
+        "hood",
+        "外套",
+        "夾克",
+        "jacket",
+        "outerwear",
+        "灰色",
+        "灰",
+        "gray",
+        "grey"
+      ]
     },
     {
       "category": "背心",
@@ -794,7 +848,11 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "針織",
+        "knit"
+      ]
     },
     {
       "category": "短袖襯衫",
@@ -892,7 +950,16 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt",
+        "短版",
+        "cropped"
+      ]
     },
     {
       "category": "長袖上衣",
@@ -1045,7 +1112,16 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt",
+        "短版",
+        "cropped"
+      ]
     },
     {
       "category": "長袖上衣",
@@ -1182,7 +1258,12 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "寬鬆",
+        "oversized",
+        "loose fit"
+      ]
     },
     {
       "category": "短袖襯衫",
@@ -1281,7 +1362,14 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt"
+      ]
     },
     {
       "category": "針織上衣",
@@ -1421,7 +1509,14 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "寬鬆",
+        "oversized",
+        "loose fit",
+        "針織",
+        "knit"
+      ]
     },
     {
       "category": "連帽上衣",
@@ -1513,7 +1608,15 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ],
-      "productType": "tops"
+      "productType": "tops",
+      "searchTags": [
+        "連帽",
+        "帽t",
+        "連帽衛衣",
+        "連帽上衣",
+        "hoodie",
+        "hood"
+      ]
     },
     {
       "supplyMode": "STOCK_AND_ORDER",
@@ -1656,6 +1759,23 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
+      ],
+      "code": "WM003",
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt",
+        "短版",
+        "cropped",
+        "灰色",
+        "灰",
+        "gray",
+        "grey",
+        "素T",
+        "基本款",
+        "basic tee"
       ]
     },
     {
@@ -1737,6 +1857,17 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
+      ],
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap",
+        "星星",
+        "star",
+        "針織",
+        "knit"
       ]
     },
     {
@@ -1807,6 +1938,17 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
+      ],
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap",
+        "星星",
+        "star",
+        "針織",
+        "knit"
       ]
     },
     {
@@ -1899,6 +2041,16 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
+      ],
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap",
+        "帽子",
+        "帽款",
+        "headwear"
       ]
     },
     {
@@ -1985,6 +2137,13 @@ window.CATALOG = {
         "版型",
         "試穿資訊",
         "備貨／配送說明"
+      ],
+      "searchTags": [
+        "毛帽",
+        "冷帽",
+        "針織帽",
+        "beanie",
+        "skullcap"
       ]
     },
     {
