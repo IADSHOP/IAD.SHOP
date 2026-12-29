@@ -169,3 +169,4 @@ body[data-collection] .site-utility [data-search]{display:none}
 .search-empty{font-size:12px;padding:16px 4px}
 .search-more{align-self:flex-end;min-height:44px;font-size:12px;text-decoration:underline}
 .preference-field input{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px;background:#fff;color:#30362d;border:1px solid #30362d55;font:inherit}
+.bag-size-note{margin:8px 0 0;color:#777;font-size:11px;line-height:1.5}

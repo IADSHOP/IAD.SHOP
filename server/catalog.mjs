@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "68868e6b4bcece40ed10";
+export const CATALOG_VERSION = "a6c779bb708f5524eb93";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1276,9 +1276,9 @@ export const PRODUCTS = [
     ],
     "purchasable": false,
     "images": [
-      "./assets/menu/lucky-bag-2027-01.svg"
+      "./assets/menu/lucky-bag-2027.png"
     ],
-    "coverImage": "./assets/menu/lucky-bag-2027-01.svg"
+    "coverImage": "./assets/menu/lucky-bag-2027.png"
   },
   {
     "kind": "lucky-bag",
@@ -1334,9 +1334,9 @@ export const PRODUCTS = [
     ],
     "purchasable": false,
     "images": [
-      "./assets/menu/lucky-bag-2027-02.svg"
+      "./assets/menu/lucky-bag-2027.png"
     ],
-    "coverImage": "./assets/menu/lucky-bag-2027-02.svg"
+    "coverImage": "./assets/menu/lucky-bag-2027.png"
   },
   {
     "kind": "lucky-bag",
@@ -1392,9 +1392,9 @@ export const PRODUCTS = [
     ],
     "purchasable": false,
     "images": [
-      "./assets/menu/lucky-bag-2027-03.svg"
+      "./assets/menu/lucky-bag-2027.png"
     ],
-    "coverImage": "./assets/menu/lucky-bag-2027-03.svg"
+    "coverImage": "./assets/menu/lucky-bag-2027.png"
   },
   {
     "kind": "lucky-bag",
@@ -1450,9 +1450,9 @@ export const PRODUCTS = [
     ],
     "purchasable": false,
     "images": [
-      "./assets/menu/lucky-bag-2027-04.svg"
+      "./assets/menu/lucky-bag-2027.png"
     ],
-    "coverImage": "./assets/menu/lucky-bag-2027-04.svg"
+    "coverImage": "./assets/menu/lucky-bag-2027.png"
   },
   {
     "kind": "lucky-bag",
@@ -1508,8 +1508,8 @@ export const PRODUCTS = [
     ],
     "purchasable": false,
     "images": [
-      "./assets/menu/lucky-bag-2027-05.svg"
+      "./assets/menu/lucky-bag-2027.png"
     ],
-    "coverImage": "./assets/menu/lucky-bag-2027-05.svg"
+    "coverImage": "./assets/menu/lucky-bag-2027.png"
   }
 ];

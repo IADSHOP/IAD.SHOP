@@ -10,7 +10,7 @@ export const luckyBagShipping2027='首次購物滿 NT$299 店到店免運\n第�
 export function make2027Bags(){
  const sizes=['S','M','L','XL','XXL','F'];
  return [[699,1000,0],[1888,4000,1],[2980,7000,2],[6880,15000,4],[10000,30000,8]].map(([price,guaranteedValue,minimumStussy],index)=>{
-  const level=String(index+1).padStart(2,'0'),image='./assets/menu/lucky-bag-2027-'+level+'.svg';
+  const level=String(index+1).padStart(2,'0'),image='./assets/menu/lucky-bag-2027.png';
   return {number:String(904+index),id:'lucky-bag-2027-lv'+level,sort:904+index,season:'all',kind:'lucky-bag',stockMode:'bag-quota',
    name:'2027 LUCKY BAG — LV.'+level,brand:'IAD',price,salePrice:null,guaranteedValue,minimumStussy,
    colors:[],sizes,inventory:sizes.map(size=>({color:'',size,quantity:0})),purchasable:false,

@@ -309,7 +309,7 @@ function optionAvailable(p,s,field,value){
  if(p.stockMode==='bag-quota'&&!p.purchasable)return true;
  return p.inventory.some(v=>v[field]===value&&(field!=='size'||!s.color||v.color===s.color)&&OrderCore.availableUnits(p,v.color,v.size,s.fulfillmentType)>0);
 }
-function optionsMarkup(guide=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items,field])=>items.length||guide&&field==='size').map(([label,items,field])=>`<section class="info-options"><div class="option-heading"><h3>${label}</h3>${guide&&field==='size'?'<button type="button" class="guide-link" data-size-guide>ⓘ SIZE GUIDE</button>':''}</div><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,s,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div></section>`).join('');}
+function optionsMarkup(guide=false){const p=current(),s=selection();return [['COLOR',p.colors,'color'],['SIZE',p.sizes,'size']].filter(([,items,field])=>items.length||guide&&field==='size').map(([label,items,field])=>`<section class="info-options"><div class="option-heading"><h3>${label}</h3>${guide&&field==='size'?'<button type="button" class="guide-link" data-size-guide>ⓘ SIZE GUIDE</button>':''}</div><div class="option-buttons">${items.map(value=>`<button class="choice ${s[field]===value?'selected':''}" data-${field}="${esc(value)}" ${optionAvailable(p,s,field,value)?"":"disabled title=\"庫存待確認或無可售庫存\""} aria-pressed="${s[field]===value}">${esc(value)}</button>`).join('')}</div>${p.stockMode==='bag-quota'&&field==='size'?'<p class="bag-size-note" data-bag-size-note hidden>尺寸僅供配貨參考，恕無法保證完全符合。</p>':''}</section>`).join('');}
 function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p=current();syncSelection(p,selection());const facts=[['DESCRIPTION',p.description],['MATERIAL',p.material],['PIECES',p.pieceCount?`每袋 ${p.pieceCount} 件`:''],['FIT',p.fit],['DELIVERY',p.delivery||p.shipping],['NOTES',p.notes]].filter(([,v])=>v);
  const fixed=IAD_SHOP_INFO;
  if(p.stockMode==='bag-quota'){
@@ -362,6 +362,7 @@ function updateOptionControls(p,s){
   b.setAttribute('aria-pressed',active);
   if(field!=='fulfillmentType')b.disabled=!optionAvailable(p,s,field,value);
  });
+ const sizeNote=host.querySelector('[data-bag-size-note]');if(sizeNote)sizeNote.hidden=!s.size;
  const measurements=host.querySelector('[data-body-measurements]');if(measurements)measurements.hidden=s.size==='F';
  const qty=host.querySelector('#option-quantity');
  if(!qty)return;
