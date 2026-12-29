@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "5b414b46f986e62b7e15";
+export const CATALOG_VERSION = "5718ab29bfd8028795df";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1027,6 +1027,149 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/05.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/022%20WM003%20BASIC%20TEE/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-023",
+    "number": "023",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "Spray Skullcap",
+    "price": 290,
+    "salePrice": 249,
+    "colors": [
+      "黑",
+      "白",
+      "灰"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "F",
+        "quantity": 3,
+        "onOrder": 9
+      },
+      {
+        "color": "白",
+        "size": "F",
+        "quantity": 2,
+        "onOrder": 9
+      },
+      {
+        "color": "灰",
+        "size": "F",
+        "quantity": 7,
+        "onOrder": 9
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/001.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/05.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/001.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-024",
+    "number": "024",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "STAR KNIT BEANIE",
+    "price": 380,
+    "salePrice": 309,
+    "colors": [
+      "深藍",
+      "灰"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "深藍",
+        "size": "F",
+        "quantity": 14,
+        "onOrder": 9
+      },
+      {
+        "color": "灰",
+        "size": "F",
+        "quantity": 10,
+        "onOrder": 0
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/001.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/002.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/003.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/001.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-025",
+    "number": "025",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "Lettering Beanie",
+    "price": 350,
+    "salePrice": 269,
+    "colors": [
+      "黑",
+      "咖",
+      "灰",
+      "藍"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "F",
+        "quantity": 7,
+        "onOrder": 9
+      },
+      {
+        "color": "咖",
+        "size": "F",
+        "quantity": 2,
+        "onOrder": 9
+      },
+      {
+        "color": "灰",
+        "size": "F",
+        "quantity": 6,
+        "onOrder": 9
+      },
+      {
+        "color": "藍",
+        "size": "F",
+        "quantity": 2,
+        "onOrder": 9
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/08.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/09.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/10.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/11.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/01.jpg"
   },
   {
     "kind": "lucky-bag",

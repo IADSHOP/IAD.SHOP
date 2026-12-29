@@ -1659,6 +1659,249 @@ window.CATALOG = {
       ]
     },
     {
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "headwear",
+      "id": "iad-023",
+      "number": "023",
+      "sort": 23,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "Spray Skullcap",
+      "nameZh": "毛帽 GTO鉚釘",
+      "nameEn": "Spray Skullcap",
+      "price": 290,
+      "salePrice": 249,
+      "referencePrice": null,
+      "discountPercent": 14,
+      "colors": [
+        "黑",
+        "白",
+        "灰"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 3,
+          "onOrder": 9
+        },
+        {
+          "color": "白",
+          "size": "F",
+          "quantity": 2,
+          "onOrder": 9
+        },
+        {
+          "color": "灰",
+          "size": "F",
+          "quantity": 7,
+          "onOrder": 9
+        }
+      ],
+      "stockCount": 12,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "大版型 材質軟貼!\n百搭 男女都可以戴\n新改版！新增立體星星裝飾\n純棉針織超軟!!\n挺度剛好 戴起來不會太緊",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "",
+      "tryOn": "",
+      "sizeGuideImages": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/S1.jpg"
+      ],
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/001.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/05.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/023%20%E6%AF%9B%E5%B8%BD%20GTO%E9%89%9A%E9%87%98/001.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/023 毛帽 GTO鉚釘",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "headwear",
+      "id": "iad-024",
+      "number": "024",
+      "sort": 24,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "STAR KNIT BEANIE",
+      "nameZh": "毛帽 星星 編織",
+      "nameEn": "STAR KNIT BEANIE",
+      "price": 380,
+      "salePrice": 309,
+      "referencePrice": null,
+      "discountPercent": 19,
+      "colors": [
+        "深藍",
+        "灰"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "深藍",
+          "size": "F",
+          "quantity": 14,
+          "onOrder": 9
+        },
+        {
+          "color": "灰",
+          "size": "F",
+          "quantity": 10,
+          "onOrder": 0
+        }
+      ],
+      "stockCount": 24,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "有彈性的棉麻針織冷帽\n棉麻不悶熱\n內裡不會毛茸茸(不會太熱\n四季都可以帶的款式\n貼頭小臉",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/001.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/002.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/003.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/024%20%E6%AF%9B%E5%B8%BD%20%E6%98%9F%E6%98%9F%20%E7%B7%A8%E7%B9%94/001.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/024 毛帽 星星 編織",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "尺寸表",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "headwear",
+      "id": "iad-025",
+      "number": "025",
+      "sort": 25,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "Lettering Beanie",
+      "nameZh": "毛帽 草寫",
+      "nameEn": "Lettering Beanie",
+      "price": 350,
+      "salePrice": 269,
+      "referencePrice": null,
+      "discountPercent": 23,
+      "colors": [
+        "黑",
+        "咖",
+        "灰",
+        "藍"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 7,
+          "onOrder": 9
+        },
+        {
+          "color": "咖",
+          "size": "F",
+          "quantity": 2,
+          "onOrder": 9
+        },
+        {
+          "color": "灰",
+          "size": "F",
+          "quantity": 6,
+          "onOrder": 9
+        },
+        {
+          "color": "藍",
+          "size": "F",
+          "quantity": 2,
+          "onOrder": 9
+        }
+      ],
+      "stockCount": 17,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "貼頭戴法超修飾臉型\n\n羊毛材質有一點厚度不是很薄的帽款",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "",
+      "tryOn": "",
+      "sizeGuideImages": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/S1.jpg"
+      ],
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/09.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/10.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/11.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/025%20%E6%AF%9B%E5%B8%BD%20%E8%8D%89%E5%AF%AB/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/025 毛帽 草寫",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
       "number": "901",
       "name": "IAD LUCKY BAG",
       "brand": "IAD",
