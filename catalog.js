@@ -67,7 +67,7 @@ window.CATALOG = {
       ],
       "missingRequired": [],
       "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-      "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+      "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
       "images": [
         "./assets/menu/lucky-bag-2027.png"
       ],
@@ -133,7 +133,7 @@ window.CATALOG = {
           ],
           "missingRequired": [],
           "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
           "images": [
             "./assets/menu/lucky-bag-2027.png"
           ],
@@ -199,7 +199,7 @@ window.CATALOG = {
           ],
           "missingRequired": [],
           "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
           "images": [
             "./assets/menu/lucky-bag-2027.png"
           ],
@@ -265,7 +265,7 @@ window.CATALOG = {
           ],
           "missingRequired": [],
           "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
           "images": [
             "./assets/menu/lucky-bag-2027.png"
           ],
@@ -329,7 +329,7 @@ window.CATALOG = {
           "legacyIds": [],
           "missingRequired": [],
           "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
           "images": [
             "./assets/menu/lucky-bag-2027.png"
           ],
@@ -393,7 +393,7 @@ window.CATALOG = {
           "legacyIds": [],
           "missingRequired": [],
           "luckyBagNotice": "・福袋內容包含服飾、品牌商品、配件及各類選物，依實際庫存隨機搭配。\n・部分商品為過季、零碼及庫存出清商品。\n・依照您提供的尺寸、身高、體重及風格偏好安排商品，實際商品標示尺寸可能有所不同。\n・F 尺寸以帽款、包包、配件及無固定服飾尺寸的商品為主。\n・商品喜好及其他備註僅供配貨參考，不保證指定商品、顏色及款式。\n・商品總價值以各商品實際原售價計算。\n・福袋為隨機優惠組合，下單前請確認可接受商品內容的隨機性。\n・退換貨依相關法令辦理。\n・數量有限，售完為止。",
-          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。",
+          "luckyBagShipping": "首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n下單後5個工作天內寄出",
           "images": [
             "./assets/menu/lucky-bag-2027.png"
           ],
@@ -2743,9 +2743,9 @@ window.CATALOG = {
       "sort": 31,
       "season": "all",
       "brand": "STUSSY",
-      "name": "CUT OUT LEATHER TRUCKER — 咖",
+      "name": "STÜSSY CUT OUT LEATHER TRUCKER — BROWN",
       "nameZh": "CUT OUT LEATHER TRUCKER — 咖",
-      "nameEn": "CUT OUT LEATHER TRUCKER — 咖",
+      "nameEn": "STÜSSY CUT OUT LEATHER TRUCKER — BROWN",
       "price": 3280,
       "salePrice": 2980,
       "referencePrice": null,
@@ -2804,9 +2804,9 @@ window.CATALOG = {
       "sort": 32,
       "season": "all",
       "brand": "STUSSY",
-      "name": "CUT OUT LEATHER TRUCKER — 黑",
+      "name": "STÜSSY CUT OUT LEATHER TRUCKER — BLACK",
       "nameZh": "CUT OUT LEATHER TRUCKER — 黑",
-      "nameEn": "CUT OUT LEATHER TRUCKER — 黑",
+      "nameEn": "STÜSSY CUT OUT LEATHER TRUCKER — BLACK",
       "price": 3280,
       "salePrice": 2980,
       "referencePrice": null,
@@ -2865,9 +2865,9 @@ window.CATALOG = {
       "sort": 33,
       "season": "all",
       "brand": "STUSSY",
-      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "name": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — MAROON",
       "nameZh": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
-      "nameEn": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "nameEn": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — MAROON",
       "price": 2880,
       "salePrice": 2480,
       "referencePrice": null,
@@ -2926,9 +2926,9 @@ window.CATALOG = {
       "sort": 34,
       "season": "all",
       "brand": "STUSSY",
-      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "name": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — NAVY",
       "nameZh": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
-      "nameEn": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "nameEn": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — NAVY",
       "price": 2880,
       "salePrice": 2480,
       "referencePrice": null,

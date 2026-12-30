@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "f374751892c4b69f90dc";
+export const CATALOG_VERSION = "0c857e56363fc4b740f1";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1341,7 +1341,7 @@ export const PRODUCTS = [
     "number": "031",
     "brand": "STUSSY",
     "season": "all",
-    "name": "CUT OUT LEATHER TRUCKER — 咖",
+    "name": "STÜSSY CUT OUT LEATHER TRUCKER — BROWN",
     "price": 3280,
     "salePrice": 2980,
     "colors": [
@@ -1372,7 +1372,7 @@ export const PRODUCTS = [
     "number": "032",
     "brand": "STUSSY",
     "season": "all",
-    "name": "CUT OUT LEATHER TRUCKER — 黑",
+    "name": "STÜSSY CUT OUT LEATHER TRUCKER — BLACK",
     "price": 3280,
     "salePrice": 2980,
     "colors": [
@@ -1403,7 +1403,7 @@ export const PRODUCTS = [
     "number": "033",
     "brand": "STUSSY",
     "season": "all",
-    "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+    "name": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — MAROON",
     "price": 2880,
     "salePrice": 2480,
     "colors": [
@@ -1434,7 +1434,7 @@ export const PRODUCTS = [
     "number": "034",
     "brand": "STUSSY",
     "season": "all",
-    "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+    "name": "STÜSSY × NEW ERA 9TWENTY WASHED BASIC TRUCKER — NAVY",
     "price": 2880,
     "salePrice": 2480,
     "colors": [
