@@ -79,7 +79,7 @@ function guideContent(text,pictures,warnings){
 }
 export function buildCatalog(root=process.cwd(),{includeLaunchBags=false,onlyNumbers,additionalSource}={}){
  const group=path.join(root,SOURCE_FOLDER);
- const readDirs=base=>fs.readdirSync(base,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d{3,}(?:\s|$)/.test(d.name)&&!retiredProductNumbers.includes(String(parseInt(d.name)).padStart(3,'0'))).map(d=>({name:d.name,base}));
+ const readDirs=base=>fs.readdirSync(base,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d{3,}(?:\s|$)/.test(d.name)&&parseInt(d.name)!==904&&!retiredProductNumbers.includes(String(parseInt(d.name)).padStart(3,'0'))).map(d=>({name:d.name,base}));
  const dirs=[...readDirs(group),...(additionalSource?readDirs(additionalSource):[])].filter(d=>!onlyNumbers||onlyNumbers.includes(parseInt(d.name))).sort((a,b)=>parseInt(a.name)-parseInt(b.name));
  const used=new Set();let previous=[];try{previous=JSON.parse(fs.readFileSync(path.join(root,'catalog.js'),'utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,'')).all||[];}catch{}
  const products=dirs.map(d=>{

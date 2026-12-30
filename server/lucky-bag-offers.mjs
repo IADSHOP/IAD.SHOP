@@ -9,7 +9,7 @@ export const luckyBagNotice2027="・福袋內容包含服飾、品牌商品、�
 export const luckyBagShipping2027='首次購物滿 NT$299 店到店免運\n第二次購物起，滿 NT$999 店到店免運\n未滿免運門檻：店到店 NT$70\n宅配運費 NT$150\n\n出貨時間依商品頁面標示為準，自付款完成後起算，不含例假日及國定假日。';
 export function make2027Bags(){
  const sizes=['S','M','L','XL','XXL','F'];
- return [[699,1000,0],[1888,4000,1],[2980,7000,2],[6880,15000,4],[10000,30000,8]].map(([price,guaranteedValue,minimumStussy],index)=>{
+ return [[699,1000,0],[1888,3500,1],[2980,6000,2],[6880,15000,4],[10000,25000,8]].map(([price,guaranteedValue,minimumStussy],index)=>{
   const level=String(index+1).padStart(2,'0'),image='./assets/menu/lucky-bag-2027.png';
   return {number:String(904+index),id:'lucky-bag-2027-lv'+level,sort:904+index,season:'all',kind:'lucky-bag',stockMode:'bag-quota',
    name:'2027 LUCKY BAG — LV.'+level,brand:'IAD',price,salePrice:null,guaranteedValue,minimumStussy,
@@ -21,7 +21,7 @@ export function make2027Bags(){
 
 export function makeUnifiedBag(tiers=make2027Bags()){
  const first=tiers[0];
- return {...first,id:'lucky-bag-2027',name:'2027 LUCKY BAG',sort:0,tiers,
+ return {...first,id:'lucky-bag-2027',name:'2027 LUCKY BAG',sort:0,source:'商品資訊/904 2027 LUCKY BAG',tiers,
   legacyIds:[...tiers.map(tier=>tier.id),...tiers.flatMap(tier=>tier.legacyIds)]};
 }
 

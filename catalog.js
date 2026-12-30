@@ -150,7 +150,7 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 1888,
           "salePrice": null,
-          "guaranteedValue": 4000,
+          "guaranteedValue": 3500,
           "minimumStussy": 1,
           "colors": [],
           "sizes": [
@@ -216,7 +216,7 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 2980,
           "salePrice": null,
-          "guaranteedValue": 7000,
+          "guaranteedValue": 6000,
           "minimumStussy": 2,
           "colors": [],
           "sizes": [
@@ -346,7 +346,7 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 10000,
           "salePrice": null,
-          "guaranteedValue": 30000,
+          "guaranteedValue": 25000,
           "minimumStussy": 8,
           "colors": [],
           "sizes": [
@@ -399,7 +399,8 @@ window.CATALOG = {
           ],
           "coverImage": "./assets/menu/lucky-bag-2027.png"
         }
-      ]
+      ],
+      "source": "商品資訊/904 2027 LUCKY BAG"
     },
     {
       "id": "iad-001",
@@ -989,8 +990,6 @@ window.CATALOG = {
       "tryOn": "",
       "condition": "全新品",
       "images": [
-        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
-        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
@@ -998,11 +997,9 @@ window.CATALOG = {
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.jpg",
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
         "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
-        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
-        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
-        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp"
       ],
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
       "cutoutImage": null,
       "source": "商品資訊/010 YSL 三折皮包",
       "sourceFiles": [

@@ -58,7 +58,8 @@
       ],
       "stockMode": "bag-quota",
       "purchasable": false,
-      "missingRequired": []
+      "missingRequired": [],
+      "source": "商品資訊/904 2027 LUCKY BAG"
     },
     {
       "number": "001",
@@ -368,8 +369,8 @@
       "sourceFiles": [
         "商品.txt"
       ],
-      "images": 12,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
+      "images": 8,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
       "price": 21700,
       "salePrice": 13680,
       "colors": [
