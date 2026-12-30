@@ -2697,8 +2697,8 @@ window.CATALOG = {
       "purchasable": true,
       "missingRequired": [],
       "warnings": [],
-      "description": "",
-      "material": "",
+      "description": "STÜSSY 溫哥華限定款。寬鬆版型，採 430 g/m² 重磅刷毛棉混紡，搭配 YKK 拉鍊。左胸與背面印有 STÜSSY Basic 標誌。",
+      "material": "75% 棉、25% 聚酯纖維。",
       "fit": "",
       "delivery": "",
       "sizeGuide": "L\n胸寬64\n衣長74\n袖長66\n肩寬58",
@@ -2727,8 +2727,6 @@ window.CATALOG = {
       ],
       "legacyIds": [],
       "missingOptional": [
-        "商品介紹",
-        "材質",
         "版型",
         "備貨／配送說明"
       ]

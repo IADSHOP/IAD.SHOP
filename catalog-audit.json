@@ -1467,8 +1467,6 @@
       "purchasable": true,
       "missingRequired": [],
       "missingOptional": [
-        "商品介紹",
-        "材質",
         "版型",
         "備貨／配送說明"
       ],
