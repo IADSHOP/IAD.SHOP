@@ -150,7 +150,7 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 1888,
           "salePrice": null,
-          "guaranteedValue": 3500,
+          "guaranteedValue": 4000,
           "minimumStussy": 1,
           "colors": [],
           "sizes": [
@@ -216,7 +216,7 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 2980,
           "salePrice": null,
-          "guaranteedValue": 6000,
+          "guaranteedValue": 7000,
           "minimumStussy": 2,
           "colors": [],
           "sizes": [
@@ -283,7 +283,7 @@ window.CATALOG = {
           "price": 6880,
           "salePrice": null,
           "guaranteedValue": 15000,
-          "minimumStussy": 4,
+          "minimumStussy": 3,
           "colors": [],
           "sizes": [
             "S",
@@ -346,8 +346,8 @@ window.CATALOG = {
           "brand": "IAD",
           "price": 10000,
           "salePrice": null,
-          "guaranteedValue": 25000,
-          "minimumStussy": 8,
+          "guaranteedValue": 30000,
+          "minimumStussy": 5,
           "colors": [],
           "sizes": [
             "S",

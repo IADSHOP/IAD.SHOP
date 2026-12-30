@@ -62,7 +62,7 @@ test('explicit supply choices reserve, pay and release independently with protec
 test('2027 bags require shipping, enforce shared size quota and retain fit details',async()=>{
  const s=setup(),{make2027Bags}=await import('../server/lucky-bag-offers.mjs');
  const bags=make2027Bags(),bag=bags[0];s.products.push(...bags);
- assert.deepEqual(bags.map(p=>[p.price,p.guaranteedValue,p.minimumStussy]),[[699,1000,0],[1888,3500,1],[2980,6000,2],[6880,15000,4],[10000,25000,8]]);
+ assert.deepEqual(bags.map(p=>[p.price,p.guaranteedValue,p.minimumStussy]),[[699,1000,0],[1888,4000,1],[2980,7000,2],[6880,15000,3],[10000,30000,5]]);
  const line={productId:bag.id,season:'all',size:'M',color:'',quantity:1,preferences:{style:'中性',height:'170',weight:'65',bottomSize:'W30',remarks:'深色'}};
  const edit={productId:bag.id,inventory:[{color:'',size:'M',quantity:2},{color:'',size:'F',quantity:1}]};
  await s.service.perform('adminSaveSupply',{...edit,revision:0});
@@ -75,6 +75,7 @@ test('2027 bags require shipping, enforce shared size quota and retain fit detai
  assert.deepEqual(f.items[0].preferences,{style:'中性',remarks:'深色'});
  const p=s.payload();p.items=[line,other];p.expectedTotal=1398;
  const order=await s.service.perform('createOrder',p);assert.equal(order.items[0].preferences.height,'170 cm');
+ assert.equal(order.items[0].guaranteedValue,1000);assert.equal(order.items[0].minimumStussy,0);
  assert.equal(order.items[0].shippingEstimate,'隔離測試出貨');assert.equal(order.items[1].preferences.style,'男性');
  assert.equal((await s.service.perform('createOrder',p)).orderId,order.orderId);
  assert.equal(s.service.stock().find(p=>p.id===bag.id).inventory.find(v=>v.size==='M').quantity,0);

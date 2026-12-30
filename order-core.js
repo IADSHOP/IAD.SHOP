@@ -126,7 +126,7 @@ globalThis.OrderCore = (() => {
       const unitPrice = Number(p.salePrice || p.price);
       if (!Number.isSafeInteger(unitPrice) || unitPrice < 1) fail('UNAVAILABLE_PRODUCT',`${p.name} 尚未開放購買`);
       if(p.kind==='lucky-bag'&&p.stockMode!=='bag-quota'){for(const [key,allowed] of Object.entries(p.preferenceOptions||{})){const value=item.preferences?.[key];if(value!==undefined){if(!Array.isArray(allowed)||!allowed.includes(value))fail('INVALID_OPTION','福袋偏好選項無效');preferences[key]=value;}}}
-      return {...(Object.keys(preferences).length?{preferences}:{}),...(offer?{fulfillmentType:offer.type,shippingEstimate:p.stockMode==='bag-quota'?p.shippingWindow:offer.eta}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
+      return {...(p.stockMode==='bag-quota'&&p.guaranteedValue!==undefined?{guaranteedValue:p.guaranteedValue,minimumStussy:p.minimumStussy}:{}),...(Object.keys(preferences).length?{preferences}:{}),...(offer?{fulfillmentType:offer.type,shippingEstimate:p.stockMode==='bag-quota'?p.shippingWindow:offer.eta}:{}),productId:p.id, productNumber:p.number||p.id, season:p.season, productName:p.name, color, size, quantity, unitPrice, subtotal:unitPrice * quantity, image:p.coverImage || p.images[0]};
     });
     const subtotal = items.reduce((sum,p) => sum + p.subtotal,0);
     const shippingFee = shipping(subtotal,method,freeThreshold), total = subtotal + shippingFee;

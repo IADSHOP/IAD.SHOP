@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "ffccab154d3c36acb2f2";
+export const CATALOG_VERSION = "67d5329b503b793d0e44";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1460,6 +1460,8 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
+    "guaranteedValue": 1000,
+    "minimumStussy": 0,
     "stockMode": "bag-quota",
     "id": "lucky-bag-2027-lv01",
     "number": "904",
@@ -1518,6 +1520,8 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
+    "guaranteedValue": 4000,
+    "minimumStussy": 1,
     "stockMode": "bag-quota",
     "id": "lucky-bag-2027-lv02",
     "number": "905",
@@ -1576,6 +1580,8 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
+    "guaranteedValue": 7000,
+    "minimumStussy": 2,
     "stockMode": "bag-quota",
     "id": "lucky-bag-2027-lv03",
     "number": "906",
@@ -1634,6 +1640,8 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
+    "guaranteedValue": 15000,
+    "minimumStussy": 3,
     "stockMode": "bag-quota",
     "id": "lucky-bag-2027-lv04",
     "number": "907",
@@ -1692,6 +1700,8 @@ export const PRODUCTS = [
   {
     "kind": "lucky-bag",
     "preferenceOptions": {},
+    "guaranteedValue": 30000,
+    "minimumStussy": 5,
     "stockMode": "bag-quota",
     "id": "lucky-bag-2027-lv05",
     "number": "908",
