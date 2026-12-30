@@ -2659,7 +2659,7 @@ window.CATALOG = {
         "hoodie",
         "hood"
       ],
-      "supplyMode": "ORDER_ONLY",
+      "supplyMode": "STOCK",
       "productType": "outerwear",
       "id": "iad-030",
       "number": "030",
@@ -2670,9 +2670,9 @@ window.CATALOG = {
       "nameZh": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
       "nameEn": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
       "price": 7180,
-      "salePrice": 5680,
+      "salePrice": 5980,
       "referencePrice": null,
-      "discountPercent": 21,
+      "discountPercent": 17,
       "colors": [
         "黑",
         "深藍"
@@ -2684,17 +2684,15 @@ window.CATALOG = {
         {
           "color": "黑",
           "size": "L",
-          "quantity": 0,
-          "onOrder": 1
+          "quantity": 1
         },
         {
           "color": "深藍",
           "size": "L",
-          "quantity": 0,
-          "onOrder": 1
+          "quantity": 1
         }
       ],
-      "stockCount": 0,
+      "stockCount": 2,
       "unknownVariants": [],
       "purchasable": true,
       "missingRequired": [],

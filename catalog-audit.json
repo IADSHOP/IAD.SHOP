@@ -1443,7 +1443,7 @@
       "images": 11,
       "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg",
       "price": 7180,
-      "salePrice": 5680,
+      "salePrice": 5980,
       "colors": [
         "黑",
         "深藍"
@@ -1455,17 +1455,15 @@
         {
           "color": "黑",
           "size": "L",
-          "quantity": 0,
-          "onOrder": 1
+          "quantity": 1
         },
         {
           "color": "深藍",
           "size": "L",
-          "quantity": 0,
-          "onOrder": 1
+          "quantity": 1
         }
       ],
-      "supplyMode": "ORDER_ONLY",
+      "supplyMode": "STOCK",
       "purchasable": true,
       "missingRequired": [],
       "missingOptional": [

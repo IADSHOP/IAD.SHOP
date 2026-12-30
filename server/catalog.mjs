@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "0c857e56363fc4b740f1";
+export const CATALOG_VERSION = "ffccab154d3c36acb2f2";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1290,14 +1290,14 @@ export const PRODUCTS = [
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg"
   },
   {
-    "supplyMode": "ORDER_ONLY",
+    "supplyMode": "STOCK",
     "id": "iad-030",
     "number": "030",
     "brand": "STUSSY",
     "season": "all",
     "name": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
     "price": 7180,
-    "salePrice": 5680,
+    "salePrice": 5980,
     "colors": [
       "黑",
       "深藍"
@@ -1309,14 +1309,12 @@ export const PRODUCTS = [
       {
         "color": "黑",
         "size": "L",
-        "quantity": 0,
-        "onOrder": 1
+        "quantity": 1
       },
       {
         "color": "深藍",
         "size": "L",
-        "quantity": 0,
-        "onOrder": 1
+        "quantity": 1
       }
     ],
     "purchasable": true,
