@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "67d5329b503b793d0e44";
+export const CATALOG_VERSION = "926fc9b6c6c615224d5d";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1456,6 +1456,137 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/03.avif"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-035",
+    "number": "035",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "POLKA DOT TOTE BAG",
+    "price": 490,
+    "salePrice": 380,
+    "colors": [
+      "點點"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "點點",
+        "size": "F",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/02.jpeg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/03.jpeg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/04.jpeg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-036",
+    "number": "036",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "SHERPA TOTE",
+    "price": 490,
+    "salePrice": 380,
+    "colors": [
+      "點點"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "點點",
+        "size": "F",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/03.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-038",
+    "number": "038",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "STÜSSY STAND FIRM TEE — WHITE",
+    "price": 2680,
+    "salePrice": 2380,
+    "colors": [
+      "白"
+    ],
+    "sizes": [
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "白",
+        "size": "L",
+        "quantity": 1
+      },
+      {
+        "color": "白",
+        "size": "XL",
+        "quantity": 0
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/02.webp"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-039",
+    "number": "039",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "STÜSSY STAND FIRM TEE — BLACK",
+    "price": 2680,
+    "salePrice": 2380,
+    "colors": [
+      "黑"
+    ],
+    "sizes": [
+      "L",
+      "XL"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "L",
+        "quantity": 1
+      },
+      {
+        "color": "黑",
+        "size": "XL",
+        "quantity": 0
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/01.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/02.webp"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/01.webp"
   },
   {
     "kind": "lucky-bag",

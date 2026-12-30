@@ -2974,6 +2974,287 @@ window.CATALOG = {
         "試穿資訊",
         "備貨／配送說明"
       ]
+    },
+    {
+      "supplyMode": "STOCK",
+      "productType": "accessories",
+      "id": "iad-035",
+      "number": "035",
+      "sort": 35,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "POLKA DOT TOTE BAG",
+      "nameZh": "POLKA DOT TOTE BAG",
+      "nameEn": "POLKA DOT TOTE BAG",
+      "price": 490,
+      "salePrice": 380,
+      "referencePrice": null,
+      "discountPercent": 22,
+      "colors": [
+        "點點"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "點點",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "超大\n\n微微真實紋路皮革\n\n很能裝!",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "39*43*19 肩帶長約55CM",
+      "sizeInfo": "39*43*19 肩帶長約55CM",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/02.jpeg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/03.jpeg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/04.jpeg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/035%20POLKA%20DOT%20TOTE%20BAG/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/035 POLKA DOT TOTE BAG",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "STOCK",
+      "productType": "accessories",
+      "id": "iad-036",
+      "number": "036",
+      "sort": 36,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "SHERPA TOTE",
+      "nameZh": "SHERPA TOTE",
+      "nameEn": "SHERPA TOTE",
+      "price": 490,
+      "salePrice": 380,
+      "referencePrice": null,
+      "discountPercent": 22,
+      "colors": [
+        "點點"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "點點",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "冬季必備的毛絨包\n\n寬肩背帶更舒適",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "",
+      "sizeInfo": "",
+      "fitReport": "MODEL 165/54",
+      "tryOn": "MODEL 165/54",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/03.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/036%20SHERPA%20TOTE/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/036 SHERPA TOTE",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "尺寸表",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt",
+        "寬鬆",
+        "oversized",
+        "loose fit",
+        "針織",
+        "knit",
+        "白色",
+        "白",
+        "white"
+      ],
+      "supplyMode": "STOCK",
+      "productType": "tops",
+      "id": "iad-038",
+      "number": "038",
+      "sort": 38,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "STÜSSY STAND FIRM TEE — WHITE",
+      "nameZh": "STÜSSY STAND FIRM TEE — WHITE",
+      "nameEn": "STÜSSY STAND FIRM TEE — WHITE",
+      "price": 2680,
+      "salePrice": 2380,
+      "referencePrice": null,
+      "discountPercent": 11,
+      "colors": [
+        "白"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "白",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "白",
+          "size": "XL",
+          "quantity": 0
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "寬鬆版型短袖 T 恤，採用 6.5 oz 顏料染純棉針織布，搭配羅紋圓領與前後印花。每件染色略有差異，洗後可能褪色或掉色。",
+      "material": "100% 棉",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "M 衣長 72 胸寬54 袖長22 (推薦175/65以下)\n\nL 衣長 75 胸寬59.5 袖長24 (推薦180以下)\n\nXL 衣長77.5 胸寬65 袖長25.5 (推薦180~195)",
+      "sizeInfo": "M 衣長 72 胸寬54 袖長22 (推薦175/65以下)\n\nL 衣長 75 胸寬59.5 袖長24 (推薦180以下)\n\nXL 衣長77.5 胸寬65 袖長25.5 (推薦180~195)",
+      "fitReport": "170/67 穿M合身剛好(不會憋)  L 微寬鬆\n\n179/69 穿L寬鬆\n\n165/49 穿L寬鬆\n\n162/48 穿L寬鬆",
+      "tryOn": "170/67 穿M合身剛好(不會憋)  L 微寬鬆\n\n179/69 穿L寬鬆\n\n165/49 穿L寬鬆\n\n162/48 穿L寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/02.webp"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/038%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20WHITE/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/038 STÜSSY STAND FIRM TEE — WHITE",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "searchTags": [
+        "短袖",
+        "短t",
+        "t恤",
+        "tee",
+        "t shirt",
+        "寬鬆",
+        "oversized",
+        "loose fit",
+        "針織",
+        "knit",
+        "黑色",
+        "黑",
+        "black"
+      ],
+      "supplyMode": "STOCK",
+      "productType": "tops",
+      "id": "iad-039",
+      "number": "039",
+      "sort": 39,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "STÜSSY STAND FIRM TEE — BLACK",
+      "nameZh": "STÜSSY STAND FIRM TEE — BLACK",
+      "nameEn": "STÜSSY STAND FIRM TEE — BLACK",
+      "price": 2680,
+      "salePrice": 2380,
+      "referencePrice": null,
+      "discountPercent": 11,
+      "colors": [
+        "黑"
+      ],
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "color": "黑",
+          "size": "XL",
+          "quantity": 0
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "寬鬆版型短袖 T 恤，採用 6.5 oz 顏料染純棉針織布，搭配羅紋圓領與前後印花。每件染色略有差異，洗後可能褪色或掉色。",
+      "material": "100% 棉",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "M 衣長 72 胸寬54 袖長22 (推薦175/65以下)\n\nL 衣長 75 胸寬59.5 袖長24 (推薦180以下)\n\nXL 衣長77.5 胸寬65 袖長25.5 (推薦180~195)",
+      "sizeInfo": "M 衣長 72 胸寬54 袖長22 (推薦175/65以下)\n\nL 衣長 75 胸寬59.5 袖長24 (推薦180以下)\n\nXL 衣長77.5 胸寬65 袖長25.5 (推薦180~195)",
+      "fitReport": "170/67 穿M合身剛好(不會憋)  L 微寬鬆\n\n179/69 穿L寬鬆\n\n165/49 穿L寬鬆\n\n162/48 穿L寬鬆",
+      "tryOn": "170/67 穿M合身剛好(不會憋)  L 微寬鬆\n\n179/69 穿L寬鬆\n\n165/49 穿L寬鬆\n\n162/48 穿L寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/01.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/02.webp"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/01.webp",
+      "cutoutImage": null,
+      "source": "商品資訊/039 STÜSSY STAND FIRM TEE — BLACK",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "備貨／配送說明"
+      ]
     }
   ]
 };
