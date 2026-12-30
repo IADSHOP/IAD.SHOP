@@ -42,7 +42,7 @@ function syncIadStock() {
       if (status==='售罄') sold.push([no,p.name,status,time]);
       for (const color of p.colors||[]) for (const size of p.sizes||[]) {
         const variant=p.inventory.find(v=>v.color===color&&v.size===size);
-        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':[variant.quantity>0?'現貨':'',variant.onOrder>0?'預訂':'',variant.preOrder>0?'預購':''].filter(Boolean).join(' / ')||'售罄',time,variant?.onOrder!==undefined&&(!p.supplyMode||p.supplyMode==='STOCK_AND_ORDER')?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined&&(!p.supplyMode||p.supplyMode==='PREORDER')?'是':'否',variant?.preOrder??'',variant?.reserved?.physical??'',variant?.reserved?.onOrder??'',variant?.reserved?.preOrder??'']);
+        sku.push([no,color,size,variant?variant.quantity:'',!variant?'待確認':[variant.quantity>0?'現貨':'',variant.onOrder>0?'預訂':'',variant.preOrder>0?'預購':''].filter(Boolean).join(' / ')||'售罄',time,variant?.onOrder!==undefined&&(!p.supplyMode||['STOCK_AND_ORDER','ORDER_ONLY'].includes(p.supplyMode))?'是':'否',variant?.onOrder??'',variant?.preOrder!==undefined&&(!p.supplyMode||p.supplyMode==='PREORDER')?'是':'否',variant?.preOrder??'',variant?.reserved?.physical??'',variant?.reserved?.onOrder??'',variant?.reserved?.preOrder??'']);
       }
     }
     for (const p of data.retired||[]) sold.push([String(p.number),p.name,'已售出／下架',time]);

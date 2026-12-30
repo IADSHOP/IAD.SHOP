@@ -15,7 +15,7 @@ const natural=(a,b)=>a.localeCompare(b,'en',{numeric:true});
 export function parseSupplyText(raw,colors,sizes,inventory,warnings){
  const label=raw.match(/^[ \t]*商品類型[ \t]*[：:][ \t]*(.+)$/m)?.[1]?.trim().replace(/[ \t]/g,'').replace('＋','+').replace('預定','預訂').replace(/商品$/,'');
  if(label===undefined)return undefined;
- const modes={'現貨':'STOCK','現貨+預訂':'STOCK_AND_ORDER','預購':'PREORDER'};
+ const modes={'預訂':'ORDER_ONLY','現貨':'STOCK','現貨+預訂':'STOCK_AND_ORDER','預購':'PREORDER'};
  if(!Object.hasOwn(modes,label)){warnings.push('商品供貨類型待確認');return undefined;}
  const mode=modes[label], rows=new Map(inventory.map(v=>[JSON.stringify([v.color,v.size]),v]));
  function update(color,size,field,value){
@@ -38,7 +38,7 @@ export function parseSupplyText(raw,colors,sizes,inventory,warnings){
   else if(line&&active)blocks.get(active).push(line);
  }
  const skuColors=colors.length?colors:[''],skuSizes=sizes.length?sizes:[''];
- for(const [title,field,enabled] of [['現貨','quantity',mode!=='PREORDER'],['預訂','onOrder',mode==='STOCK_AND_ORDER'],['預購','preOrder',mode==='PREORDER']]){
+ for(const [title,field,enabled] of [['現貨','quantity',mode==='STOCK'||mode==='STOCK_AND_ORDER'],['預訂','onOrder',['STOCK_AND_ORDER','ORDER_ONLY'].includes(mode)],['預購','preOrder',mode==='PREORDER']]){
   if(!enabled)continue;
   const block=blocks.get(title);
   if(!block)continue;
@@ -168,7 +168,7 @@ export function buildCatalog(root=process.cwd(),{includeLaunchBags=false,onlyNum
    if(unknownVariants.length||inventoryWarnings.length)missingRequired.push('完整的福袋規格庫存');
    if(reservedOffer&&(salePrice||originalPrice)!==reservedOffer.price)missingRequired.push('確認福袋售價');
   }
-  const purchasable=!missingRequired.length&&inventory.some(v=>(supplyMode!=='PREORDER'&&v.quantity>0)||((!supplyMode||supplyMode==='STOCK_AND_ORDER')&&v.onOrder>0)||((!supplyMode||supplyMode==='PREORDER')&&v.preOrder>0));
+  const purchasable=!missingRequired.length&&inventory.some(v=>(supplyMode!=='PREORDER'&&v.quantity>0)||((!supplyMode||['STOCK_AND_ORDER','ORDER_ONLY'].includes(supplyMode))&&v.onOrder>0)||((!supplyMode||supplyMode==='PREORDER')&&v.preOrder>0));
   const productType=globalThis.IAD_COLLECTIONS.resolveProductType({kind:meta.kind,category:meta.category,name,nameZh,nameEn,description},explicitType||line('商品大分類')||line('商品分類')||line('大分類')||line('分類'));
   if(!luckyBag&&!productType)warnings.push('商品大分類待確認');
   const code=line('編號')||meta.code;

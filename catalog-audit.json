@@ -1,16 +1,19 @@
 {
   "source": "商品資訊",
-  "count": 24,
+  "count": 26,
   "missingNumbers": [
     "007",
     "008",
-    "011"
+    "011",
+    "027",
+    "028"
   ],
   "products": [
     {
       "number": "904",
       "name": "2027 LUCKY BAG",
       "brand": "IAD",
+      "source": "商品資訊/904 2027 LUCKY BAG",
       "images": 1,
       "coverImage": "./assets/menu/lucky-bag-2027.png",
       "price": 699,
@@ -58,8 +61,7 @@
       ],
       "stockMode": "bag-quota",
       "purchasable": false,
-      "missingRequired": [],
-      "source": "商品資訊/904 2027 LUCKY BAG"
+      "missingRequired": []
     },
     {
       "number": "001",
@@ -1355,6 +1357,121 @@
         "材質",
         "版型",
         "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "029",
+      "name": "STÜSSY BOXER BRIEFS",
+      "brand": "STÜSSY",
+      "productType": "bottoms",
+      "source": "商品資訊/029 STÜSSY BOXER BRIEFS",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 10,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg",
+      "price": 680,
+      "salePrice": 509,
+      "colors": [
+        "黑",
+        "灰"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "S",
+          "quantity": 6,
+          "onOrder": 6
+        },
+        {
+          "color": "黑",
+          "size": "M",
+          "quantity": 3,
+          "onOrder": 6
+        },
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 4,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 6
+        }
+      ],
+      "supplyMode": "STOCK_AND_ORDER",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "030",
+      "name": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "brand": "STUSSY",
+      "productType": "outerwear",
+      "source": "商品資訊/030 STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 11,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg",
+      "price": 7180,
+      "salePrice": 5680,
+      "colors": [
+        "黑",
+        "深藍"
+      ],
+      "sizes": [
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 1
+        },
+        {
+          "color": "深藍",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "商品介紹",
+        "材質",
+        "版型",
         "備貨／配送說明"
       ],
       "warnings": []

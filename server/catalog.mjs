@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "a6c779bb708f5524eb93";
+export const CATALOG_VERSION = "cf3c520ab3ed4abe70c7";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -278,8 +278,6 @@ export const PRODUCTS = [
     "inventory": [],
     "purchasable": false,
     "images": [
-      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg",
-      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01KDBxHOup5WC1chua_!!2208438655427-0-cib.jpg",
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.webp",
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztk-mg5ejaost1cb2e%40resize_w900_nl.jpg",
@@ -287,11 +285,9 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.jpg",
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztp-mg5eizjluuq44d.webp",
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.jpg",
-      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp",
-      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-820l9-ms4aazqzaqkof5.webp",
-      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134258-81ztq-mi9z4zufebd241.png"
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztq-mg5emsozhd7205%40resize_w900_nl.webp"
     ],
-    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/O1CN01iGCDBYfblRF1chua_!!2208438655427-0-cib.jpg"
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg"
   },
   {
     "id": "iad-012",
@@ -1221,6 +1217,123 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/09.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/026%20%E6%AF%9B%E5%B8%BD%20AIM%20%E7%BE%8A%E6%AF%9B%E6%8D%B2%E9%82%8A/01.jpg"
+  },
+  {
+    "supplyMode": "STOCK_AND_ORDER",
+    "id": "iad-029",
+    "number": "029",
+    "brand": "STÜSSY",
+    "season": "all",
+    "name": "STÜSSY BOXER BRIEFS",
+    "price": 680,
+    "salePrice": 509,
+    "colors": [
+      "黑",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "S",
+        "quantity": 6,
+        "onOrder": 6
+      },
+      {
+        "color": "黑",
+        "size": "M",
+        "quantity": 3,
+        "onOrder": 6
+      },
+      {
+        "color": "黑",
+        "size": "L",
+        "quantity": 4,
+        "onOrder": 6
+      },
+      {
+        "color": "灰",
+        "size": "S",
+        "quantity": 1,
+        "onOrder": 6
+      },
+      {
+        "color": "灰",
+        "size": "M",
+        "quantity": 1,
+        "onOrder": 6
+      },
+      {
+        "color": "灰",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 6
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/03.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/07.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/08.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/09.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/10.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg"
+  },
+  {
+    "supplyMode": "ORDER_ONLY",
+    "id": "iad-030",
+    "number": "030",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+    "price": 7180,
+    "salePrice": 5680,
+    "colors": [
+      "黑",
+      "深藍"
+    ],
+    "sizes": [
+      "L"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 1
+      },
+      {
+        "color": "深藍",
+        "size": "L",
+        "quantity": 0,
+        "onOrder": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/02.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/03.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/04.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/05.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/07.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/08.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/09.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/10.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/11.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg"
   },
   {
     "kind": "lucky-bag",

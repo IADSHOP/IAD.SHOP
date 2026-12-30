@@ -53,7 +53,7 @@ globalThis.OrderCore = (() => {
     PRE_ORDER:{label:'PRE-ORDER｜預購',eta:'約 15–30 個工作日寄出'}
   };
   const fulfillmentFields={IN_STOCK:'quantity',ON_ORDER:'onOrder',PRE_ORDER:'preOrder'};
-  const supplyModes={STOCK:['IN_STOCK'],STOCK_AND_ORDER:['IN_STOCK','ON_ORDER'],PREORDER:['PRE_ORDER']};
+  const supplyModes={ORDER_ONLY:['ON_ORDER'],STOCK:['IN_STOCK'],STOCK_AND_ORDER:['IN_STOCK','ON_ORDER'],PREORDER:['PRE_ORDER']};
   function supplyMode(product){
     if(product.kind==='lucky-bag'||product.stockMode==='manual')return null;
     if(product.supplyMode===null||Object.hasOwn(supplyModes,product.supplyMode))return product.supplyMode;

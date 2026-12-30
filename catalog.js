@@ -2543,6 +2543,197 @@ window.CATALOG = {
         "beanie",
         "skullcap"
       ]
+    },
+    {
+      "searchTags": [
+        "白色",
+        "白",
+        "white"
+      ],
+      "supplyMode": "STOCK_AND_ORDER",
+      "productType": "bottoms",
+      "id": "iad-029",
+      "number": "029",
+      "sort": 29,
+      "season": "all",
+      "brand": "STÜSSY",
+      "name": "STÜSSY BOXER BRIEFS",
+      "nameZh": "STÜSSY BOXER BRIEFS",
+      "nameEn": "STÜSSY BOXER BRIEFS",
+      "price": 680,
+      "salePrice": 509,
+      "referencePrice": null,
+      "discountPercent": 25,
+      "colors": [
+        "黑",
+        "灰"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "S",
+          "quantity": 6,
+          "onOrder": 6
+        },
+        {
+          "color": "黑",
+          "size": "M",
+          "quantity": 3,
+          "onOrder": 6
+        },
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 4,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "S",
+          "quantity": 1,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "M",
+          "quantity": 1,
+          "onOrder": 6
+        },
+        {
+          "color": "灰",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 6
+        }
+      ],
+      "stockCount": 15,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "格紋款內褲組可預購 請私訊\n**********價格為單件不是三件!*********\n\n每月進貨數量有限\n#白色款可預購(不單賣)\n\n\n\n最經典的LOGO平口褲\n超多韓國穿搭KOL 網美女生著用\n男生版型平口內褲\n女生S號首選!\n鬆緊帶扎實 男生34腰內建議也選S",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "S    腰圍24-32 褲口寬9 褲長36 (180/70以下)\n\nM    腰圍26-34 褲口寬9 褲長37 (190/85以下)\n\nL     腰圍28-36 褲口寬9 褲長38 (200/100以下)",
+      "sizeInfo": "S    腰圍24-32 褲口寬9 褲長36 (180/70以下)\n\nM    腰圍26-34 褲口寬9 褲長37 (190/85以下)\n\nL     腰圍28-36 褲口寬9 褲長38 (200/100以下)",
+      "fitReport": "女167/47穿S\n女168/45 穿S\n男170/65 穿S剛好 M也可以\n女174/52 穿S\n男181/66 穿M\n男182/72 穿Ｍ剛好 L也可以\n女165/54 穿S",
+      "tryOn": "女167/47穿S\n女168/45 穿S\n男170/65 穿S剛好 M也可以\n女174/52 穿S\n男181/66 穿M\n男182/72 穿Ｍ剛好 L也可以\n女165/54 穿S",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/03.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/09.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/10.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/029%20ST%C3%9CSSY%20BOXER%20BRIEFS/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/029 STÜSSY BOXER BRIEFS",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "searchTags": [
+        "連帽",
+        "帽t",
+        "連帽衛衣",
+        "連帽上衣",
+        "hoodie",
+        "hood"
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "productType": "outerwear",
+      "id": "iad-030",
+      "number": "030",
+      "sort": 30,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "nameZh": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "nameEn": "STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "price": 7180,
+      "salePrice": 5680,
+      "referencePrice": null,
+      "discountPercent": 21,
+      "colors": [
+        "黑",
+        "深藍"
+      ],
+      "sizes": [
+        "L"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 1
+        },
+        {
+          "color": "深藍",
+          "size": "L",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "L\n胸寬64\n衣長74\n袖長66\n肩寬58",
+      "sizeInfo": "L\n胸寬64\n衣長74\n袖長66\n肩寬58",
+      "fitReport": "同款版型\n圖8 MODEL 167/47 穿XL\n圖9 MODEL 165/55 穿XL\n圖10 MODEL 165/54 穿L\n圖11 MODEL 162/45 穿L",
+      "tryOn": "同款版型\n圖8 MODEL 167/47 穿XL\n圖9 MODEL 165/55 穿XL\n圖10 MODEL 165/54 穿L\n圖11 MODEL 162/45 穿L",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/02.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/03.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/04.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/05.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/07.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/08.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/09.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/10.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/11.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/030 STÜSSY VANCOUVER CHAPTER ZIP HOODIE",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "商品介紹",
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
     }
   ]
 };
