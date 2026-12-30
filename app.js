@@ -326,7 +326,7 @@ function info(){if(view!=='browse'||switching)return;purchaseIntent=null;const p
  if(p.stockMode==='bag-quota'){
   facts.push(['LUCKY BAG｜福袋購買須知',p.luckyBagNotice],['SHIPPING｜配送資訊',p.luckyBagShipping]);
  }else{
- facts.push([fixed.shippingHeading,fixed.shippingNotice+"\n\n"+Object.values(OrderCore.fulfillmentTypes).map(v=>v.label.split("｜")[1]+"商品｜"+v.eta).join("\n")+"\n\n出貨時間皆自付款完成後起算，不含例假日及國定假日。"]);
+ facts.push([fixed.shippingHeading,fixed.shippingDetails||fixed.shippingNotice+"\n\n"+Object.values(OrderCore.fulfillmentTypes).map(v=>v.label.split("｜")[1]+"商品｜"+v.eta).join("\n")+"\n\n出貨時間皆自付款完成後起算，不含例假日及國定假日。"]);
  facts.push(p.kind==='lucky-bag'?['福袋購物須知',fixed.luckyBagNotice]:[fixed.productHeading,fixed.productNotice]);
  }
  openModal(`<div class="info-editorial"><h2 id="modal-title">${esc(listedProduct().name)}</h2><div class="info-price">${productPrices(p)}</div>${p.stockMode==='bag-quota'?`<p>商品總價值超過 ${money(p.guaranteedValue)}</p>${p.minimumStussy?`<p>必含至少 ${p.minimumStussy} 樣 STÜSSY 商品</p>`:''}<p>${esc(p.shippingWindow||'出貨時間待確認')}</p>`:''}${purchaseMarkup(p,selection(),guideSections(p).length>0)}<div class="info-actions"><button class="overlay-action" data-info-purchase="add">加入購物袋</button><button class="overlay-action" data-info-purchase="buy">立即購買 →</button></div><p class="selection-note" role="status"></p>${!p.purchasable?'<p class="stock-note">商品資料尚待確認，暫不開放購買。</p>':''}${facts.map(([label,text])=>`<section class="info-section"><h3>${label}</h3><p>${esc(text)}</p></section>`).join('')}</div>`);

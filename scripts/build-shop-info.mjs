@@ -24,11 +24,14 @@ for(const [i,line] of lines.entries()){
 const product=read('商品葉面固定資訊');
 const heading=product.match(/^NOTICE[^\n]*$/m);
 if(!heading||!/^SHIPPING[^\n]*$/m.test(product))throw Error('商品葉面固定資訊.txt 缺少配送或購物須知標題');
+const shippingHeading=product.match(/^SHIPPING[^\n]*$/m);
+const shippingDetails=product.slice(shippingHeading.index+shippingHeading[0].length,heading.index).trim();
 const content={
  about:{title:'IAD SHOP',links},
  productHeading:heading[0],productNotice:product.slice(heading.index+heading[0].length).trim(),
  luckyBagNotice:read('福袋頁面商品資訊'),
- shippingHeading:product.match(/^SHIPPING[^\n]*$/m)[0],
+ shippingHeading:shippingHeading[0],
+ shippingDetails,
  shippingNotice:`首次購物滿 NT$${shipping.firstStoreThreshold.toLocaleString('en-US')} 店到店免運\n第二次購物起，滿 NT$${shipping.repeatStoreThreshold.toLocaleString('en-US')} 店到店免運\n未滿運費 店到店 NT$${shipping.fees.STORE}\n宅配運費 NT$${shipping.fees.HOME}`
 };
 const settings=fs.readFileSync('shop-settings.js','utf8');

@@ -1,6 +1,6 @@
 {
   "source": "商品資訊",
-  "count": 26,
+  "count": 30,
   "missingNumbers": [
     "007",
     "008",
@@ -1472,6 +1472,154 @@
         "商品介紹",
         "材質",
         "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "031",
+      "name": "CUT OUT LEATHER TRUCKER — 咖",
+      "brand": "STUSSY",
+      "productType": "headwear",
+      "source": "商品資訊/031 CUT OUT LEATHER TRUCKER — 咖",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 3,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/01.webp",
+      "price": 3280,
+      "salePrice": 2980,
+      "colors": [
+        "咖"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "咖",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "032",
+      "name": "CUT OUT LEATHER TRUCKER — 黑",
+      "brand": "STUSSY",
+      "productType": "headwear",
+      "source": "商品資訊/032 CUT OUT LEATHER TRUCKER — 黑",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 3,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/01.webp",
+      "price": 3280,
+      "salePrice": 2980,
+      "colors": [
+        "黑"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "033",
+      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "brand": "STUSSY",
+      "productType": "headwear",
+      "source": "商品資訊/033 STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 3,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/01.avif",
+      "price": 2880,
+      "salePrice": 2480,
+      "colors": [
+        "酒紅"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "酒紅",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "034",
+      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "brand": "STUSSY",
+      "productType": "headwear",
+      "source": "商品資訊/034 STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "images": 3,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp",
+      "price": 2880,
+      "salePrice": 2480,
+      "colors": [
+        "深藍"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "深藍",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "supplyMode": "ORDER_ONLY",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
         "備貨／配送說明"
       ],
       "warnings": []

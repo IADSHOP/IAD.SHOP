@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "cf3c520ab3ed4abe70c7";
+export const CATALOG_VERSION = "f374751892c4b69f90dc";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1334,6 +1334,130 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/11.jpg"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/030%20ST%C3%9CSSY%20VANCOUVER%20CHAPTER%20ZIP%20HOODIE/01.jpg"
+  },
+  {
+    "supplyMode": "ORDER_ONLY",
+    "id": "iad-031",
+    "number": "031",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "CUT OUT LEATHER TRUCKER — 咖",
+    "price": 3280,
+    "salePrice": 2980,
+    "colors": [
+      "咖"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "咖",
+        "size": "F",
+        "quantity": 0,
+        "onOrder": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/01.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/03.webp"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/01.webp"
+  },
+  {
+    "supplyMode": "ORDER_ONLY",
+    "id": "iad-032",
+    "number": "032",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "CUT OUT LEATHER TRUCKER — 黑",
+    "price": 3280,
+    "salePrice": 2980,
+    "colors": [
+      "黑"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "F",
+        "quantity": 0,
+        "onOrder": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/01.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/03.webp"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/01.webp"
+  },
+  {
+    "supplyMode": "ORDER_ONLY",
+    "id": "iad-033",
+    "number": "033",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+    "price": 2880,
+    "salePrice": 2480,
+    "colors": [
+      "酒紅"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "酒紅",
+        "size": "F",
+        "quantity": 0,
+        "onOrder": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/01.avif",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/02.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/03.avif"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/01.avif"
+  },
+  {
+    "supplyMode": "ORDER_ONLY",
+    "id": "iad-034",
+    "number": "034",
+    "brand": "STUSSY",
+    "season": "all",
+    "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+    "price": 2880,
+    "salePrice": 2480,
+    "colors": [
+      "深藍"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "深藍",
+        "size": "F",
+        "quantity": 0,
+        "onOrder": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/02.webp",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/03.avif"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp"
   },
   {
     "kind": "lucky-bag",

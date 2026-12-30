@@ -2734,6 +2734,250 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ]
+    },
+    {
+      "supplyMode": "ORDER_ONLY",
+      "productType": "headwear",
+      "id": "iad-031",
+      "number": "031",
+      "sort": 31,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "CUT OUT LEATHER TRUCKER — 咖",
+      "nameZh": "CUT OUT LEATHER TRUCKER — 咖",
+      "nameEn": "CUT OUT LEATHER TRUCKER — 咖",
+      "price": 3280,
+      "salePrice": 2980,
+      "referencePrice": null,
+      "discountPercent": 9,
+      "colors": [
+        "咖"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "咖",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "低帽身五片式網帽，採做舊皮革，帽前有橢圓形網布鏤空與 STÜSSY 刺繡，後方為透氣網布。預彎帽簷，後扣可調整，男女皆可戴。",
+      "material": "主體 100% 皮革，網布 100% 聚酯纖維。",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F",
+      "sizeInfo": "F",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/01.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/03.webp"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/031%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E5%92%96/01.webp",
+      "cutoutImage": null,
+      "source": "商品資訊/031 CUT OUT LEATHER TRUCKER — 咖",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "ORDER_ONLY",
+      "productType": "headwear",
+      "id": "iad-032",
+      "number": "032",
+      "sort": 32,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "CUT OUT LEATHER TRUCKER — 黑",
+      "nameZh": "CUT OUT LEATHER TRUCKER — 黑",
+      "nameEn": "CUT OUT LEATHER TRUCKER — 黑",
+      "price": 3280,
+      "salePrice": 2980,
+      "referencePrice": null,
+      "discountPercent": 9,
+      "colors": [
+        "黑"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "低帽身五片式網帽，採做舊皮革，帽前有橢圓形網布鏤空與 STÜSSY 刺繡，後方為透氣網布。預彎帽簷，後扣可調整，男女皆可戴。",
+      "material": "主體 100% 皮革，網布 100% 聚酯纖維。",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F",
+      "sizeInfo": "F",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/01.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/03.webp"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/032%20CUT%20OUT%20LEATHER%20TRUCKER%20%E2%80%94%20%E9%BB%91/01.webp",
+      "cutoutImage": null,
+      "source": "商品資訊/032 CUT OUT LEATHER TRUCKER — 黑",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "ORDER_ONLY",
+      "productType": "headwear",
+      "id": "iad-033",
+      "number": "033",
+      "sort": 33,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "nameZh": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "nameEn": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "price": 2880,
+      "salePrice": 2480,
+      "referencePrice": null,
+      "discountPercent": 14,
+      "colors": [
+        "酒紅"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "酒紅",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "STÜSSY × New Era 9TWENTY 六片式網帽，採水洗棉斜紋布與網布拼接。帽前有立體 STÜSSY 刺繡，側邊繡有 New Era 標誌。柔軟帽身搭配預彎帽簷，金屬滑扣可調整。",
+      "material": "主體 100% 棉，網布 100% 聚酯纖維。",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F",
+      "sizeInfo": "F",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/01.avif",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/02.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/03.avif"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/033%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E9%85%92%E7%B4%85/01.avif",
+      "cutoutImage": null,
+      "source": "商品資訊/033 STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 酒紅",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "supplyMode": "ORDER_ONLY",
+      "productType": "headwear",
+      "id": "iad-034",
+      "number": "034",
+      "sort": 34,
+      "season": "all",
+      "brand": "STUSSY",
+      "name": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "nameZh": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "nameEn": "STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "price": 2880,
+      "salePrice": 2480,
+      "referencePrice": null,
+      "discountPercent": 14,
+      "colors": [
+        "深藍"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "深藍",
+          "size": "F",
+          "quantity": 0,
+          "onOrder": 1
+        }
+      ],
+      "stockCount": 0,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "STÜSSY × New Era 9TWENTY 六片式網帽，採水洗棉斜紋布與網布拼接。帽前有立體 STÜSSY 刺繡，側邊繡有 New Era 標誌。柔軟帽身搭配預彎帽簷，金屬滑扣可調整。",
+      "material": "主體 100% 棉，網布 100% 聚酯纖維。",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F",
+      "sizeInfo": "F",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/02.webp",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/03.avif"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/034%20STUSSY%20X%20NEW%20ERA%209TWENTY%20WASHED%20BASIC%20TRUCKER%20%E2%80%94%20%E6%B7%B1%E8%97%8D/01.webp",
+      "cutoutImage": null,
+      "source": "商品資訊/034 STUSSY X NEW ERA 9TWENTY WASHED BASIC TRUCKER — 深藍",
+      "sourceFiles": [
+        "商品資訊.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
     }
   ]
 };
