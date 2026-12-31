@@ -7,7 +7,16 @@ import {orderNumber,newOrderEmails,reportEmail} from '../server/email.mjs';
 const core=globalThis.OrderCore;
 // Isolated fixtures keep checkout tests independent of changing prices and sold-out real products.
 const PRODUCTS=[{id:'test-001',number:'001',season:'all',name:'測試衛衣',price:5980,salePrice:4980,colors:['灰色'],sizes:['L','XL'],inventory:[{color:'灰色',size:'L',quantity:1},{color:'灰色',size:'XL',quantity:1}],purchasable:true,images:['./test.jpg'],coverImage:'./test.jpg'}, {id:'test-003',number:'003',season:'all',name:'測試帽款',price:2080,salePrice:1790,colors:['深藍','霧粉'],sizes:['F'],inventory:[{color:'深藍',size:'F',quantity:1}],purchasable:true,images:['./test.jpg']},{id:'test-unavailable',number:'012',season:'all',name:'待確認商品',price:null,salePrice:null,colors:[],sizes:[],inventory:[],purchasable:false,images:['./test.jpg']}];
-test('exported order catalog contains the same current product prices, options and stock',()=>{const catalog=JSON.parse(fs.readFileSync('catalog.js','utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,''));for(const p of catalog.all){const exported=LIVE_PRODUCTS.find(v=>v.id===p.id);assert.ok(exported);for(const k of ['price','salePrice','colors','sizes','inventory','purchasable'])assert.deepEqual(exported[k],p[k]);}});
+test('exported order catalog contains every purchasable ID, including individual bag tiers',()=>{
+ const catalog=JSON.parse(fs.readFileSync('catalog.js','utf8').replace(/^window\.CATALOG = /,'').replace(/;\s*$/,''));
+ const offered=catalog.all.flatMap(p=>p.tiers||[p]);
+ assert.deepEqual(LIVE_PRODUCTS.map(p=>p.id).sort(),offered.map(p=>p.id).sort());
+ assert.equal(new Set(offered.map(p=>p.id)).size,offered.length);
+ for(const p of offered){
+  const exported=LIVE_PRODUCTS.find(v=>v.id===p.id);
+  for(const k of ['price','salePrice','colors','sizes','inventory','purchasable','guaranteedValue','minimumStussy'])assert.deepEqual(exported[k],p[k],p.id+' '+k);
+ }
+});
 test('incomplete products, unknown variant stock and excess quantities cannot be purchased',()=>{
  for(const p of PRODUCTS.filter(p=>!p.purchasable))assert.throws(()=>core.quote([{productId:p.id,season:p.season,color:p.colors[0]||'',size:p.sizes[0]||'',quantity:1}],PRODUCTS,'STORE'),e=>e.code==='UNAVAILABLE_PRODUCT');
  const p=PRODUCTS.find(p=>p.number==='003');for(const item of [{color:'霧粉',size:'F',quantity:1},{color:'深藍',size:'F',quantity:2}])assert.throws(()=>core.quote([{productId:p.id,season:p.season,...item}],PRODUCTS,'STORE'),e=>e.code==='OUT_OF_STOCK');

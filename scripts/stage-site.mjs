@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {PREVIEW_BAGS,PREVIEW_CATALOG_VERSION} from '../server/preview-catalog.mjs';
+import {stageProductMedia} from './stage-product-media.mjs';
+import {stageShare} from './stage-share.mjs';
 const root=process.cwd(),target=path.resolve(root,'_site');
 if(target!==path.join(root,'_site'))throw Error('Unsafe staging path');
 if(fs.existsSync(target))fs.rmSync(target,{recursive:true});fs.mkdirSync(target);
@@ -21,6 +23,13 @@ for(const file of files){if(file.split(/[/\\]/).includes('封存'))throw Error('
 console.log('Pages staged:',files.size,'public files; original videos, source notes, secrets and server excluded.');
 
 if(process.argv.includes('--storefront'))fs.appendFileSync(path.join(target,'checkout-config.js'),`\nwindow.IAD_CHECKOUT_CONFIG=Object.freeze({...window.IAD_CHECKOUT_CONFIG,orderApiUrl:location.origin+'/orders'});\n`);
+
+if(process.argv.includes('--storefront')&&!preview){
+ const {variants,stats}=await stageProductMedia(context.window.CATALOG.all,target);
+ fs.appendFileSync(path.join(target,'catalog.js'),'window.IAD_PRODUCT_MEDIA = '+JSON.stringify(variants)+';\n');
+ stageShare(context.window.CATALOG.all,context.IAD_COLLECTIONS,variants,target);
+ console.log('WebP derivatives:',stats.length,'details,',stats.filter(v=>v.thumb).length,'thumbnails');
+}
 
 if(preview){
  fs.writeFileSync(path.join(target,'catalog.js'),'window.CATALOG = '+JSON.stringify(context.window.CATALOG)+';\n');
