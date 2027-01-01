@@ -1,5 +1,5 @@
 // Generated public product data; no customer records.
-export const CATALOG_VERSION = "926fc9b6c6c615224d5d";
+export const CATALOG_VERSION = "dfda7dc48aa979ab7fc9";
 export const RULES = {"shipping":{"firstStoreThreshold":299,"repeatStoreThreshold":999,"fees":{"STORE":70,"HOME":150}},"paymentWindowHours":6,"schema":"checkout2-20261207"};
 export const PRODUCTS = [
   {
@@ -1587,6 +1587,73 @@ export const PRODUCTS = [
       "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/02.webp"
     ],
     "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/039%20ST%C3%9CSSY%20STAND%20FIRM%20TEE%20%E2%80%94%20BLACK/01.webp"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-040",
+    "number": "040",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "SILVER DOT BAG",
+    "price": 490,
+    "salePrice": 380,
+    "colors": [
+      "點點"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "點點",
+        "size": "F",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/01.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/03.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/04.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/05.png",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/06.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/01.png"
+  },
+  {
+    "supplyMode": "STOCK",
+    "id": "iad-041",
+    "number": "041",
+    "brand": "SELECT",
+    "season": "all",
+    "name": "RAIDERS COACH JACKET",
+    "price": 1480,
+    "salePrice": 1080,
+    "colors": [
+      "黑"
+    ],
+    "sizes": [
+      "F"
+    ],
+    "inventory": [
+      {
+        "color": "黑",
+        "size": "F",
+        "quantity": 1
+      }
+    ],
+    "purchasable": true,
+    "images": [
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/01.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/02.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/03.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/04.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/05.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/06.jpg",
+      "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/07.jpg"
+    ],
+    "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/01.jpg"
   },
   {
     "kind": "lucky-bag",

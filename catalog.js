@@ -3262,6 +3262,149 @@ window.CATALOG = {
         "版型",
         "備貨／配送說明"
       ]
+    },
+    {
+      "supplyMode": "STOCK",
+      "productType": "accessories",
+      "id": "iad-040",
+      "number": "040",
+      "sort": 40,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "SILVER DOT BAG",
+      "nameZh": "SILVER DOT BAG",
+      "nameEn": "SILVER DOT BAG",
+      "price": 490,
+      "salePrice": 380,
+      "referencePrice": null,
+      "discountPercent": 22,
+      "colors": [
+        "點點"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "點點",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "光澤 皮質面料感 很時髦!!超好搭 超好裝",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "35*40CM",
+      "sizeInfo": "35*40CM",
+      "fitReport": "",
+      "tryOn": "",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/01.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/03.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/04.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/05.png",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/06.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/01.png",
+      "cutoutImage": null,
+      "source": "商品資訊/040 SILVER DOT BAG",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ]
+    },
+    {
+      "searchTags": [
+        "連帽",
+        "帽t",
+        "連帽衛衣",
+        "連帽上衣",
+        "hoodie",
+        "hood",
+        "寬鬆",
+        "oversized",
+        "loose fit",
+        "外套",
+        "夾克",
+        "jacket",
+        "outerwear"
+      ],
+      "supplyMode": "STOCK",
+      "productType": "outerwear",
+      "id": "iad-041",
+      "number": "041",
+      "sort": 41,
+      "season": "all",
+      "brand": "SELECT",
+      "name": "RAIDERS COACH JACKET",
+      "nameZh": "RAIDERS COACH JACKET",
+      "nameEn": "RAIDERS COACH JACKET",
+      "price": 1480,
+      "salePrice": 1080,
+      "referencePrice": null,
+      "discountPercent": 27,
+      "colors": [
+        "黑"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "stockCount": 1,
+      "unknownVariants": [],
+      "purchasable": true,
+      "missingRequired": [],
+      "warnings": [],
+      "description": "美式經典 教練夾克\n\n風衣 排扣設計\n微寬鬆版型\n內搭連帽TEE 單穿都適合",
+      "material": "",
+      "fit": "",
+      "delivery": "",
+      "sizeGuide": "F 衣長66 肩寬47 胸寬 100 袖長60",
+      "sizeInfo": "F 衣長66 肩寬47 胸寬 100 袖長60",
+      "fitReport": "170/68 微寬鬆\n\n165/48 寬鬆",
+      "tryOn": "170/68 微寬鬆\n\n165/48 寬鬆",
+      "condition": "",
+      "images": [
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/01.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/02.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/03.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/04.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/05.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/06.jpg",
+        "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/07.jpg"
+      ],
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/01.jpg",
+      "cutoutImage": null,
+      "source": "商品資訊/041 RAIDERS COACH JACKET",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "legacyIds": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "備貨／配送說明"
+      ]
     }
   ]
 };

@@ -1,6 +1,6 @@
 {
   "source": "商品資訊",
-  "count": 34,
+  "count": 36,
   "missingNumbers": [
     "007",
     "008",
@@ -1772,6 +1772,79 @@
       "purchasable": true,
       "missingRequired": [],
       "missingOptional": [
+        "版型",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "040",
+      "name": "SILVER DOT BAG",
+      "brand": "SELECT",
+      "productType": "accessories",
+      "source": "商品資訊/040 SILVER DOT BAG",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/040%20SILVER%20DOT%20BAG/01.png",
+      "price": 490,
+      "salePrice": 380,
+      "colors": [
+        "點點"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "點點",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "supplyMode": "STOCK",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
+        "版型",
+        "試穿資訊",
+        "備貨／配送說明"
+      ],
+      "warnings": []
+    },
+    {
+      "number": "041",
+      "name": "RAIDERS COACH JACKET",
+      "brand": "SELECT",
+      "productType": "outerwear",
+      "source": "商品資訊/041 RAIDERS COACH JACKET",
+      "sourceFiles": [
+        "新文字文件.txt"
+      ],
+      "images": 7,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/041%20RAIDERS%20COACH%20JACKET/01.jpg",
+      "price": 1480,
+      "salePrice": 1080,
+      "colors": [
+        "黑"
+      ],
+      "sizes": [
+        "F"
+      ],
+      "inventory": [
+        {
+          "color": "黑",
+          "size": "F",
+          "quantity": 1
+        }
+      ],
+      "supplyMode": "STOCK",
+      "purchasable": true,
+      "missingRequired": [],
+      "missingOptional": [
+        "材質",
         "版型",
         "備貨／配送說明"
       ],
