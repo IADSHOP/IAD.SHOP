@@ -110,7 +110,7 @@
       "sourceFiles": [
         "商品資訊.txt"
       ],
-      "images": 8,
+      "images": 18,
       "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/002%20STUSSY%20%E5%86%B7%E5%B8%BD%20%E7%B6%93%E5%85%B8%E6%AC%BE/01.jpg",
       "price": 2280,
       "salePrice": 1790,
@@ -166,7 +166,7 @@
         "商品資訊.txt"
       ],
       "images": 9,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/00.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/003%20STUSSY%20%E6%AF%9B%E5%B8%BD%20%E7%B6%93%E5%85%B8%20%E5%8F%8D%E6%91%BA/01.jpg",
       "price": 2180,
       "salePrice": 1790,
       "colors": [
@@ -372,8 +372,8 @@
       "sourceFiles": [
         "商品.txt"
       ],
-      "images": 8,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/tw-11134207-81ztg-mg5emp9w1gy5c4%40resize_w900_nl.jpg",
+      "images": 4,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/010%20YSL%20%E4%B8%89%E6%8A%98%E7%9A%AE%E5%8C%85/01.jpg",
       "price": 21700,
       "salePrice": 13680,
       "colors": [
@@ -402,12 +402,12 @@
       "name": "Nike Dunk High Kentucky",
       "brand": "NIKE",
       "productType": "footwear",
-      "source": "商品資訊/012 NIKE",
+      "source": "商品資訊/012 NIKE DUNK HI BLUE",
       "sourceFiles": [
         "新文字文件.txt"
       ],
       "images": 3,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE/body_99PVYk.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/012%20NIKE%20DUNK%20HI%20BLUE/01.jpg",
       "price": null,
       "salePrice": 1880,
       "colors": [
@@ -445,8 +445,8 @@
       "sourceFiles": [
         "商品資訊.txt"
       ],
-      "images": 8,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.jpg",
+      "images": 7,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/013%20BUBBLE%20ZIP%20HOOD/01.png",
       "price": 1580,
       "salePrice": 1280,
       "colors": [
@@ -493,8 +493,8 @@
       "sourceFiles": [
         "新文字文件.txt"
       ],
-      "images": 8,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/%E7%81%B0%E8%89%B2%E9%87%9D%E7%B9%94%E8%83%8C%E5%BF%83%E9%8F%A1%E8%87%AA%E6%8B%8D-2.jpg",
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/014%20ZIP-UP%20KNIT%20VEST/01.jpg",
       "price": 580,
       "salePrice": 490,
       "colors": [
@@ -648,7 +648,7 @@
         "新文字文件.txt"
       ],
       "images": 6,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/ch05.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/017%20CHICANO%20BOXY%20SHIRT/01.jpg",
       "price": 580,
       "salePrice": 480,
       "colors": [
@@ -703,8 +703,8 @@
       "sourceFiles": [
         "新文字文件.txt"
       ],
-      "images": 8,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/%E4%B8%89%E4%BB%B6%E6%9C%8D%E8%A3%9D%E8%88%87%E4%B8%89%E9%81%93%E6%BC%B8%E5%B1%A4%E8%89%B2%E5%B8%B6.png",
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/018%20NOT%20TODAY%20RAGLAN%20LS/01.png",
       "price": 680,
       "salePrice": 590,
       "colors": [
@@ -879,8 +879,8 @@
       "sourceFiles": [
         "新文字文件.txt"
       ],
-      "images": 7,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/tw-11134207-81ztg-mivh4mouoglcdb.jpg",
+      "images": 6,
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/020%20WAFFLE%20KNIT/01.jpg",
       "price": 680,
       "salePrice": 490,
       "colors": [
@@ -991,7 +991,7 @@
         "新文字文件.txt"
       ],
       "images": 7,
-      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/99a1b203bbaae9a1a1d780bacd5a8696.jpg",
+      "coverImage": "./%E5%95%86%E5%93%81%E8%B3%87%E8%A8%8A/021%20BOXY%20HALF-ZIP%20HOODIE/01.jpg",
       "price": 790,
       "salePrice": 580,
       "colors": [
